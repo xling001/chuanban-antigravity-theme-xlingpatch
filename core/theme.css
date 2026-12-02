@@ -3417,6 +3417,21 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
   clip-path: inset(-28px -16px 0px -16px);
 }
 
+html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-chat-pet-stage {
+  --ag-pet-ink: #3D2E29;
+  --ag-pet-patch: #DA8E75;
+  --ag-pet-blush: #E79691;
+  --ag-pet-accent: #C76459;
+}
+
+html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-chat-pet-stage:not([data-pet-aura="1"]) .ag-chat-pet-svg {
+  filter: drop-shadow(0 1px 1.2px rgba(61, 46, 41, 0.22));
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) .ag-chat-pet-stage:not([data-pet-aura="1"]) .ag-chat-pet-svg {
+  filter: drop-shadow(0 0 4px rgba(244, 228, 206, 0.16));
+}
+
 .ag-chat-pet-walker {
   position: absolute;
   left: 0;
@@ -3513,6 +3528,10 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
   animation: agPetComfortShake 420ms ease-in-out;
 }
 
+.ag-chat-pet-stage[data-pet-attention="1"] .ag-chat-pet-svg {
+  animation: agPetAlertHop 1.6s ease-in-out infinite;
+}
+
 .ag-chat-pet-stage[data-pet-aura="1"] .ag-chat-pet-svg {
   animation: agPetPastelAura 2.4s linear infinite;
 }
@@ -3525,8 +3544,20 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
 .ag-pet-eyes-look-u,
 .ag-pet-tail-b,
 .ag-pet-feet-walk-a,
-.ag-pet-feet-walk-b {
+.ag-pet-feet-walk-b,
+.ag-pet-decor-day,
+.ag-pet-decor-night {
   opacity: 0;
+}
+
+/* 白天小花饰 / 夜晚星芒微光（保持同一只小猫，仅做轻度昼夜氛围差分） */
+html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-chat-pet-stage:not([data-pet-burrow]) .ag-pet-decor-day {
+  opacity: 1;
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) .ag-chat-pet-stage:not([data-pet-state="drag"]):not([data-pet-burrow]) .ag-pet-decor-night {
+  opacity: 0.92;
+  animation: agPetNightTwinkle 3.2s ease-in-out infinite;
 }
 
 .ag-chat-pet-stage[data-pet-state="drag"] .ag-pet-eyes-open {
@@ -3634,26 +3665,40 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
   opacity: 1;
 }
 
-/* 头顶微表情（✦ / ♡ / zZz） */
+/* 头顶微表情（✦ / ••• / ! / ?! / ? / ~ / ♡ / zZz） */
 .ag-pet-emote {
   position: absolute;
   top: -12px;
   right: -4px;
   font-family: var(--font-mono, monospace) !important;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   color: var(--ag-pet-accent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 160ms ease;
 }
 
+html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-pet-emote {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) .ag-pet-emote {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+
 .ag-chat-pet-stage:is([data-pet-state="sleep"], [data-pet-tucked="1"]) .ag-pet-emote {
   top: 5px;
 }
 
-.ag-chat-pet-stage:is([data-pet-state="thinking"], [data-pet-state="happy"], [data-pet-state="sleep"], [data-pet-tucked="1"], [data-pet-comfort="1"]) .ag-pet-emote {
+.ag-chat-pet-stage[data-pet-attention="1"] .ag-pet-emote {
+  font-size: 12px;
+}
+
+.ag-chat-pet-stage:is([data-pet-state="thinking"], [data-pet-state="happy"], [data-pet-state="sleep"], [data-pet-tucked="1"], [data-pet-comfort="1"], [data-pet-attention="1"]) .ag-pet-emote {
   opacity: 0.95;
   animation: agPetPxFloat 2.0s ease-in-out infinite;
 }
@@ -3797,6 +3842,17 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
   50% { transform: translateY(-3px); opacity: 1; }
 }
 
+@keyframes agPetNightTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes agPetAlertHop {
+  0%, 72%, 100% { transform: translateY(0px); }
+  82% { transform: translateY(-4px); }
+  92% { transform: translateY(0px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ag-chat-pet-walker {
     transition: none !important;
@@ -3806,6 +3862,7 @@ html[data-ag-preset="iris-lilac"]:not([data-ag-theme-mode="dark"]) body:not(.dar
   .ag-chat-pet-stage .ag-pet-tail-a,
   .ag-chat-pet-stage .ag-pet-tail-b,
   .ag-chat-pet-stage .ag-pet-eyes-open,
+  .ag-chat-pet-stage .ag-pet-decor-night,
   .ag-chat-pet-stage .ag-chat-pet-svg,
   .ag-chat-pet-stage .ag-chat-pet-body-wrap,
   .ag-chat-pet-stage .ag-pet-emote,

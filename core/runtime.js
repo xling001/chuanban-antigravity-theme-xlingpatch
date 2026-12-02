@@ -13472,7 +13472,7 @@
     const TUCK_KEY = 'ag-chat-pet-tucked';
     const PET_W = 45;
     const TUCK_Y = 20;
-    const EMOTES = ['♡', '✨', '♪'];
+    const EMOTES = ['♡', '✨', '♪', '~'];
     const PX_COLORS = {
       K: 'var(--ag-pet-ink)',
       F: 'var(--ag-pet-fur)',
@@ -13483,7 +13483,8 @@
       R: '#DE7F7B',
       G: '#7CA88A',
       Y: '#EAD08B',
-      O: '#C99A49'
+      O: '#C99A49',
+      S: '#F6E19C'
     };
 
     // 胖腮帮猫鼠主体（第 0..11 行完全保持原版像素画）
@@ -13651,6 +13652,17 @@
       // 🧀 香甜小芝士
       ['...KK..', '..KYYK.', '.KYOYK.', 'KYYOYYK', 'KKKKKKK']
     ];
+    // 昼夜场景极简小装饰（同一只小猫，仅微调白天小花饰 / 夜晚星芒）
+    const SIT_DECOR_DAY = [
+      '..B...............',
+      '.BY...............',
+      '.G................'
+    ];
+    const SIT_DECOR_NIGHT = [
+      '.S................',
+      '..................',
+      'W.................'
+    ];
 
     function buildPixelGroup(cls, rows) {
       const g = document.createElementNS(SVG_NS, 'g');
@@ -13700,6 +13712,14 @@
     let lastConvKey = '';
     let scrollingBack = false;
     let comfortActive = false;
+    let comfortSymbol = '?';
+    let attentionKind = '';
+    let lastErrorCount = 0;
+    let rubLastX = 0;
+    let rubLastDir = 0;
+    let rubFlips = 0;
+    let rubLastAt = 0;
+    let rubCooldownUntil = 0;
     let stateRevertTimer = null;
     let wanderTimer = null;
     let walkEndTimer = null;
@@ -13772,6 +13792,8 @@
     poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-happy', SIT_EYES_HAPPY));
     poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-sleep', SIT_EYES_SLEEP));
     poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-drag', SIT_EYES_DRAG));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-decor-day', SIT_DECOR_DAY));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-decor-night', SIT_DECOR_NIGHT));
 
     svg.appendChild(poseGroup);
     bodyWrap.appendChild(svg);
@@ -13798,11 +13820,13 @@
       const en = uiLang === 'en' || uiLang.startsWith('en-');
       btn.setAttribute('aria-label', en ? 'Chat pixel companion' : '聊天框像素陪伴小宠物');
 
-      if (comfortActive) {
-        emoteEl.textContent = '?';
+      if (attentionKind) {
+        emoteEl.textContent = attentionKind === 'question' ? '?!' : '!';
+      } else if (comfortActive) {
+        emoteEl.textContent = comfortSymbol || '?';
       } else if (petState === 'thinking') {
         const elapsed = thinkStartAt ? Date.now() - thinkStartAt : 0;
-        emoteEl.textContent = elapsed > 15000 && Math.floor(elapsed / 4000) % 2 === 1 ? '…' : '✦';
+        emoteEl.textContent = elapsed > 15000 && Math.floor(elapsed / 4000) % 2 === 1 ? '•••' : '✦';
       } else if (petState === 'sleep' || isTucked) {
         emoteEl.textContent = 'zZz';
       } else if (petState === 'happy') {
@@ -13819,7 +13843,7 @@
 
     function getHomeX(maxX) {
       const m = typeof maxX === 'number' ? maxX : getMaxX();
-      return Math.max(0, m - 16);
+      return Math.max(0, m - 42);
     }
 
     function setWalkerTransform(x, y, ms, easing) {
@@ -13946,8 +13970,9 @@
       }
     }
 
-    function triggerComfort() {
+    function triggerComfort(sym) {
       if (comfortTimer) clearTimeout(comfortTimer);
+      comfortSymbol = sym || '?';
       comfortActive = true;
       stage.setAttribute('data-pet-comfort', '1');
       refreshTexts();
@@ -13958,7 +13983,37 @@
           stage.removeAttribute('data-pet-comfort');
           refreshTexts();
         }
-      }, 1500);
+      }, 1800);
+    }
+
+    function detectAttentionKind() {
+      const qEls = document.querySelectorAll('[data-testid="ask-question-header-text"], [data-testid="ask-question-option-text"]');
+      for (let i = 0; i < qEls.length; i++) {
+        const q = qEls[i];
+        if (q.isConnected && q.offsetParent !== null) return 'question';
+      }
+      const conv = document.querySelector('[data-testid="conversation-view"]');
+      if (!conv) return '';
+      const permBtns = conv.querySelectorAll(
+        '[data-testid="subagent-permission-source"], button[data-testid*="approve"], button[data-testid*="permission"], button[data-testid*="proceed"], button[data-testid*="confirm"]'
+      );
+      for (let i = 0; i < permBtns.length; i++) {
+        const b = permBtns[i];
+        if (b.isConnected && b.offsetParent !== null && !b.disabled && !b.closest('[data-testid="agent-input-box"], .settings-modal-container')) {
+          return 'approval';
+        }
+      }
+      const btns = conv.querySelectorAll('button');
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        if (!b.isConnected || b.offsetParent === null || b.disabled) continue;
+        if (b.closest('[data-testid="agent-input-box"], .settings-modal-container, nav, header')) continue;
+        const txt = (b.textContent || '').trim();
+        if (txt && txt.length <= 24 && /^(Allow|Approve|Proceed|Accept All|Accept|Run command|允许|批准|继续|确认执行|全部接受)$/i.test(txt)) {
+          return 'approval';
+        }
+      }
+      return '';
     }
 
     function burrowToRight(onDone) {
@@ -14088,6 +14143,7 @@
         wakeTimer = null;
         if (!disposed && !isTucked && !wasThinking && !dragState.active && petState === 'sleep') {
           stage.removeAttribute('data-pet-peek');
+          spawnBurst('~', -50);
           setPetState('idle');
         }
       }, napMs);
@@ -14211,16 +14267,21 @@
         }
       } else if (wasThinking) {
         wasThinking = false;
+        const thoughtMs = thinkStartAt ? Date.now() - thinkStartAt : 0;
         thinkStartAt = 0;
         const cancelled = wasCancelled;
         wasCancelled = false;
         if (cancelled) {
           setPetState('idle');
-          triggerComfort();
+          triggerComfort('?');
+        } else if (thoughtMs >= 4000) {
+          emoteIdx = 1;
+          spawnBurst('✨', -50);
+          setPetState('happy', 3400);
         } else {
           emoteIdx = (emoteIdx + 1) % EMOTES.length;
           spawnBurst(EMOTES[emoteIdx], -50);
-          setPetState('happy', 2000);
+          setPetState('happy', 2200);
         }
       }
 
@@ -14234,14 +14295,38 @@
         syncLookAttr();
       }
 
-      // 切到新对话时主动打招呼
+      // 需要审批确认 / 问答选择时轻跳提醒
+      const nextAttention = detectAttentionKind();
+      if (nextAttention !== attentionKind) {
+        attentionKind = nextAttention;
+        if (attentionKind) {
+          stage.setAttribute('data-pet-attention', '1');
+          if (isTucked || petState === 'sleep') {
+            stage.setAttribute('data-pet-peek', '1');
+          } else if (!wasThinking && !isBurrowing && petX < getMaxX() * 0.78) {
+            burrowToRight();
+          }
+          spawnBurst(attentionKind === 'question' ? '?!' : '!', -50);
+        } else {
+          stage.removeAttribute('data-pet-attention');
+          if (isTucked || petState === 'sleep') {
+            stage.removeAttribute('data-pet-peek');
+          }
+        }
+        refreshTexts();
+      }
+
+      // 切到新对话时主动打招呼，并检查对话区新增报错提示安抚
       const convEl = document.querySelector('[data-testid="conversation-view"]');
       const convKey = convEl ? convEl.getAttribute('data-cascade-id') || '' : document.querySelector('.agy-home') ? '__home__' : '';
+      let justSwitchedConv = false;
       if (convKey) {
         if (!lastConvKey) {
           lastConvKey = convKey;
         } else if (convKey !== lastConvKey) {
           lastConvKey = convKey;
+          lastErrorCount = 0;
+          justSwitchedConv = true;
           if (!wasThinking && !isTucked && !isBurrowing) {
             const greet = () => {
               if (!disposed && !wasThinking) {
@@ -14256,6 +14341,20 @@
             }
           }
         }
+      }
+
+      if (convEl) {
+        const errEls = convEl.querySelectorAll('[role="alert"], [data-testid*="error-banner"], [data-testid*="tool-error"]');
+        let errCount = 0;
+        for (let i = 0; i < errEls.length; i++) {
+          if (errEls[i].isConnected && errEls[i].offsetParent !== null) errCount += 1;
+        }
+        if (!justSwitchedConv && lastConvKey && errCount > lastErrorCount && !dragState.active) {
+          triggerComfort('?!');
+        }
+        lastErrorCount = errCount;
+      } else {
+        lastErrorCount = 0;
       }
     }
 
@@ -14566,6 +14665,53 @@
       }
     };
 
+    const onBtnHoverRub = (ev) => {
+      if (disposed || dragState.down || dragState.active || wasThinking || isBurrowing) return;
+      const now = Date.now();
+      if (now < rubCooldownUntil) return;
+      if (now - rubLastAt > 700) {
+        rubFlips = 0;
+        rubLastDir = 0;
+        rubLastX = ev.clientX;
+        rubLastAt = now;
+        return;
+      }
+      const dx = ev.clientX - rubLastX;
+      if (Math.abs(dx) < 4) return;
+      const dir = dx > 0 ? 1 : -1;
+      rubLastX = ev.clientX;
+      rubLastAt = now;
+      if (rubLastDir && dir !== rubLastDir) {
+        rubFlips += 1;
+      }
+      rubLastDir = dir;
+      if (rubFlips >= 3) {
+        rubFlips = 0;
+        rubLastDir = 0;
+        rubCooldownUntil = now + 2000;
+        if (isTucked || petState === 'sleep') {
+          stage.setAttribute('data-pet-peek', '1');
+          if (peekTimer) clearTimeout(peekTimer);
+          peekTimer = setTimeout(() => {
+            peekTimer = null;
+            if (!disposed && !attentionKind) stage.removeAttribute('data-pet-peek');
+          }, 1800);
+          spawnBurst('~', -50);
+          spawnBurst('♡', 10);
+        } else {
+          emoteIdx = 3;
+          spawnBurst('~', -85);
+          spawnBurst('♡', 5);
+          setPetState('happy', 1900);
+        }
+      }
+    };
+
+    const onBtnHoverLeave = () => {
+      rubFlips = 0;
+      rubLastDir = 0;
+    };
+
     const onResize = () => {
       if (petState !== 'walk' && !dragState.active && !dropTimer && !isBurrowing) {
         const maxX = getMaxX();
@@ -14575,6 +14721,8 @@
 
     btn.addEventListener('pointerdown', onPointerDown);
     btn.addEventListener('pointermove', onPointerMove);
+    btn.addEventListener('pointermove', onBtnHoverRub);
+    btn.addEventListener('pointerleave', onBtnHoverLeave);
     btn.addEventListener('pointerup', onPointerUp);
     btn.addEventListener('pointercancel', onPointerCancel);
     btn.addEventListener('dblclick', onDblClick);
@@ -14604,6 +14752,8 @@
       if (stateRevertTimer) clearTimeout(stateRevertTimer);
       btn.removeEventListener('pointerdown', onPointerDown);
       btn.removeEventListener('pointermove', onPointerMove);
+      btn.removeEventListener('pointermove', onBtnHoverRub);
+      btn.removeEventListener('pointerleave', onBtnHoverLeave);
       btn.removeEventListener('pointerup', onPointerUp);
       btn.removeEventListener('pointercancel', onPointerCancel);
       btn.removeEventListener('dblclick', onDblClick);
