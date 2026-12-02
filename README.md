@@ -2,6 +2,8 @@
 
 > 本分支为 [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)（`v6.1.7`，MIT License）的个人定制 Fork 版，保留 `v6.1.x` 时代的温和界面风格与字体排版，在此基础上微调配色并加入了聊天框像素小宠物。
 
+![聊天框像素小猫与柔和蜡笔主题实机预览](assets/preview-chat-pet.png)
+
 ### ✨ 本分支定制亮点
 
 - **柔和蜡笔原创配色（Soft Crayon）**：在保留 `v6.1.x` 温和圆润界面与自然字重排版的基础上，重调了 4 套低饱和护眼主题——`珊瑚燕麦`、`鸢尾丁香`、`暖纸深灯`、`天星如水`（并保留原版切换）。
