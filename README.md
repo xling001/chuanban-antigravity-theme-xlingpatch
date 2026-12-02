@@ -1,4 +1,16 @@
-# 船板的 Antigravity 主题、字体与汉化补丁 (v6.1.4)
+# Antigravity 柔和蜡笔主题 & 像素小猫定制版（基于船板补丁 v6.1.7）
+
+> 本分支为 [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)（`v6.1.7`，MIT License）的个人定制 Fork 版，保留 `v6.1.x` 时代的温和界面风格与字体排版，在此基础上微调配色并加入了聊天框像素小宠物。
+
+### ✨ 本分支定制亮点
+
+- **柔和蜡笔原创配色（Soft Crayon）**：在保留 `v6.1.x` 温和圆润界面与自然字重排版的基础上，重调了 4 套低饱和护眼主题——`珊瑚燕麦`、`鸢尾丁香`、`暖纸深灯`、`天星如水`（并保留原版切换）。
+- **聊天框像素小猫（小仓鼠喵）陪伴宠物**：输入框上方新增通用蜡笔色调的像素小宠物，支持顺滑拖拽与高空落弹、摸头连击、右键随机投喂小鱼干/草莓/芝士（吃饱自动打盹）、双击躲进输入框睡觉、打字/思考时钻洞回到右侧，以及翻看历史、长思考、中断和新对话等小情绪反应。
+- **轻度适配与分支配置**：补充了 Antigravity `2.37.0` 界面与汉化细节兼容，并默认关闭上游自动更新检查以免覆盖定制内容。
+
+---
+
+## 原版仓库说明：船板的 Antigravity 主题、字体与汉化补丁 (v6.1.4)
 
 [![Version](https://img.shields.io/badge/version-6.1.4-3D6470.svg)](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.36.0%2B-3F6E7A.svg)](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)

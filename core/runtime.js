@@ -121,6 +121,7 @@
       tokenAnalytics: true,
       googleFonts: true,
       composerWaxSeal: true,
+      chatPet: true,
       perfShield: true,
       perfShieldContain: false,
       contextMenu: true,
@@ -330,7 +331,7 @@
   }
 
   const DEFAULT_EXCLUDE_I18N =
-    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .view-lines, .xterm, .code-line .line-content, .code-line .token, [class*="onyx-key"], .prose, .markdown, .group\\/file-title, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid^="conversation-group-"], [data-testid^="conversation-project-"], [data-testid^="sidebar-agent-row-"] span.truncate, [data-testid="sidebar-agent-hover-card-title"], [data-testid="coordinator-hover-card-title"], [data-testid="coordinator-card-title"], [data-testid="coordinator-card-latest-line"], [data-testid="context-provider-hover-card-title"], [data-testid="ask-question-header-text"], [data-testid="ask-question-option-text"], [data-testid="doc-row-title"], [data-testid="conversation-navigator-turn"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title, #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop';
+    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .view-lines, .xterm, .code-line .line-content, .code-line .token, [class*="onyx-key"], .prose, .markdown, .group\\/file-title, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid^="conversation-group-"], [data-testid^="conversation-project-"], [data-testid^="sidebar-agent-row-"] span.truncate, [data-testid="sidebar-agent-hover-card-title"], [data-testid="coordinator-hover-card-title"], [data-testid="coordinator-card-title"], [data-testid="coordinator-card-latest-line"], [data-testid="context-provider-hover-card-title"], [data-testid="ask-question-header-text"], [data-testid="ask-question-option-text"], [data-testid="doc-row-title"], [data-testid="conversation-navigator-turn"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title, #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop';
 
   function cleanupTokenAnalyticsDom() {
     try {
@@ -754,7 +755,7 @@
           ? '#18181A'
           : curDarkPreset === 'claude-warm'
             ? '#110F0E'
-            : '#090C15';
+            : '#071015';
       const defaultLightFg =
         curPreset === 'native'
           ? '#0A0A0C'
@@ -766,7 +767,7 @@
           ? '#FAFAFA'
           : curDarkPreset === 'claude-warm'
             ? '#F0ECE6'
-            : '#EEF3FB';
+            : '#E8F1F2';
       const fbBg = (customFallbacks && customFallbacks.bg) || (isDark ? defaultDarkBg : defaultLightBg);
       const fbFg = (customFallbacks && customFallbacks.fg) || (isDark ? defaultDarkFg : defaultLightFg);
       // 优先读取不参与 CSS transition 插值的自定义属性 --sidebar / --foreground，从根源避开切换瞬间 2.4%~60% 半过渡色帧（Issue #42）
@@ -834,7 +835,7 @@
       if (el) el.remove();
     }
     try {
-      document.querySelectorAll('#ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill]').forEach((el) => el.remove());
+      document.querySelectorAll('#ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], .ag-chat-pet-stage, [data-ag-chat-pet]').forEach((el) => el.remove());
       document.querySelectorAll('[data-ag-row-mode]').forEach((el) => el.removeAttribute('data-ag-row-mode'));
     } catch (e) {}
     const tt = document.getElementById('ag-live-metrics-tooltip');
@@ -5942,7 +5943,7 @@
     }
 
     const CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR =
-      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .view-lines, .xterm, .code-line .line-content, .code-line .token, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop, .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title';
+      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .view-lines, .xterm, .code-line .line-content, .code-line .token, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop, .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title';
     const TEXT_IMMUTABLE_EXCLUDE_SELECTOR =
       'textarea, input, [contenteditable="true"], [data-testid="conversation-navigator-turn"], ' +
       CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR;
@@ -10982,7 +10983,7 @@
         settingsBtn.click();
       };
 
-      const OWN_TOKEN_SEL = '[data-ag-token-ui], [data-ag-metrics-pill], #ag-live-metrics-pill, #ag-live-metrics-tooltip, [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui]';
+      const OWN_TOKEN_SEL = '[data-ag-token-ui], [data-ag-metrics-pill], #ag-live-metrics-pill, #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui]';
       function isOwnTokenNode(n) {
         return (
           n instanceof Element &&
@@ -11029,7 +11030,7 @@
       }
 
       const MODAL_FAST_SKIP_SEL =
-        '[data-ag-native-settings-scroll="1"], [data-markdown-root], [data-testid="conversation-view"], [id="antigravity.agentSidePanelInputBox"], .monaco-editor, .monaco-diff-editor, .view-lines, .code-line, .xterm, [data-ag-token-ui], [data-ag-metrics-pill], #ag-live-metrics-pill, #ag-live-metrics-tooltip, [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui]';
+        '[data-ag-native-settings-scroll="1"], [data-markdown-root], [data-testid="conversation-view"], [id="antigravity.agentSidePanelInputBox"], .monaco-editor, .monaco-diff-editor, .view-lines, .code-line, .xterm, [data-ag-token-ui], [data-ag-metrics-pill], #ag-live-metrics-pill, #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui]';
       const MODAL_RELEVANT_SEL =
         '.settings-modal-container, .settings-modal-backdrop, [data-testid="settings-sidebar"], [role="dialog"]';
       const MODAL_STATE_ATTRS = ['aria-hidden', 'class', 'data-open', 'data-closed', 'data-ending-style', 'inert', 'hidden'];
@@ -12553,7 +12554,7 @@
         let editable = target.closest(EDITABLE_SEL);
         if (!editable) {
           const composer = target.closest(COMPOSER_SEL);
-          if (composer && !target.closest('button, [role="button"], a, [data-ag-metrics-pill], #ag-live-metrics-pill')) {
+          if (composer && !target.closest('button, [role="button"], a, [data-ag-metrics-pill], #ag-live-metrics-pill, [data-ag-chat-pet], .ag-chat-pet-stage')) {
             editable = composer.querySelector('[data-lexical-editor="true"], [contenteditable="true"], textarea');
           }
         }
@@ -13461,6 +13462,1156 @@
       }
     });
   }
+
+  // ============================================================================
+  // 4.5 Soft Crayon 像素小团子聊天陪伴挂件 (Chat Pet · 45×35px 1:1 rAF 拖拽)
+  // ============================================================================
+  function initChatPet() {
+    if (IS_SWARM_PLUGIN_FRAME || MODULES.chatPet === false) return;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const TUCK_KEY = 'ag-chat-pet-tucked';
+    const PET_W = 45;
+    const TUCK_Y = 20;
+    const EMOTES = ['♡', '✨', '♪'];
+    const PX_COLORS = {
+      K: 'var(--ag-pet-ink)',
+      F: 'var(--ag-pet-fur)',
+      P: 'var(--ag-pet-patch)',
+      B: 'var(--ag-pet-blush)',
+      W: 'var(--ag-pet-paw)',
+      E: 'var(--ag-pet-eye)',
+      R: '#DE7F7B',
+      G: '#7CA88A',
+      Y: '#EAD08B',
+      O: '#C99A49'
+    };
+
+    // 胖腮帮猫鼠主体（第 0..11 行完全保持原版像素画）
+    const SIT_UPPER = [
+      '..................',
+      '...KK........KK...',
+      '..KPK........KPK..',
+      '..KBFKKKKKKKKFBK..',
+      '.KFFFPFFPPFFPFFFK.',
+      '.KFFFFFFFFFFFFFFK.',
+      '.KFFFFFFFFFFFFFFK.',
+      '.KFBBFFFBBFFFBBFK.',
+      '..KKKKFFFFFFKKKK..',
+      '...KFFWWWWWWFFK...',
+      '...KFFWWWWWWFFK...',
+      '..KFFFWWWWWWFFFK..'
+    ];
+    const SIT_FEET_IDLE = [
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '..KFFWWFFFFWWFFK..',
+      '...KKKKKKKKKKKK...'
+    ];
+    const SIT_FEET_WALK_A = [
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '..KKKKKFFFFWWFFK..',
+      '.......KKKKKKKK...'
+    ];
+    const SIT_FEET_WALK_B = [
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '..KFFWWFFFFKKKKK..',
+      '...KKKKKKKK.......'
+    ];
+    const SIT_EYES_OPEN = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '.....E......E.....',
+      '.....E......E.....'
+    ];
+    const SIT_EYES_LOOK_L = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '....E......E......',
+      '....E......E......'
+    ];
+    const SIT_EYES_LOOK_R = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '......E......E....',
+      '......E......E....'
+    ];
+    const SIT_EYES_LOOK_U = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '.....E......E.....',
+      '.....E......E.....',
+      '..................'
+    ];
+    const SIT_EYES_HAPPY = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '.....E......E.....',
+      '....E.E....E.E....'
+    ];
+    const SIT_EYES_SLEEP = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '....EE......EE....'
+    ];
+    const SIT_EYES_DRAG = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '....EE......EE....',
+      '....EW......EW....'
+    ];
+    const SIT_TAIL_A = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '...............KK.',
+      '...............KPK',
+      '...............KFK',
+      '................K.'
+    ];
+    const SIT_TAIL_B = [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '................KK',
+      '...............KPK',
+      '...............KFK',
+      '................K.'
+    ];
+    const SNACK_LIST = [
+      // 🐟 珊瑚鱼饼干
+      ['..KKK..', '.KPPPKK', 'KPWPEPK', '.KPPPKK', '..KKK..'],
+      // 🍓 软彩小草莓
+      ['..KGG..', '.KRRRK.', 'KRRRWRK', '.KRRRK.', '..KKK..'],
+      // 🧀 香甜小芝士
+      ['...KK..', '..KYYK.', '.KYOYK.', 'KYYOYYK', 'KKKKKKK']
+    ];
+
+    function buildPixelGroup(cls, rows) {
+      const g = document.createElementNS(SVG_NS, 'g');
+      if (cls) g.setAttribute('class', cls);
+      for (let y = 0; y < rows.length; y++) {
+        const row = rows[y];
+        let x = 0;
+        while (x < row.length) {
+          const ch = row[x];
+          const fill = PX_COLORS[ch];
+          if (!fill) {
+            x++;
+            continue;
+          }
+          let run = 1;
+          while (x + run < row.length && row[x + run] === ch) run++;
+          const rect = document.createElementNS(SVG_NS, 'rect');
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('y', String(y));
+          rect.setAttribute('width', String(run));
+          rect.setAttribute('height', '1');
+          rect.setAttribute('fill', fill);
+          g.appendChild(rect);
+          x += run;
+        }
+      }
+      return g;
+    }
+
+    let petState = 'idle';
+    let isTucked = false;
+    try {
+      isTucked = window.localStorage && window.localStorage.getItem(TUCK_KEY) === '1';
+    } catch (e) {}
+
+    let emoteIdx = 0;
+    let wasThinking = false;
+    let wasCancelled = false;
+    let thinkStartAt = 0;
+    let petX = -1;
+    let petCombo = 0;
+    let lastPetClickAt = 0;
+    let snackCount = 0;
+    let chasingSnack = false;
+    let activeSnackEl = null;
+    let isBurrowing = false;
+    let lastConvKey = '';
+    let scrollingBack = false;
+    let comfortActive = false;
+    let stateRevertTimer = null;
+    let wanderTimer = null;
+    let walkEndTimer = null;
+    let dropTimer = null;
+    let wakeTimer = null;
+    let peekTimer = null;
+    let landTimer = null;
+    let auraTimer = null;
+    let snackEatTimer = null;
+    let burrowTimer = null;
+    let burrowTimer2 = null;
+    let comfortTimer = null;
+    let pollTimer = null;
+    let disposed = false;
+
+    const dragState = {
+      down: false,
+      active: false,
+      pointerId: -1,
+      startClientX: 0,
+      startClientY: 0,
+      startPetX: 0,
+      startYOffset: 0,
+      maxX: 0,
+      targetX: 0,
+      targetY: 0,
+      curX: 0,
+      curY: 0,
+      lastSampleX: 0,
+      vx: 0,
+      curTilt: 0,
+      rafId: 0
+    };
+
+    const stage = document.createElement('div');
+    stage.className = 'ag-chat-pet-stage';
+    stage.setAttribute('data-ag-chat-pet', '1');
+    stage.setAttribute('data-ag-no-i18n', '1');
+    stage.setAttribute('data-pet-state', isTucked ? 'sleep' : petState);
+    if (isTucked) stage.setAttribute('data-pet-tucked', '1');
+
+    const walker = document.createElement('div');
+    walker.className = 'ag-chat-pet-walker';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ag-chat-pet-btn';
+    btn.setAttribute('data-ag-no-i18n', '1');
+
+    const bodyWrap = document.createElement('div');
+    bodyWrap.className = 'ag-chat-pet-body-wrap';
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'ag-chat-pet-svg');
+    svg.setAttribute('viewBox', '0 0 18 14');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const poseGroup = document.createElementNS(SVG_NS, 'g');
+    poseGroup.setAttribute('class', 'ag-pet-pose-sit');
+    poseGroup.appendChild(buildPixelGroup('ag-pet-tail-a', SIT_TAIL_A));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-tail-b', SIT_TAIL_B));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-sit-body', SIT_UPPER));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-feet-idle', SIT_FEET_IDLE));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-feet-walk-a', SIT_FEET_WALK_A));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-feet-walk-b', SIT_FEET_WALK_B));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-open', SIT_EYES_OPEN));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-look-l', SIT_EYES_LOOK_L));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-look-r', SIT_EYES_LOOK_R));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-look-u', SIT_EYES_LOOK_U));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-happy', SIT_EYES_HAPPY));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-sleep', SIT_EYES_SLEEP));
+    poseGroup.appendChild(buildPixelGroup('ag-pet-eyes-drag', SIT_EYES_DRAG));
+
+    svg.appendChild(poseGroup);
+    bodyWrap.appendChild(svg);
+
+    const emoteEl = document.createElement('span');
+    emoteEl.className = 'ag-pet-emote';
+    emoteEl.setAttribute('aria-hidden', 'true');
+
+    btn.appendChild(bodyWrap);
+    btn.appendChild(emoteEl);
+    walker.appendChild(btn);
+    stage.appendChild(walker);
+
+    function isReducedMotion() {
+      return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function refreshTexts() {
+      const uiLang =
+        (document.documentElement &&
+          (document.documentElement.getAttribute('data-ag-ui-lang') ||
+            document.documentElement.getAttribute('data-ag-lang'))) ||
+        '';
+      const en = uiLang === 'en' || uiLang.startsWith('en-');
+      btn.setAttribute('aria-label', en ? 'Chat pixel companion' : '聊天框像素陪伴小宠物');
+
+      if (comfortActive) {
+        emoteEl.textContent = '?';
+      } else if (petState === 'thinking') {
+        const elapsed = thinkStartAt ? Date.now() - thinkStartAt : 0;
+        emoteEl.textContent = elapsed > 15000 && Math.floor(elapsed / 4000) % 2 === 1 ? '…' : '✦';
+      } else if (petState === 'sleep' || isTucked) {
+        emoteEl.textContent = 'zZz';
+      } else if (petState === 'happy') {
+        emoteEl.textContent = EMOTES[emoteIdx % EMOTES.length];
+      } else {
+        emoteEl.textContent = '';
+      }
+    }
+
+    function getMaxX() {
+      const w = stage.clientWidth;
+      return w > PET_W + 16 ? w - PET_W : 0;
+    }
+
+    function setWalkerTransform(x, y, ms, easing) {
+      walker.style.transition = ms > 0 ? 'transform ' + ms + 'ms ' + (easing || 'linear') : 'none';
+      walker.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+    }
+
+    function applyX(x, ms, easing) {
+      const maxX = getMaxX();
+      const clamped = Math.max(0, Math.min(maxX, Math.round(x)));
+      petX = clamped;
+      setWalkerTransform(clamped, 0, ms || 0, easing);
+    }
+
+    function readLiveWalkerPos() {
+      try {
+        const tf = window.getComputedStyle(walker).transform;
+        if (tf && tf !== 'none' && typeof window.DOMMatrix === 'function') {
+          const m = new window.DOMMatrix(tf);
+          if (Number.isFinite(m.m41) && Number.isFinite(m.m42)) {
+            return { x: m.m41, y: m.m42 };
+          }
+        }
+      } catch (e) {}
+      return { x: petX < 0 ? 0 : petX, y: 0 };
+    }
+
+    function freezeWalkerInPlace() {
+      if (walkEndTimer) {
+        clearTimeout(walkEndTimer);
+        walkEndTimer = null;
+      }
+      if (dropTimer) {
+        clearTimeout(dropTimer);
+        dropTimer = null;
+      }
+      const pos = readLiveWalkerPos();
+      applyX(pos.x, 0);
+      return pos;
+    }
+
+    function stopDragRaf() {
+      if (dragState.rafId) {
+        cancelAnimationFrame(dragState.rafId);
+        dragState.rafId = 0;
+      }
+    }
+
+    function clearSnack() {
+      chasingSnack = false;
+      stage.removeAttribute('data-pet-chase');
+      if (snackEatTimer) {
+        clearTimeout(snackEatTimer);
+        snackEatTimer = null;
+      }
+      if (activeSnackEl && activeSnackEl.parentNode) {
+        activeSnackEl.parentNode.removeChild(activeSnackEl);
+      }
+      activeSnackEl = null;
+    }
+
+    function clearBehaviorTimers() {
+      if (wanderTimer) {
+        clearTimeout(wanderTimer);
+        wanderTimer = null;
+      }
+      if (walkEndTimer) {
+        clearTimeout(walkEndTimer);
+        walkEndTimer = null;
+      }
+      if (dropTimer) {
+        clearTimeout(dropTimer);
+        dropTimer = null;
+      }
+      if (wakeTimer) {
+        clearTimeout(wakeTimer);
+        wakeTimer = null;
+      }
+    }
+
+    function spawnBurst(text, dxPercent) {
+      if (disposed || isReducedMotion()) return;
+      const b = document.createElement('span');
+      b.className = 'ag-pet-burst';
+      b.textContent = text;
+      b.setAttribute('aria-hidden', 'true');
+      b.style.setProperty('--ag-burst-dx', (typeof dxPercent === 'number' ? dxPercent : -50) + '%');
+      walker.appendChild(b);
+      const rm = () => {
+        if (b.parentNode) b.parentNode.removeChild(b);
+      };
+      b.addEventListener('animationend', rm, { once: true });
+      setTimeout(rm, 950);
+    }
+
+    function spawnPoof(xPx) {
+      if (disposed || isReducedMotion()) return;
+      const specs = [
+        { txt: '·', dx: -14, xOff: 8 },
+        { txt: '✦', dx: 14, xOff: 28 }
+      ];
+      for (let i = 0; i < specs.length; i++) {
+        const s = specs[i];
+        const p = document.createElement('span');
+        p.className = 'ag-pet-poof';
+        p.textContent = s.txt;
+        p.setAttribute('aria-hidden', 'true');
+        p.style.setProperty('--ag-poof-x', Math.round(xPx + s.xOff) + 'px');
+        p.style.setProperty('--ag-poof-dx', s.dx + 'px');
+        stage.appendChild(p);
+        const rm = () => {
+          if (p.parentNode) p.parentNode.removeChild(p);
+        };
+        p.addEventListener('animationend', rm, { once: true });
+        setTimeout(rm, 460);
+      }
+    }
+
+    function syncLookAttr() {
+      if (scrollingBack && petState === 'idle') {
+        stage.setAttribute('data-pet-look', 'up');
+      } else {
+        stage.removeAttribute('data-pet-look');
+      }
+    }
+
+    function triggerComfort() {
+      if (comfortTimer) clearTimeout(comfortTimer);
+      comfortActive = true;
+      stage.setAttribute('data-pet-comfort', '1');
+      refreshTexts();
+      comfortTimer = setTimeout(() => {
+        comfortTimer = null;
+        comfortActive = false;
+        if (!disposed) {
+          stage.removeAttribute('data-pet-comfort');
+          refreshTexts();
+        }
+      }, 1500);
+    }
+
+    function burrowToRight(onDone) {
+      const maxX = getMaxX();
+      if (disposed || isBurrowing || dragState.active || maxX < 120) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      const destX = Math.round(maxX * 0.8);
+      if (petX >= maxX * 0.62) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      if (isReducedMotion()) {
+        applyX(destX, 0);
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      isBurrowing = true;
+      clearBehaviorTimers();
+      clearSnack();
+      const startX = freezeWalkerInPlace().x;
+      stage.removeAttribute('data-pet-dir');
+      stage.removeAttribute('data-pet-look');
+      stage.removeAttribute('data-pet-dropping');
+      stage.setAttribute('data-pet-burrow', 'down');
+      spawnPoof(startX);
+
+      burrowTimer = setTimeout(() => {
+        burrowTimer = null;
+        if (disposed) return;
+        applyX(destX, 0);
+        stage.setAttribute('data-pet-burrow', 'up');
+        spawnPoof(destX);
+        if (typeof onDone === 'function') onDone();
+        burrowTimer2 = setTimeout(() => {
+          burrowTimer2 = null;
+          isBurrowing = false;
+          if (!disposed) stage.removeAttribute('data-pet-burrow');
+        }, 300);
+      }, 225);
+    }
+
+    function triggerLandBounce() {
+      if (landTimer) clearTimeout(landTimer);
+      stage.setAttribute('data-pet-land', '1');
+      landTimer = setTimeout(() => {
+        landTimer = null;
+        if (!disposed) stage.removeAttribute('data-pet-land');
+      }, 340);
+    }
+
+    function triggerPastelAura() {
+      if (auraTimer) clearTimeout(auraTimer);
+      stage.setAttribute('data-pet-aura', '1');
+      spawnBurst('★', -110);
+      spawnBurst('✦', 20);
+      auraTimer = setTimeout(() => {
+        auraTimer = null;
+        if (!disposed) stage.removeAttribute('data-pet-aura');
+      }, 6000);
+    }
+
+    function scheduleNextDecision(minMs, maxMs) {
+      if (wanderTimer) clearTimeout(wanderTimer);
+      if (disposed || isTucked || wasThinking || dragState.active || isBurrowing) return;
+      const delay = minMs + Math.round(Math.random() * (maxMs - minMs));
+      wanderTimer = setTimeout(() => {
+        wanderTimer = null;
+        if (disposed || isTucked || wasThinking || dragState.active || isBurrowing || petState !== 'idle') return;
+        const maxX = getMaxX();
+        const canWalk = maxX > 120 && !isReducedMotion();
+        if (canWalk && Math.random() < 0.58) {
+          startRandomWalk(maxX);
+        } else {
+          enterAutoSleep();
+        }
+      }, delay);
+    }
+
+    function startRandomWalk(maxX, explicitTargetX, speedPxPerSec, onArrive) {
+      let targetX = typeof explicitTargetX === 'number' ? explicitTargetX : petX;
+      if (typeof explicitTargetX !== 'number') {
+        const minBound = Math.round(maxX * 0.08);
+        const maxBound = Math.round(maxX * 0.92);
+        for (let i = 0; i < 6; i++) {
+          const cand = minBound + Math.round(Math.random() * (maxBound - minBound));
+          if (Math.abs(cand - petX) >= 84) {
+            targetX = cand;
+            break;
+          }
+        }
+        if (Math.abs(targetX - petX) < 32) {
+          targetX = petX > maxX * 0.5 ? minBound : maxBound;
+        }
+      }
+      targetX = Math.max(0, Math.min(maxX, Math.round(targetX)));
+      const dist = Math.abs(targetX - petX);
+      const speed = speedPxPerSec || 44;
+      const durationMs = Math.max(700, Math.min(7200, Math.round((dist / speed) * 1000)));
+      stage.setAttribute('data-pet-dir', targetX < petX ? 'left' : 'right');
+      setPetState('walk');
+      // 两帧过渡安全落盘后再触发平滑位移动画
+      requestAnimationFrame(() => {
+        if (!disposed && petState === 'walk') {
+          applyX(targetX, durationMs, 'linear');
+        }
+      });
+      walkEndTimer = setTimeout(() => {
+        walkEndTimer = null;
+        if (!disposed && petState === 'walk') {
+          stage.removeAttribute('data-pet-dir');
+          stage.removeAttribute('data-pet-chase');
+          if (typeof onArrive === 'function') {
+            onArrive();
+          } else {
+            setPetState('idle');
+          }
+        }
+      }, durationMs + 50);
+    }
+
+    function enterAutoSleep() {
+      setPetState('sleep');
+      const napMs = 16000 + Math.round(Math.random() * 11000);
+      wakeTimer = setTimeout(() => {
+        wakeTimer = null;
+        if (!disposed && !isTucked && !wasThinking && !dragState.active && petState === 'sleep') {
+          stage.removeAttribute('data-pet-peek');
+          setPetState('idle');
+        }
+      }, napMs);
+    }
+
+    function setPetState(nextState, revertAfterMs) {
+      if (disposed) return;
+      if (stateRevertTimer) {
+        clearTimeout(stateRevertTimer);
+        stateRevertTimer = null;
+      }
+      if (nextState !== 'walk' && nextState !== 'drag') {
+        if (!dropTimer) freezeWalkerInPlace();
+        chasingSnack = false;
+        stage.removeAttribute('data-pet-chase');
+      }
+      if (nextState !== 'sleep' && wakeTimer) {
+        clearTimeout(wakeTimer);
+        wakeTimer = null;
+      }
+      if (nextState !== 'sleep') {
+        stage.removeAttribute('data-pet-peek');
+      }
+      if (nextState !== 'drag') {
+        bodyWrap.style.transform = '';
+      }
+      petState = isTucked && nextState !== 'thinking' && nextState !== 'happy' && nextState !== 'drag' ? 'sleep' : nextState;
+      stage.setAttribute('data-pet-state', petState);
+      syncLookAttr();
+      refreshTexts();
+
+      if (petState === 'idle' && !isTucked && !wasThinking && !dragState.active && !isBurrowing) {
+        scheduleNextDecision(10000, 17000);
+      } else if (petState === 'thinking' || petState === 'happy' || petState === 'drag') {
+        if (wanderTimer) {
+          clearTimeout(wanderTimer);
+          wanderTimer = null;
+        }
+      }
+
+      if (revertAfterMs > 0) {
+        stateRevertTimer = setTimeout(() => {
+          stateRevertTimer = null;
+          if (!disposed && !wasThinking && !dragState.active) {
+            setPetState(isTucked ? 'sleep' : 'idle');
+          }
+        }, revertAfterMs);
+      }
+    }
+
+    function triggerHappyPat() {
+      if (wasThinking || dragState.active) return;
+      const now = Date.now();
+      petCombo = now - lastPetClickAt < 1600 ? petCombo + 1 : 1;
+      lastPetClickAt = now;
+      emoteIdx = (emoteIdx + 1) % EMOTES.length;
+      stage.removeAttribute('data-pet-dir');
+      stage.removeAttribute('data-pet-peek');
+      if (petCombo >= 3) {
+        spawnBurst(EMOTES[emoteIdx], -95);
+        spawnBurst(EMOTES[(emoteIdx + 1) % EMOTES.length], 5);
+      } else {
+        spawnBurst(EMOTES[emoteIdx], -50);
+      }
+      if (petCombo >= 7) {
+        petCombo = 0;
+        triggerPastelAura();
+      }
+      setPetState('happy', 1750);
+    }
+
+    function getPetHost() {
+      const box = document.querySelector('[data-testid="agent-input-box"]');
+      if (box && box.isConnected) return box;
+      const composer = document.getElementById('antigravity.agentSidePanelInputBox') || document.querySelector('.surface-composer');
+      return composer && composer.parentElement && composer.parentElement.isConnected ? composer.parentElement : null;
+    }
+
+    function ensureMounted() {
+      if (disposed) return;
+      const host = getPetHost();
+      if (!host) return;
+      if (stage.parentElement !== host) {
+        host.insertBefore(stage, host.firstChild);
+      }
+      const maxX = getMaxX();
+      if (maxX > 0) {
+        if (petX < 0) {
+          applyX(Math.round(maxX * 0.78), 0);
+        } else if (petX > maxX && !dragState.active && !dropTimer && !isBurrowing) {
+          applyX(maxX, 0);
+        }
+      }
+    }
+
+    function syncThinkingState() {
+      if (disposed || dragState.active) return;
+      ensureMounted();
+      const composer = document.getElementById('antigravity.agentSidePanelInputBox') || document.querySelector('.surface-composer');
+      const cancelBtn = composer ? composer.querySelector('button[data-testid="input-cancel-button"]') : null;
+      const isThinkingNow = Boolean(cancelBtn && cancelBtn.isConnected && cancelBtn.offsetParent !== null);
+      if (isThinkingNow) {
+        if (!wasThinking || petState !== 'thinking') {
+          wasThinking = true;
+          wasCancelled = false;
+          thinkStartAt = Date.now();
+          clearSnack();
+          stage.removeAttribute('data-pet-dir');
+          stage.removeAttribute('data-pet-dropping');
+          const applyThink = () => {
+            if (!disposed && wasThinking) setPetState('thinking');
+          };
+          if (petX < getMaxX() * 0.62 && !isTucked) {
+            burrowToRight(applyThink);
+          } else {
+            clearBehaviorTimers();
+            applyThink();
+          }
+        } else {
+          refreshTexts();
+        }
+      } else if (wasThinking) {
+        wasThinking = false;
+        thinkStartAt = 0;
+        const cancelled = wasCancelled;
+        wasCancelled = false;
+        if (cancelled) {
+          setPetState('idle');
+          triggerComfort();
+        } else {
+          emoteIdx = (emoteIdx + 1) % EMOTES.length;
+          spawnBurst(EMOTES[emoteIdx], -50);
+          setPetState('happy', 2000);
+        }
+      }
+
+      // 陪你翻旧记录：检测回到底部按钮出现时抬头仰望
+      const sbBtn = document.querySelector('button.agy-scroll-bottom');
+      const nextScrollBack = Boolean(
+        sbBtn && sbBtn.isConnected && sbBtn.offsetParent !== null && window.getComputedStyle(sbBtn).opacity !== '0'
+      );
+      if (nextScrollBack !== scrollingBack) {
+        scrollingBack = nextScrollBack;
+        syncLookAttr();
+      }
+
+      // 切到新对话时主动打招呼
+      const convEl = document.querySelector('[data-testid="conversation-view"]');
+      const convKey = convEl ? convEl.getAttribute('data-cascade-id') || '' : document.querySelector('.agy-home') ? '__home__' : '';
+      if (convKey) {
+        if (!lastConvKey) {
+          lastConvKey = convKey;
+        } else if (convKey !== lastConvKey) {
+          lastConvKey = convKey;
+          if (!wasThinking && !isTucked && !isBurrowing) {
+            const greet = () => {
+              if (!disposed && !wasThinking) {
+                spawnBurst('♡', -50);
+                setPetState('happy', 1500);
+              }
+            };
+            if (petX < getMaxX() * 0.62) {
+              burrowToRight(greet);
+            } else {
+              greet();
+            }
+          }
+        }
+      }
+    }
+
+    function runDragFrame() {
+      if (!dragState.active || disposed) {
+        dragState.rafId = 0;
+        return;
+      }
+      dragState.curX = dragState.targetX;
+      dragState.curY = dragState.targetY;
+      const dxSample = dragState.curX - dragState.lastSampleX;
+      dragState.lastSampleX = dragState.curX;
+      dragState.vx = dragState.vx * 0.6 + dxSample * 0.4;
+      const wantTilt = Math.max(-16, Math.min(16, dragState.vx * 0.9));
+      dragState.curTilt += (wantTilt - dragState.curTilt) * 0.28;
+      if (Math.abs(dragState.curTilt) < 0.08 && Math.abs(wantTilt) < 0.08) dragState.curTilt = 0;
+
+      setWalkerTransform(dragState.curX, dragState.curY, 0);
+      bodyWrap.style.transform = 'rotate(' + dragState.curTilt.toFixed(1) + 'deg)';
+      dragState.rafId = requestAnimationFrame(runDragFrame);
+    }
+
+    const onPointerDown = (ev) => {
+      if (ev.button !== 0 || wasThinking || isBurrowing) return;
+      const livePos = readLiveWalkerPos();
+      dragState.down = true;
+      dragState.active = false;
+      dragState.pointerId = ev.pointerId;
+      dragState.startClientX = ev.clientX;
+      dragState.startClientY = ev.clientY;
+      dragState.startPetX = livePos.x;
+      dragState.startYOffset = livePos.y + (isTucked || petState === 'sleep' ? TUCK_Y : 0);
+      dragState.maxX = getMaxX();
+      dragState.targetX = livePos.x;
+      dragState.targetY = dragState.startYOffset;
+      dragState.curX = dragState.targetX;
+      dragState.curY = dragState.targetY;
+      dragState.lastSampleX = dragState.targetX;
+      dragState.vx = 0;
+      dragState.curTilt = 0;
+    };
+
+    const onPointerMove = (ev) => {
+      if (!dragState.down || ev.pointerId !== dragState.pointerId) return;
+      const dx = ev.clientX - dragState.startClientX;
+      const dy = ev.clientY - dragState.startClientY;
+      if (!dragState.active) {
+        if (Math.hypot(dx, dy) <= 3) return;
+        dragState.active = true;
+        clearBehaviorTimers();
+        clearSnack();
+        stage.removeAttribute('data-pet-dir');
+        stage.removeAttribute('data-pet-peek');
+        stage.removeAttribute('data-pet-land');
+        stage.removeAttribute('data-pet-dropping');
+        if (isTucked) {
+          isTucked = false;
+          stage.removeAttribute('data-pet-tucked');
+          try {
+            if (window.localStorage) window.localStorage.setItem(TUCK_KEY, '0');
+          } catch (e) {}
+        }
+        setPetState('drag');
+        try {
+          btn.setPointerCapture(ev.pointerId);
+        } catch (e) {}
+        stopDragRaf();
+        dragState.rafId = requestAnimationFrame(runDragFrame);
+      }
+
+      const rawX = dragState.startPetX + dx;
+      const maxX = dragState.maxX;
+      let clampedX = rawX;
+      if (rawX < 0) clampedX = rawX * 0.25;
+      else if (rawX > maxX) clampedX = maxX + (rawX - maxX) * 0.25;
+
+      const maxLift = -Math.max(180, Math.min(380, Math.round((window.innerHeight || 800) * 0.48)));
+      const baseDragY = (dragState.startYOffset || 0) + dy;
+      dragState.targetX = Math.max(-24, Math.min(maxX + 24, clampedX));
+      dragState.targetY = Math.max(maxLift, Math.min(28, baseDragY));
+    };
+
+    const finishDrag = (ev, cancelled) => {
+      if (!dragState.down || (ev && ev.pointerId !== dragState.pointerId)) return;
+      const wasDragging = dragState.active;
+      const curX = dragState.curX;
+      const curY = dragState.curY;
+      const vx = dragState.vx;
+      const maxX = dragState.maxX || getMaxX();
+      dragState.down = false;
+      dragState.active = false;
+      dragState.pointerId = -1;
+      stopDragRaf();
+      bodyWrap.style.transform = '';
+      try {
+        if (btn.hasPointerCapture && ev && btn.hasPointerCapture(ev.pointerId)) {
+          btn.releasePointerCapture(ev.pointerId);
+        }
+      } catch (e) {}
+
+      if (cancelled) {
+        stage.removeAttribute('data-pet-dropping');
+        applyX(curX, 0);
+        setPetState(isTucked ? 'sleep' : 'idle');
+        return;
+      }
+
+      if (!wasDragging) {
+        if (ev && ev.detail >= 2) return;
+        if (isTucked) {
+          isTucked = false;
+          stage.removeAttribute('data-pet-tucked');
+          try {
+            if (window.localStorage) window.localStorage.setItem(TUCK_KEY, '0');
+          } catch (e) {}
+        }
+        triggerHappyPat();
+        return;
+      }
+
+      const rawFinalX = Math.round(curX + vx * 1.8);
+      const hitLeft = rawFinalX < -8;
+      const hitRight = rawFinalX > maxX + 8;
+      const dropX = Math.max(0, Math.min(maxX, rawFinalX));
+      const reboundX = hitLeft ? Math.min(maxX, 16) : hitRight ? Math.max(0, maxX - 16) : dropX;
+
+      // 向下塞进输入框里松手 -> 顺势躲起来睡觉
+      if (curY > 16) {
+        isTucked = true;
+        stage.setAttribute('data-pet-tucked', '1');
+        try {
+          if (window.localStorage) window.localStorage.setItem(TUCK_KEY, '1');
+        } catch (e) {}
+        applyX(dropX, 0);
+        setPetState('sleep');
+        spawnBurst('zZz', -50);
+        return;
+      }
+
+      petX = reboundX;
+      setPetState('idle');
+      if (curY < -4 && !isReducedMotion()) {
+        // 下落全过程保留 data-pet-dropping 避免高空被 clip-path 截断闪现
+        stage.setAttribute('data-pet-dropping', '1');
+        const dropMs = Math.max(130, Math.min(340, Math.round(120 + Math.abs(curY) * 1.45)));
+        setWalkerTransform(dropX, 0, dropMs, 'cubic-bezier(0.32, 0, 0.67, 0)');
+        dropTimer = setTimeout(() => {
+          dropTimer = null;
+          if (disposed || dragState.active) return;
+          stage.removeAttribute('data-pet-dropping');
+          if (reboundX !== dropX) {
+            setWalkerTransform(reboundX, 0, 170, 'cubic-bezier(0.22, 1, 0.36, 1)');
+            setTimeout(() => {
+              if (!disposed && !dragState.active) setWalkerTransform(petX, 0, 0);
+            }, 175);
+          } else {
+            setWalkerTransform(petX, 0, 0);
+          }
+          triggerLandBounce();
+        }, dropMs);
+      } else {
+        stage.removeAttribute('data-pet-dropping');
+        if (reboundX !== dropX && !isReducedMotion()) {
+          applyX(dropX, 0);
+          requestAnimationFrame(() => {
+            if (!disposed && !dragState.active) applyX(reboundX, 170, 'cubic-bezier(0.22, 1, 0.36, 1)');
+          });
+        } else {
+          applyX(reboundX, 0);
+        }
+        triggerLandBounce();
+      }
+    };
+
+    const onPointerUp = (e) => finishDrag(e, false);
+    const onPointerCancel = (e) => finishDrag(e, true);
+
+    const onContextMenu = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (disposed || wasThinking || dragState.active) return;
+      const maxX = getMaxX();
+      if (maxX < 96) {
+        triggerHappyPat();
+        return;
+      }
+      clearBehaviorTimers();
+      clearSnack();
+      if (isTucked) {
+        isTucked = false;
+        stage.removeAttribute('data-pet-tucked');
+        try {
+          if (window.localStorage) window.localStorage.setItem(TUCK_KEY, '0');
+        } catch (e) {}
+      }
+
+      const goLeft = petX > maxX * 0.5;
+      const offset = 110 + Math.round(Math.random() * Math.min(160, maxX * 0.45));
+      const snackX = Math.max(14, Math.min(maxX - 18, goLeft ? petX - offset : petX + offset));
+      if (Math.abs(snackX - petX) < 48) {
+        triggerHappyPat();
+        return;
+      }
+
+      const snack = document.createElement('div');
+      snack.className = 'ag-pet-snack';
+      snack.setAttribute('data-ag-no-i18n', '1');
+      snack.setAttribute('aria-hidden', 'true');
+      snack.style.setProperty('--ag-snack-x', snackX + 'px');
+
+      const sSvg = document.createElementNS(SVG_NS, 'svg');
+      sSvg.setAttribute('class', 'ag-pet-snack-svg');
+      sSvg.setAttribute('viewBox', '0 0 7 5');
+      const snackRows = SNACK_LIST[Math.floor(Math.random() * SNACK_LIST.length)];
+      sSvg.appendChild(buildPixelGroup('', snackRows));
+      snack.appendChild(sSvg);
+      stage.appendChild(snack);
+      activeSnackEl = snack;
+      chasingSnack = true;
+      stage.setAttribute('data-pet-chase', '1');
+
+      const arriveX = snackX > petX ? Math.max(0, snackX - 36) : Math.min(maxX, snackX + 8);
+      startRandomWalk(maxX, arriveX, 74, () => {
+        chasingSnack = false;
+        stage.removeAttribute('data-pet-chase');
+        if (activeSnackEl) {
+          activeSnackEl.classList.add('is-eaten');
+          const rmSnack = activeSnackEl;
+          snackEatTimer = setTimeout(() => {
+            snackEatTimer = null;
+            if (rmSnack.parentNode) rmSnack.parentNode.removeChild(rmSnack);
+            if (activeSnackEl === rmSnack) activeSnackEl = null;
+          }, 220);
+        }
+        snackCount += 1;
+        emoteIdx = (emoteIdx + 1) % EMOTES.length;
+        if (snackCount >= 3) {
+          snackCount = 0;
+          spawnBurst('♡', -95);
+          spawnBurst('♪', 5);
+          setPetState('happy');
+          stateRevertTimer = setTimeout(() => {
+            stateRevertTimer = null;
+            if (!disposed && !wasThinking && !dragState.active) {
+              enterAutoSleep();
+            }
+          }, 1600);
+        } else {
+          spawnBurst('nom~ ♡', -50);
+          setPetState('happy', 1800);
+        }
+      });
+    };
+
+    const onDblClick = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (dragState.active || isBurrowing) return;
+      isTucked = !isTucked;
+      clearBehaviorTimers();
+      clearSnack();
+      stage.removeAttribute('data-pet-peek');
+      if (isTucked) {
+        stage.setAttribute('data-pet-tucked', '1');
+        setPetState('sleep');
+      } else {
+        stage.removeAttribute('data-pet-tucked');
+        if (!wasThinking) {
+          emoteIdx = (emoteIdx + 1) % EMOTES.length;
+          spawnBurst(EMOTES[emoteIdx], -50);
+          setPetState('happy', 1500);
+        }
+      }
+      try {
+        if (window.localStorage) window.localStorage.setItem(TUCK_KEY, isTucked ? '1' : '0');
+      } catch (e) {}
+      refreshTexts();
+    };
+
+    const onComposerInput = (ev) => {
+      const target = ev.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest('[data-testid="agent-input-box"], .surface-composer')) return;
+      if (!target.matches('[data-lexical-editor="true"], [contenteditable="true"], textarea')) return;
+      if (wasThinking || dragState.active || chasingSnack || isBurrowing) return;
+      if (petState === 'sleep' || isTucked) {
+        stage.setAttribute('data-pet-peek', '1');
+        if (peekTimer) clearTimeout(peekTimer);
+        peekTimer = setTimeout(() => {
+          peekTimer = null;
+          if (!disposed) stage.removeAttribute('data-pet-peek');
+        }, 2200);
+        return;
+      }
+      const maxX = getMaxX();
+      if (maxX > 120 && petX < maxX * 0.62) {
+        burrowToRight(() => {
+          if (!disposed && !wasThinking) setPetState('typing', 2200);
+        });
+        return;
+      }
+      setPetState('typing', 2200);
+    };
+
+    const onCancelBtnClick = (ev) => {
+      if (ev.target instanceof Element && ev.target.closest('button[data-testid="input-cancel-button"]')) {
+        wasCancelled = true;
+      }
+    };
+
+    const onResize = () => {
+      if (petState !== 'walk' && !dragState.active && !dropTimer && !isBurrowing) {
+        const maxX = getMaxX();
+        if (maxX > 0 && petX > maxX) applyX(maxX, 0);
+      }
+    };
+
+    btn.addEventListener('pointerdown', onPointerDown);
+    btn.addEventListener('pointermove', onPointerMove);
+    btn.addEventListener('pointerup', onPointerUp);
+    btn.addEventListener('pointercancel', onPointerCancel);
+    btn.addEventListener('dblclick', onDblClick);
+    btn.addEventListener('contextmenu', onContextMenu);
+    document.addEventListener('input', onComposerInput, true);
+    document.addEventListener('keydown', onComposerInput, true);
+    document.addEventListener('click', onCancelBtnClick, true);
+    window.addEventListener('resize', onResize);
+
+    ensureMounted();
+    refreshTexts();
+    if (!isTucked) scheduleNextDecision(7000, 12000);
+    pollTimer = setInterval(syncThinkingState, 700);
+
+    window.__ag_cleanup_fns.push(() => {
+      disposed = true;
+      stopDragRaf();
+      clearBehaviorTimers();
+      clearSnack();
+      if (pollTimer) clearInterval(pollTimer);
+      if (peekTimer) clearTimeout(peekTimer);
+      if (landTimer) clearTimeout(landTimer);
+      if (auraTimer) clearTimeout(auraTimer);
+      if (burrowTimer) clearTimeout(burrowTimer);
+      if (burrowTimer2) clearTimeout(burrowTimer2);
+      if (comfortTimer) clearTimeout(comfortTimer);
+      if (stateRevertTimer) clearTimeout(stateRevertTimer);
+      btn.removeEventListener('pointerdown', onPointerDown);
+      btn.removeEventListener('pointermove', onPointerMove);
+      btn.removeEventListener('pointerup', onPointerUp);
+      btn.removeEventListener('pointercancel', onPointerCancel);
+      btn.removeEventListener('dblclick', onDblClick);
+      btn.removeEventListener('contextmenu', onContextMenu);
+      document.removeEventListener('input', onComposerInput, true);
+      document.removeEventListener('keydown', onComposerInput, true);
+      document.removeEventListener('click', onCancelBtnClick, true);
+      window.removeEventListener('resize', onResize);
+      if (stage.parentNode) stage.parentNode.removeChild(stage);
+    });
+  }
+
+  initChatPet();
 
   // ============================================================================
   // 5. 开放用户自定义前端脚本钩子 (user/custom.js，沙箱异常隔离，同时提供 ctx 与 boot)
