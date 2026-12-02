@@ -13817,6 +13817,11 @@
       return w > PET_W + 16 ? w - PET_W : 0;
     }
 
+    function getHomeX(maxX) {
+      const m = typeof maxX === 'number' ? maxX : getMaxX();
+      return Math.max(0, m - 16);
+    }
+
     function setWalkerTransform(x, y, ms, easing) {
       walker.style.transition = ms > 0 ? 'transform ' + ms + 'ms ' + (easing || 'linear') : 'none';
       walker.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
@@ -13962,8 +13967,8 @@
         if (typeof onDone === 'function') onDone();
         return;
       }
-      const destX = Math.round(maxX * 0.8);
-      if (petX >= maxX * 0.62) {
+      const destX = getHomeX(maxX);
+      if (petX >= maxX * 0.78) {
         if (typeof onDone === 'function') onDone();
         return;
       }
@@ -14038,7 +14043,7 @@
       let targetX = typeof explicitTargetX === 'number' ? explicitTargetX : petX;
       if (typeof explicitTargetX !== 'number') {
         const minBound = Math.round(maxX * 0.08);
-        const maxBound = Math.round(maxX * 0.92);
+        const maxBound = Math.max(0, maxX - 12);
         for (let i = 0; i < 6; i++) {
           const cand = minBound + Math.round(Math.random() * (maxBound - minBound));
           if (Math.abs(cand - petX) >= 84) {
@@ -14171,7 +14176,7 @@
       const maxX = getMaxX();
       if (maxX > 0) {
         if (petX < 0) {
-          applyX(Math.round(maxX * 0.78), 0);
+          applyX(getHomeX(maxX), 0);
         } else if (petX > maxX && !dragState.active && !dropTimer && !isBurrowing) {
           applyX(maxX, 0);
         }
@@ -14195,7 +14200,7 @@
           const applyThink = () => {
             if (!disposed && wasThinking) setPetState('thinking');
           };
-          if (petX < getMaxX() * 0.62 && !isTucked) {
+          if (petX < getMaxX() * 0.78 && !isTucked) {
             burrowToRight(applyThink);
           } else {
             clearBehaviorTimers();
@@ -14244,7 +14249,7 @@
                 setPetState('happy', 1500);
               }
             };
-            if (petX < getMaxX() * 0.62) {
+            if (petX < getMaxX() * 0.78) {
               burrowToRight(greet);
             } else {
               greet();
@@ -14546,7 +14551,7 @@
         return;
       }
       const maxX = getMaxX();
-      if (maxX > 120 && petX < maxX * 0.62) {
+      if (maxX > 120 && petX < maxX * 0.78) {
         burrowToRight(() => {
           if (!disposed && !wasThinking) setPetState('typing', 2200);
         });
