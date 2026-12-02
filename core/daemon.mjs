@@ -1666,16 +1666,21 @@ let cachedHostCfgFileSig = '';
 let cachedHostThemeMode = null;
 
 function isValidDarkPresetName(val) {
-  return val === 'claude-warm' || val === 'onyx' || val === 'forest-night';
+  return val === 'claude-warm' || val === 'onyx';
 }
 
 function normalizeDarkPresetValue(rawVal) {
   const s = String(rawVal || '').trim().toLowerCase();
-  if (s === 'claude-warm' || s === 'warm-paper-night' || s === 'claude-night' || s === '暖炭') {
+  if (
+    s === 'claude-warm' ||
+    s === 'warm-lamp' ||
+    s === 'warm-paper-night' ||
+    s === 'claude-night' ||
+    s === '暖纸深灯' ||
+    s === '暖纸深色' ||
+    s === '暖炭'
+  ) {
     return 'claude-warm';
-  }
-  if (s === 'forest-night' || s === 'qoder-dark' || s === 'forest-dark' || s === '幽林深色') {
-    return 'forest-night';
   }
   return 'onyx';
 }
@@ -1683,24 +1688,8 @@ function normalizeDarkPresetValue(rawVal) {
 function normalizeLightPresetValue(rawVal) {
   const s = String(rawVal || '').trim().toLowerCase();
   if (s === 'native' || s === 'stock' || s === 'original' || s === '原版配色') return 'native';
-  if (s === 'absolutely' || s === 'claude-orange' || s === 'absolutely!' || s === 'absolutely！') {
-    return 'absolutely';
-  }
-  if (
-    s === 'meadow' ||
-    s === 'qoder' ||
-    s === 'qoder-light' ||
-    s === 'grass-green' ||
-    s === '草墨石砚' ||
-    s === '清野草绿'
-  ) {
-    return 'meadow';
-  }
-  if (s === 'claude-desktop-purewhite' || s === 'claude-desktop-official' || s === 'claudedesktop 净白') {
-    return 'claude-desktop-purewhite';
-  }
-  if (s === 'vintage-deep' || s === 'absoulutely-chuanban' || s === '复古深色') {
-    return 'vintage-deep';
+  if (s === 'iris-lilac' || s === 'iris' || s === 'lavender' || s === 'lilac' || s === '鸢尾丁香') {
+    return 'iris-lilac';
   }
   return 'morandi';
 }
@@ -9597,7 +9586,7 @@ function attachTarget(target, endpoint) {
       const schedulePendingRetry = () => {
         clearPendingTimer();
         if (!pendingProbe || hostConfirmed || nonHostSettled || ws.readyState !== WebSocket.OPEN) return;
-        if (pendingRetryCount >= 40) {
+        if (pendingRetryCount >= 90) {
           pendingProbe = false;
           if (attachedTargets.get(target.id)?.ws === ws) {
             attachedTargets.delete(target.id);

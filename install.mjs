@@ -2712,24 +2712,18 @@ async function runInstall() {
   const isCustomSandboxTarget =
     hasFlag('--target-dir') && !isSameTargetPath(targetDir, defaultTarget) && !hasFlag('--register-service');
 
-  const VALID_LIGHT_PRESETS = new Set([
-    'native',
-    'morandi',
-    'absolutely',
-    'meadow',
-    'high-contrast',
-    'claude-desktop-purewhite',
-    'vintage-deep'
-  ]);
-  const VALID_DARK_PRESETS = new Set(['onyx', 'claude-warm', 'forest-night']);
+  const VALID_LIGHT_PRESETS = new Set(['native', 'morandi', 'coral-oat', 'iris-lilac', 'high-contrast']);
+  const VALID_DARK_PRESETS = new Set(['onyx', 'starlight-water', 'claude-warm', 'warm-lamp']);
   if (preset && !VALID_LIGHT_PRESETS.has(preset)) {
     console.error(
-      `[ERROR] Invalid --preset "${preset}". Expected one of: native, morandi, absolutely, meadow, claude-desktop-purewhite, vintage-deep.`
+      `[ERROR] Invalid --preset "${preset}". Expected one of: native, morandi (coral-oat), iris-lilac.`
     );
     process.exit(1);
   }
   if (darkPreset && !VALID_DARK_PRESETS.has(darkPreset)) {
-    console.error(`[ERROR] Invalid --dark-preset "${darkPreset}". Expected one of: onyx, claude-warm, forest-night.`);
+    console.error(
+      `[ERROR] Invalid --dark-preset "${darkPreset}". Expected one of: onyx (starlight-water), claude-warm (warm-lamp).`
+    );
     process.exit(1);
   }
 
@@ -2825,12 +2819,13 @@ async function runInstall() {
     currentCfg.channel = 'auto';
   }
   if (preset) {
-    currentCfg.preset = preset === 'high-contrast' ? 'morandi' : preset;
-  } else if (!currentCfg.preset || currentCfg.preset === 'high-contrast') {
+    currentCfg.preset = preset === 'high-contrast' || preset === 'coral-oat' ? 'morandi' : preset;
+  } else if (!currentCfg.preset || currentCfg.preset === 'high-contrast' || currentCfg.preset === 'coral-oat') {
     currentCfg.preset = 'morandi';
   }
   if (darkPreset) {
-    currentCfg.darkPreset = darkPreset;
+    currentCfg.darkPreset =
+      darkPreset === 'starlight-water' ? 'onyx' : darkPreset === 'warm-lamp' ? 'claude-warm' : darkPreset;
   } else if (!currentCfg.darkPreset) {
     currentCfg.darkPreset = 'onyx';
   }

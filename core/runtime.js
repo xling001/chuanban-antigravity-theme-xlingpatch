@@ -168,14 +168,10 @@
       enTooltip: '英文原版',
       themeTooltips: {
         native: '原版配色',
-        absolutely: 'Absolutely！',
-        morandi: '莫兰迪色',
-        meadow: '草墨石砚',
-        forestNight: '幽林深色',
-        pureWhite: '素绢浅雾',
-        vintageDeep: '敦煌古壁',
-        warmDark: '暖纸深色',
-        onyx: '深色'
+        morandi: '珊瑚燕麦',
+        irisLilac: '鸢尾丁香',
+        warmDark: '暖纸深灯',
+        onyx: '天星如水'
       },
       extHeading: '本地扩展',
       tokenTab: 'Token 统计',
@@ -219,14 +215,10 @@
       enTooltip: 'Original English',
       themeTooltips: {
         native: '純正テーマ',
-        absolutely: 'Absolutely!',
-        morandi: 'モランディ',
-        meadow: '草墨石硯',
-        forestNight: 'フォレストダーク',
-        pureWhite: 'ピュアホワイト',
-        vintageDeep: 'ヴィンテージ',
-        warmDark: '暖色ダーク',
-        onyx: 'ダーク'
+        morandi: 'コーラルオーツ',
+        irisLilac: 'アイリスライラック',
+        warmDark: '暖紙ランプ',
+        onyx: '星夜'
       },
       extHeading: 'ローカル拡張',
       tokenTab: 'Token 統計',
@@ -269,14 +261,10 @@
     enTooltip: 'Original English',
     themeTooltips: {
       native: 'Original Theme',
-      absolutely: 'Absolutely!',
-      morandi: 'Morandi',
-      meadow: 'Meadow Inkstone',
-      forestNight: 'Forest Night',
-      pureWhite: 'Pure White',
-      vintageDeep: 'Vintage Deep',
-      warmDark: 'Warm Dark',
-      onyx: 'Dark'
+      morandi: 'Coral Oat',
+      irisLilac: 'Iris Lilac',
+      warmDark: 'Warm Lamp',
+      onyx: 'Starlight Water'
     },
     extHeading: 'Local Extensions',
     tokenTab: 'Token Analytics',
@@ -758,41 +746,27 @@
       const defaultLightBg =
         curPreset === 'native'
           ? '#FAFAFA'
-          : curPreset === 'meadow'
-            ? '#E9EDE9'
-            : curPreset === 'absolutely'
-              ? '#F7F5F0'
-              : curPreset === 'vintage-deep'
-                ? '#E3D9C8'
-                : curPreset === 'claude-desktop-purewhite'
-                  ? '#EFECE5'
-                  : '#E8E3D9';
+          : curPreset === 'iris-lilac'
+            ? '#F0EDF7'
+            : '#EFECE5';
       const defaultDarkBg =
         curPreset === 'native'
           ? '#18181A'
           : curDarkPreset === 'claude-warm'
-            ? '#1B1A18'
-            : curDarkPreset === 'forest-night'
-              ? '#131614'
-              : '#101417';
+            ? '#110F0E'
+            : '#090C15';
       const defaultLightFg =
         curPreset === 'native'
           ? '#0A0A0C'
-          : curPreset === 'meadow'
-            ? '#141614'
-            : curPreset === 'absolutely' || curPreset === 'claude-desktop-purewhite'
-              ? '#1F1E1D'
-              : curPreset === 'vintage-deep'
-                ? '#26221C'
-                : '#24221F';
+          : curPreset === 'iris-lilac'
+            ? '#282532'
+            : '#2F2C2A';
       const defaultDarkFg =
         curPreset === 'native'
           ? '#FAFAFA'
           : curDarkPreset === 'claude-warm'
-            ? '#F3F0E4'
-            : curDarkPreset === 'forest-night'
-              ? '#EAEFEA'
-              : '#E4E8E9';
+            ? '#F0ECE6'
+            : '#EEF3FB';
       const fbBg = (customFallbacks && customFallbacks.bg) || (isDark ? defaultDarkBg : defaultLightBg);
       const fbFg = (customFallbacks && customFallbacks.fg) || (isDark ? defaultDarkFg : defaultLightFg);
       // 优先读取不参与 CSS transition 插值的自定义属性 --sidebar / --foreground，从根源避开切换瞬间 2.4%~60% 半过渡色帧（Issue #42）
@@ -935,7 +909,7 @@
       if (document.documentElement) {
         document.documentElement.removeAttribute('data-ag-lang');
       }
-      document.querySelectorAll('button[data-ag-warm-night-btn], button[data-ag-morandi-btn], button[data-ag-meadow-btn], button[data-ag-forest-night-btn]').forEach((el) => el.remove());
+      document.querySelectorAll('button[data-ag-warm-night-btn], button[data-ag-morandi-btn], button[data-ag-meadow-btn], button[data-ag-forest-night-btn], button[data-ag-iris-btn]').forEach((el) => el.remove());
       document.querySelectorAll('svg[data-ag-agy-logo="1"], svg[data-ag-claude-spark="1"]').forEach((el) => el.remove());
       document.querySelectorAll('button[data-ag-native-theme-slot="system"]').forEach((btn) => {
         btn.removeAttribute('data-ag-grad-id');
@@ -2145,33 +2119,22 @@
   const PRESETS = {
     NATIVE: 'native',
     MORANDI: 'morandi',
-    ABSOLUTELY: 'absolutely',
-    MEADOW: 'meadow',
-    HIGH_CONTRAST: 'high-contrast',
-    CLAUDE_PUREWHITE: 'claude-desktop-purewhite',
-    VINTAGE_DEEP: 'vintage-deep',
-    LEGACY_WARM_WHITE: 'chuanban-warm-white',
-    LEGACY_OFFICIAL: 'claude-desktop-official',
-    LEGACY_CHUANBAN: 'absoulutely-chuanban'
+    IRIS_LILAC: 'iris-lilac',
+    HIGH_CONTRAST: 'high-contrast'
   };
 
   const DARK_PRESETS = {
     ONYX: 'onyx',
-    CLAUDE_WARM: 'claude-warm',
-    FOREST_NIGHT: 'forest-night'
+    CLAUDE_WARM: 'claude-warm'
   };
 
   const ALL_CUSTOM_PRESET_NAMES = new Set(Object.values(PRESETS));
-  const CUSTOM_DARK_PRESET_NAMES = new Set([DARK_PRESETS.CLAUDE_WARM, DARK_PRESETS.FOREST_NIGHT]);
+  const CUSTOM_DARK_PRESET_NAMES = new Set([DARK_PRESETS.CLAUDE_WARM]);
   window.__ag_custom_light_preset_set = ALL_CUSTOM_PRESET_NAMES;
   window.__ag_custom_dark_preset_set = CUSTOM_DARK_PRESET_NAMES;
 
   function isKnownDarkPreset(val) {
-    return (
-      val === DARK_PRESETS.CLAUDE_WARM ||
-      val === DARK_PRESETS.ONYX ||
-      val === DARK_PRESETS.FOREST_NIGHT
-    );
+    return val === DARK_PRESETS.CLAUDE_WARM || val === DARK_PRESETS.ONYX;
   }
 
   function resolveNormalizedLightPreset(rawVal) {
@@ -2179,24 +2142,14 @@
     if (s === PRESETS.NATIVE || s === 'stock' || s === 'original' || s === '原版配色') {
       return PRESETS.NATIVE;
     }
-    if (s === PRESETS.ABSOLUTELY || s === 'claude-orange' || s === 'absolutely!' || s === 'absolutely！') {
-      return PRESETS.ABSOLUTELY;
-    }
     if (
-      s === PRESETS.MEADOW ||
-      s === 'qoder' ||
-      s === 'qoder-light' ||
-      s === 'grass-green' ||
-      s === '草墨石砚' ||
-      s === '清野草绿'
+      s === PRESETS.IRIS_LILAC ||
+      s === 'iris' ||
+      s === 'lavender' ||
+      s === 'lilac' ||
+      s === '鸢尾丁香'
     ) {
-      return PRESETS.MEADOW;
-    }
-    if (s === PRESETS.CLAUDE_PUREWHITE || s === PRESETS.LEGACY_OFFICIAL || s === 'claudedesktop 净白') {
-      return PRESETS.CLAUDE_PUREWHITE;
-    }
-    if (s === PRESETS.VINTAGE_DEEP || s === PRESETS.LEGACY_CHUANBAN || s === '复古深色') {
-      return PRESETS.VINTAGE_DEEP;
+      return PRESETS.IRIS_LILAC;
     }
     return PRESETS.MORANDI;
   }
@@ -2250,19 +2203,14 @@
     const s = String(rawVal || '').trim().toLowerCase();
     if (
       s === DARK_PRESETS.CLAUDE_WARM ||
+      s === 'warm-lamp' ||
       s === 'warm-paper-night' ||
       s === 'claude-night' ||
+      s === '暖纸深灯' ||
+      s === '暖纸深色' ||
       s === '暖炭'
     ) {
       return DARK_PRESETS.CLAUDE_WARM;
-    }
-    if (
-      s === DARK_PRESETS.FOREST_NIGHT ||
-      s === 'qoder-dark' ||
-      s === 'forest-dark' ||
-      s === '幽林深色'
-    ) {
-      return DARK_PRESETS.FOREST_NIGHT;
     }
     return DARK_PRESETS.ONYX;
   }
@@ -2996,20 +2944,13 @@
       }
     }
 
-    // Antigravity 官方流线 A 形标志、仿 Claude 近似放射性星芒与 MO 徽标路径
+    // Antigravity 官方流线 A 形标志、珊瑚燕麦柔日/花瓣图标、鸢尾丁香三瓣花图标
     const AGY_BRAND_GLYPH_PATH =
       'M12 3.55C9.45 3.55 7.95 7.85 6.85 12.35C5.95 16.05 4.85 17.65 3.55 18.95C3.05 19.45 3.45 20.3 4.2 20.2C5.45 20.05 6.65 18.45 7.95 15.95C9.2 13.55 10.4 12.4 12 12.4C13.6 12.4 14.8 13.55 16.05 15.95C17.35 18.45 18.55 20.05 19.8 20.2C20.55 20.3 20.95 19.45 20.45 18.95C19.15 17.65 18.05 16.05 17.15 12.35C16.05 7.85 14.55 3.55 12 3.55Z';
-    const CLAUDE_SPARK_RAYS_PATH =
-      'M12 9.7L12 2.6M13.12 10.08L16.1 5.35M13.92 10.92L20.15 7.6M14.2 12.06L19.85 12.26M13.88 13.18L19.9 17.1M13.02 13.94L15.48 18.52M11.94 14.2L11.8 21.25M10.82 13.88L7.76 18.5M10.06 13.06L3.9 16.32M9.8 11.94L4.25 11.74M10.12 10.82L4.1 7.0M10.94 10.06L8.38 5.45';
-    const MO_BADGE_PATH_M =
-      'M1.35 12.45V3.55h1.9l2.75 5.35 2.75-5.35h1.9v8.9H9.0V6.5L6.52 11.3H5.48L3.0 6.5v5.95H1.35Z';
-    const MO_BADGE_PATH_O =
-      'M16.55 3.4c2.48 0 4.18 1.9 4.18 4.6s-1.7 4.6-4.18 4.6-4.18-1.9-4.18-4.6 1.7-4.6 4.18-4.6Zm0 1.6c-1.42 0-2.42 1.2-2.42 3.0s1.0 3.0 2.42 3.0 2.42-1.2 2.42-3.0-1.0-3.0-2.42-3.0Z';
-    const MEADOW_LEAF_OUTLINE_PATH =
-      'M19.5 4.5C13.2 4.5 7.5 8.1 6.2 14.3C5.9 15.8 6.1 17.2 6.7 18.3C7.8 18.9 9.2 19.1 10.7 18.8C16.9 17.5 20.5 11.8 20.5 5.5C20.5 4.95 20.05 4.5 19.5 4.5Z';
-    const MEADOW_LEAF_VEIN_PATH = 'M4.5 20.5L13.5 11.5';
-    const FOREST_PINE_CROWN_PATH = 'M12 3L6.2 10.5H9.6L5 16.8H19L14.4 10.5H17.8L12 3Z';
-    const FOREST_PINE_TRUNK_PATH = 'M12 16.8V21';
+    const CORAL_OAT_RAYS_PATH =
+      'M12 3.2V5.8M12 18.2V20.8M4.38 7.6L6.63 8.9M17.37 15.1L19.62 16.4M4.38 16.4L6.63 15.1M17.37 8.9L19.62 7.6';
+    const IRIS_PETALS_PATH =
+      'M12 3.4C10.1 6.1 10.1 9.6 12 12.2C13.9 9.6 13.9 6.1 12 3.4ZM12 12.2C9.2 9.8 5.8 9.6 4.0 11.7C5.4 13.9 8.7 14.3 12 12.2ZM12 12.2C14.8 9.8 18.2 9.6 20.0 11.7C18.6 13.9 15.3 14.3 12 12.2ZM12 12.2V20.4M9.4 17.2C10.4 16.1 11.3 15.5 12 15.5C12.7 15.5 13.6 16.1 14.6 17.2';
 
     function identifyNativeThemeButtons(group) {
       if (!group || group.nodeType !== 1) return null;
@@ -3022,7 +2963,8 @@
           !ch.hasAttribute('data-ag-warm-night-btn') &&
           !ch.hasAttribute('data-ag-morandi-btn') &&
           !ch.hasAttribute('data-ag-meadow-btn') &&
-          !ch.hasAttribute('data-ag-forest-night-btn')
+          !ch.hasAttribute('data-ag-forest-night-btn') &&
+          !ch.hasAttribute('data-ag-iris-btn')
         ) {
           nativeBtns.push(ch);
         }
@@ -3049,8 +2991,9 @@
           aria === 'light' ||
           aria === '浅色' ||
           aria === '浅色主题' ||
-          aria === 'absolutely！' ||
-          aria === 'absolutely!'
+          aria === '珊瑚燕麦' ||
+          aria === 'coral oat' ||
+          aria === 'コーラルオーツ'
         ) {
           return 'light';
         }
@@ -3059,6 +3002,9 @@
           aria === 'dark' ||
           aria === '深色' ||
           aria === '深色主题' ||
+          aria === '天星如水' ||
+          aria === 'starlight water' ||
+          aria === '星夜' ||
           aria === 'ダーク'
         ) {
           return 'dark';
@@ -3092,22 +3038,10 @@
       if (currentPreset === PRESETS.NATIVE) {
         return uiStr.followSystemNativeDesc;
       }
-      let lightName = uiStr.themeTooltips.morandi;
-      if (currentPreset === PRESETS.ABSOLUTELY) {
-        lightName = uiStr.themeTooltips.absolutely;
-      } else if (currentPreset === PRESETS.MEADOW) {
-        lightName = uiStr.themeTooltips.meadow;
-      } else if (currentPreset === PRESETS.CLAUDE_PUREWHITE) {
-        lightName = uiStr.themeTooltips.pureWhite;
-      } else if (currentPreset === PRESETS.VINTAGE_DEEP) {
-        lightName = uiStr.themeTooltips.vintageDeep;
-      }
+      const lightName =
+        currentPreset === PRESETS.IRIS_LILAC ? uiStr.themeTooltips.irisLilac : uiStr.themeTooltips.morandi;
       const darkName =
-        currentDarkPreset === DARK_PRESETS.CLAUDE_WARM
-          ? uiStr.themeTooltips.warmDark
-          : currentDarkPreset === DARK_PRESETS.FOREST_NIGHT
-            ? uiStr.themeTooltips.forestNight
-            : uiStr.themeTooltips.onyx;
+        currentDarkPreset === DARK_PRESETS.CLAUDE_WARM ? uiStr.themeTooltips.warmDark : uiStr.themeTooltips.onyx;
       return `${uiStr.followSystemLightPrefix}${lightName}${uiStr.followSystemPairSep}${uiStr.followSystemDarkPrefix}${darkName}`;
     }
 
@@ -3116,26 +3050,16 @@
       const currentDarkPreset = document.documentElement.getAttribute('data-ag-dark-preset') || DEFAULT_DARK_PRESET;
       const isNativePreset = currentPreset === PRESETS.NATIVE;
       const isWarmNight = currentDarkPreset === DARK_PRESETS.CLAUDE_WARM;
-      const isForestNight = currentDarkPreset === DARK_PRESETS.FOREST_NIGHT;
       const isDarkNow = isCurrentThemeModeDark();
 
-      // 单一真值源：7 选 1 互斥穷举，从根源上消除双高亮或全灭
+      // 单一真值源：5 选 1 互斥穷举 [A 原版配色 | 珊瑚燕麦 | 鸢尾丁香 | 暖纸深灯 | 天星如水]
       let activeSlot = PRESETS.MORANDI;
       if (isNativePreset) {
         activeSlot = PRESETS.NATIVE;
       } else if (isDarkNow) {
-        activeSlot = isWarmNight
-          ? DARK_PRESETS.CLAUDE_WARM
-          : isForestNight
-            ? DARK_PRESETS.FOREST_NIGHT
-            : DARK_PRESETS.ONYX;
+        activeSlot = isWarmNight ? DARK_PRESETS.CLAUDE_WARM : DARK_PRESETS.ONYX;
       } else {
-        activeSlot =
-          currentPreset === PRESETS.ABSOLUTELY
-            ? PRESETS.ABSOLUTELY
-            : currentPreset === PRESETS.MEADOW
-              ? PRESETS.MEADOW
-              : PRESETS.MORANDI;
+        activeSlot = currentPreset === PRESETS.IRIS_LILAC ? PRESETS.IRIS_LILAC : PRESETS.MORANDI;
       }
 
       const uiStr = getSelfUiStrings();
@@ -3150,41 +3074,17 @@
         if (isThemeBtnPressed(sysBtn)) {
           anyFollowSystem = true;
         }
-        const morandiBtn = group.querySelector('button[data-ag-morandi-btn="1"]');
-        const meadowBtn = group.querySelector('button[data-ag-meadow-btn="1"]');
-        const forestNightBtn = group.querySelector('button[data-ag-forest-night-btn="1"]');
+        const irisBtn = group.querySelector('button[data-ag-iris-btn="1"]');
         const bookBtn = group.querySelector('button[data-ag-warm-night-btn="1"]');
 
-        if (morandiBtn) {
-          const moOn = activeSlot === PRESETS.MORANDI;
-          if (moOn) {
-            if (!morandiBtn.hasAttribute('data-pressed')) morandiBtn.setAttribute('data-pressed', '');
-            if (morandiBtn.getAttribute('aria-pressed') !== 'true') morandiBtn.setAttribute('aria-pressed', 'true');
+        if (irisBtn) {
+          const irisOn = activeSlot === PRESETS.IRIS_LILAC;
+          if (irisOn) {
+            if (!irisBtn.hasAttribute('data-pressed')) irisBtn.setAttribute('data-pressed', '');
+            if (irisBtn.getAttribute('aria-pressed') !== 'true') irisBtn.setAttribute('aria-pressed', 'true');
           } else {
-            if (morandiBtn.hasAttribute('data-pressed')) morandiBtn.removeAttribute('data-pressed');
-            if (morandiBtn.getAttribute('aria-pressed') !== 'false') morandiBtn.setAttribute('aria-pressed', 'false');
-          }
-        }
-
-        if (meadowBtn) {
-          const mdOn = activeSlot === PRESETS.MEADOW;
-          if (mdOn) {
-            if (!meadowBtn.hasAttribute('data-pressed')) meadowBtn.setAttribute('data-pressed', '');
-            if (meadowBtn.getAttribute('aria-pressed') !== 'true') meadowBtn.setAttribute('aria-pressed', 'true');
-          } else {
-            if (meadowBtn.hasAttribute('data-pressed')) meadowBtn.removeAttribute('data-pressed');
-            if (meadowBtn.getAttribute('aria-pressed') !== 'false') meadowBtn.setAttribute('aria-pressed', 'false');
-          }
-        }
-
-        if (forestNightBtn) {
-          const fnOn = activeSlot === DARK_PRESETS.FOREST_NIGHT;
-          if (fnOn) {
-            if (!forestNightBtn.hasAttribute('data-pressed')) forestNightBtn.setAttribute('data-pressed', '');
-            if (forestNightBtn.getAttribute('aria-pressed') !== 'true') forestNightBtn.setAttribute('aria-pressed', 'true');
-          } else {
-            if (forestNightBtn.hasAttribute('data-pressed')) forestNightBtn.removeAttribute('data-pressed');
-            if (forestNightBtn.getAttribute('aria-pressed') !== 'false') forestNightBtn.setAttribute('aria-pressed', 'false');
+            if (irisBtn.hasAttribute('data-pressed')) irisBtn.removeAttribute('data-pressed');
+            if (irisBtn.getAttribute('aria-pressed') !== 'false') irisBtn.setAttribute('aria-pressed', 'false');
           }
         }
 
@@ -3215,27 +3115,15 @@
         }
         const lightBtn = group.querySelector('button[data-ag-native-theme-slot="light"]');
         if (lightBtn) {
-          const wantLightAria = uiStr.themeTooltips.absolutely;
+          const wantLightAria = uiStr.themeTooltips.morandi;
           if (lightBtn.getAttribute('aria-label') !== wantLightAria) {
             lightBtn.setAttribute('aria-label', wantLightAria);
           }
         }
-        if (morandiBtn) {
-          const wantMoAria = uiStr.themeTooltips.morandi;
-          if (morandiBtn.getAttribute('aria-label') !== wantMoAria) {
-            morandiBtn.setAttribute('aria-label', wantMoAria);
-          }
-        }
-        if (meadowBtn) {
-          const wantMdAria = uiStr.themeTooltips.meadow;
-          if (meadowBtn.getAttribute('aria-label') !== wantMdAria) {
-            meadowBtn.setAttribute('aria-label', wantMdAria);
-          }
-        }
-        if (forestNightBtn) {
-          const wantFnAria = uiStr.themeTooltips.forestNight;
-          if (forestNightBtn.getAttribute('aria-label') !== wantFnAria) {
-            forestNightBtn.setAttribute('aria-label', wantFnAria);
+        if (irisBtn) {
+          const wantIrisAria = uiStr.themeTooltips.irisLilac;
+          if (irisBtn.getAttribute('aria-label') !== wantIrisAria) {
+            irisBtn.setAttribute('aria-label', wantIrisAria);
           }
         }
         if (bookBtn) {
@@ -3321,7 +3209,7 @@
       if (slot === 'system') {
         scheduleThemeBtnTooltip(btn, getSelfUiStrings().themeTooltips.native, true);
       } else if (slot === 'light') {
-        scheduleThemeBtnTooltip(btn, getSelfUiStrings().themeTooltips.absolutely, true);
+        scheduleThemeBtnTooltip(btn, getSelfUiStrings().themeTooltips.morandi, true);
       } else if (slot === 'dark') {
         scheduleThemeBtnTooltip(btn, getSelfUiStrings().themeTooltips.onyx, true);
       }
@@ -3425,7 +3313,7 @@
           }
         }
       } else if (slot === 'light') {
-        setRuntimeLightPreset(PRESETS.ABSOLUTELY, true);
+        setRuntimeLightPreset(PRESETS.MORANDI, true);
       } else if (slot === 'dark') {
         if (document.documentElement.getAttribute('data-ag-preset') === PRESETS.NATIVE) {
           setRuntimeLightPreset(window.__ag_last_non_native_light || PRESETS.MORANDI, true);
@@ -3450,7 +3338,7 @@
       const isFollowSystem = isThemeBtnPressed(sysBtn);
       const isDarkNow = isCurrentThemeModeDark();
 
-      if (kind === PRESETS.MORANDI || kind === PRESETS.MEADOW) {
+      if (kind === PRESETS.MORANDI || kind === PRESETS.IRIS_LILAC) {
         setRuntimeLightPreset(kind, true);
         const liveLightBtn = group.querySelector('button[data-ag-native-theme-slot="light"]');
         const sunPressed = isThemeBtnPressed(liveLightBtn);
@@ -3462,7 +3350,7 @@
             window.__ag_internal_sun_click = false;
           }
         }
-      } else if (kind === DARK_PRESETS.CLAUDE_WARM || kind === DARK_PRESETS.FOREST_NIGHT) {
+      } else if (kind === DARK_PRESETS.CLAUDE_WARM) {
         if (document.documentElement.getAttribute('data-ag-preset') === PRESETS.NATIVE) {
           setRuntimeLightPreset(window.__ag_last_non_native_light || PRESETS.MORANDI, true);
         }
@@ -3549,16 +3437,22 @@
       sysBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.native);
       if (sysBtn.hasAttribute('title')) sysBtn.removeAttribute('title');
 
-      // 第 2 格：无损保留 React 原生 svg（由 CSS 隐藏），追加「Absolutely！」仿 Claude 放射性星芒标志
-      if (!lightBtn.querySelector('svg[data-ag-claude-spark="1"]')) {
+      // 第 2 格：「珊瑚燕麦 (morandi)」浅色主力皮肤按钮（柔和暖阳六芒星花图标）
+      let sparkSvg = lightBtn.querySelector('svg[data-ag-claude-spark="1"]');
+      if (sparkSvg && !sparkSvg.hasAttribute('data-ag-coral-oat-icon')) {
+        sparkSvg.remove();
+        sparkSvg = null;
+      }
+      if (!sparkSvg) {
         const origSvg = lightBtn.querySelector('svg');
         if (origSvg && origSvg.parentNode) {
           if (lightBtn.__ag_orig_light_aria === undefined) {
             lightBtn.__ag_orig_light_aria = lightBtn.getAttribute('aria-label') || '';
           }
-          const sparkSvg = document.createElementNS(svgNS, 'svg');
+          sparkSvg = document.createElementNS(svgNS, 'svg');
           sparkSvg.setAttribute('xmlns', svgNS);
           sparkSvg.setAttribute('data-ag-claude-spark', '1');
+          sparkSvg.setAttribute('data-ag-coral-oat-icon', '1');
           sparkSvg.setAttribute('width', '16');
           sparkSvg.setAttribute('height', '16');
           sparkSvg.setAttribute('viewBox', '0 0 24 24');
@@ -3567,27 +3461,33 @@
           const coreCircle = document.createElementNS(svgNS, 'circle');
           coreCircle.setAttribute('cx', '12');
           coreCircle.setAttribute('cy', '12');
-          coreCircle.setAttribute('r', '2.3');
-          coreCircle.setAttribute('fill', 'currentColor');
+          coreCircle.setAttribute('r', '3.3');
+          coreCircle.setAttribute('stroke', 'currentColor');
+          coreCircle.setAttribute('stroke-width', '1.85');
           const raysPath = document.createElementNS(svgNS, 'path');
-          raysPath.setAttribute('d', CLAUDE_SPARK_RAYS_PATH);
+          raysPath.setAttribute('d', CORAL_OAT_RAYS_PATH);
           raysPath.setAttribute('stroke', 'currentColor');
-          raysPath.setAttribute('stroke-width', '1.95');
+          raysPath.setAttribute('stroke-width', '1.85');
           raysPath.setAttribute('stroke-linecap', 'round');
           sparkSvg.appendChild(coreCircle);
           sparkSvg.appendChild(raysPath);
           origSvg.parentNode.appendChild(sparkSvg);
         }
       }
-      lightBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.absolutely);
+      lightBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.morandi);
       if (lightBtn.hasAttribute('title')) lightBtn.removeAttribute('title');
 
-      // 第 5 格：统一深色槽位多语无障碍标签与自定义提示气泡（兼容 EN / 目标语实时切换与卸载还原）
+      // 第 5 格：「天星如水 (onyx)」深色主力槽位
       if (darkBtn.__ag_orig_dark_aria === undefined) {
         darkBtn.__ag_orig_dark_aria = darkBtn.getAttribute('aria-label') || '';
       }
       darkBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.onyx);
       if (darkBtn.hasAttribute('title')) darkBtn.removeAttribute('title');
+
+      // 清理热重载残留的旧 7 键多余按钮
+      group
+        .querySelectorAll('button[data-ag-morandi-btn], button[data-ag-meadow-btn], button[data-ag-forest-night-btn]')
+        .forEach((el) => el.remove());
 
       // 统一动态委托事件，杜绝热更新后旧闭包残留与重复绑定
       const bindNativeSlotOnce = (btn, slot) => {
@@ -3639,151 +3539,51 @@
         } catch (e) {}
       }
 
-      // 第 3 格：在原本书卷的位置新添「MO」按钮（默认激活：莫兰迪色）
-      let morandiBtn = group.querySelector('button[data-ag-morandi-btn="1"]');
-      if (!morandiBtn) {
-        morandiBtn = document.createElement('button');
-        morandiBtn.type = 'button';
-        morandiBtn.setAttribute('data-ag-morandi-btn', '1');
-        morandiBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.morandi);
-        morandiBtn.setAttribute('aria-pressed', 'false');
-        morandiBtn.className = lightBtn.className;
+      // 第 3 格：「鸢尾丁香 (iris-lilac)」浅色独立皮肤按钮（极简三瓣鸢尾线性图标）
+      let irisBtn = group.querySelector('button[data-ag-iris-btn="1"]');
+      if (!irisBtn) {
+        irisBtn = document.createElement('button');
+        irisBtn.type = 'button';
+        irisBtn.setAttribute('data-ag-iris-btn', '1');
+        irisBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.irisLilac);
+        irisBtn.setAttribute('aria-pressed', 'false');
+        irisBtn.className = lightBtn.className;
 
-        const moSpan = document.createElement('span');
-        moSpan.className = 'shrink-0 flex items-center';
-        const moSvg = document.createElementNS(svgNS, 'svg');
-        moSvg.setAttribute('xmlns', svgNS);
-        moSvg.setAttribute('width', '18');
-        moSvg.setAttribute('height', '16');
-        moSvg.setAttribute('viewBox', '0 0 22 16');
-        moSvg.setAttribute('fill', 'currentColor');
-        moSvg.setAttribute('aria-hidden', 'true');
-        const pathM = document.createElementNS(svgNS, 'path');
-        pathM.setAttribute('d', MO_BADGE_PATH_M);
-        const pathO = document.createElementNS(svgNS, 'path');
-        pathO.setAttribute('d', MO_BADGE_PATH_O);
-        pathO.setAttribute('fill-rule', 'evenodd');
-        moSvg.appendChild(pathM);
-        moSvg.appendChild(pathO);
-        moSpan.appendChild(moSvg);
-        morandiBtn.appendChild(moSpan);
+        const irisSpan = document.createElement('span');
+        irisSpan.className = 'shrink-0 flex items-center';
+        const irisSvg = document.createElementNS(svgNS, 'svg');
+        irisSvg.setAttribute('xmlns', svgNS);
+        irisSvg.setAttribute('width', '16');
+        irisSvg.setAttribute('height', '16');
+        irisSvg.setAttribute('viewBox', '0 0 24 24');
+        irisSvg.setAttribute('fill', 'none');
+        irisSvg.setAttribute('aria-hidden', 'true');
+        const irisPath = document.createElementNS(svgNS, 'path');
+        irisPath.setAttribute('d', IRIS_PETALS_PATH);
+        irisPath.setAttribute('stroke', 'currentColor');
+        irisPath.setAttribute('stroke-width', '1.8');
+        irisPath.setAttribute('stroke-linecap', 'round');
+        irisPath.setAttribute('stroke-linejoin', 'round');
+        irisSvg.appendChild(irisPath);
+        irisSpan.appendChild(irisSvg);
+        irisBtn.appendChild(irisSpan);
 
-        morandiBtn.addEventListener('mouseenter', () => {
-          scheduleThemeBtnTooltip(morandiBtn, getSelfUiStrings().themeTooltips.morandi, false);
+        irisBtn.addEventListener('mouseenter', () => {
+          scheduleThemeBtnTooltip(irisBtn, getSelfUiStrings().themeTooltips.irisLilac, false);
         });
-        morandiBtn.addEventListener('mouseleave', hideThemeBtnTooltip);
-        morandiBtn.addEventListener('focus', () => {
-          scheduleThemeBtnTooltip(morandiBtn, getSelfUiStrings().themeTooltips.morandi, false);
+        irisBtn.addEventListener('mouseleave', hideThemeBtnTooltip);
+        irisBtn.addEventListener('focus', () => {
+          scheduleThemeBtnTooltip(irisBtn, getSelfUiStrings().themeTooltips.irisLilac, false);
         });
-        morandiBtn.addEventListener('blur', hideThemeBtnTooltip);
-        morandiBtn.addEventListener('click', (ev) => {
-          window.__ag_handle_custom_theme_btn_click?.(ev, group, PRESETS.MORANDI);
+        irisBtn.addEventListener('blur', hideThemeBtnTooltip);
+        irisBtn.addEventListener('click', (ev) => {
+          window.__ag_handle_custom_theme_btn_click?.(ev, group, PRESETS.IRIS_LILAC);
         });
 
-        group.appendChild(morandiBtn);
+        group.appendChild(irisBtn);
       }
 
-      // 第 4 格：「草墨石砚（meadow）」浅色独立皮肤按钮（单叶新芽线性图标）
-      let meadowBtn = group.querySelector('button[data-ag-meadow-btn="1"]');
-      if (!meadowBtn) {
-        meadowBtn = document.createElement('button');
-        meadowBtn.type = 'button';
-        meadowBtn.setAttribute('data-ag-meadow-btn', '1');
-        meadowBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.meadow);
-        meadowBtn.setAttribute('aria-pressed', 'false');
-        meadowBtn.className = lightBtn.className;
-
-        const mdSpan = document.createElement('span');
-        mdSpan.className = 'shrink-0 flex items-center';
-        const mdSvg = document.createElementNS(svgNS, 'svg');
-        mdSvg.setAttribute('xmlns', svgNS);
-        mdSvg.setAttribute('width', '16');
-        mdSvg.setAttribute('height', '16');
-        mdSvg.setAttribute('viewBox', '0 0 24 24');
-        mdSvg.setAttribute('fill', 'none');
-        mdSvg.setAttribute('aria-hidden', 'true');
-        const leafPath = document.createElementNS(svgNS, 'path');
-        leafPath.setAttribute('d', MEADOW_LEAF_OUTLINE_PATH);
-        leafPath.setAttribute('stroke', 'currentColor');
-        leafPath.setAttribute('stroke-width', '1.9');
-        leafPath.setAttribute('stroke-linecap', 'round');
-        leafPath.setAttribute('stroke-linejoin', 'round');
-        const veinPath = document.createElementNS(svgNS, 'path');
-        veinPath.setAttribute('d', MEADOW_LEAF_VEIN_PATH);
-        veinPath.setAttribute('stroke', 'currentColor');
-        veinPath.setAttribute('stroke-width', '1.9');
-        veinPath.setAttribute('stroke-linecap', 'round');
-        mdSvg.appendChild(leafPath);
-        mdSvg.appendChild(veinPath);
-        mdSpan.appendChild(mdSvg);
-        meadowBtn.appendChild(mdSpan);
-
-        meadowBtn.addEventListener('mouseenter', () => {
-          scheduleThemeBtnTooltip(meadowBtn, getSelfUiStrings().themeTooltips.meadow, false);
-        });
-        meadowBtn.addEventListener('mouseleave', hideThemeBtnTooltip);
-        meadowBtn.addEventListener('focus', () => {
-          scheduleThemeBtnTooltip(meadowBtn, getSelfUiStrings().themeTooltips.meadow, false);
-        });
-        meadowBtn.addEventListener('blur', hideThemeBtnTooltip);
-        meadowBtn.addEventListener('click', (ev) => {
-          window.__ag_handle_custom_theme_btn_click?.(ev, group, PRESETS.MEADOW);
-        });
-
-        group.appendChild(meadowBtn);
-      }
-
-      // 第 5 格：「幽林深色（forest-night）」深色独立皮肤按钮（双层松林线性图标）
-      let forestNightBtn = group.querySelector('button[data-ag-forest-night-btn="1"]');
-      if (!forestNightBtn) {
-        forestNightBtn = document.createElement('button');
-        forestNightBtn.type = 'button';
-        forestNightBtn.setAttribute('data-ag-forest-night-btn', '1');
-        forestNightBtn.setAttribute('aria-label', getSelfUiStrings().themeTooltips.forestNight);
-        forestNightBtn.setAttribute('aria-pressed', 'false');
-        forestNightBtn.className = lightBtn.className;
-
-        const fnSpan = document.createElement('span');
-        fnSpan.className = 'shrink-0 flex items-center';
-        const fnSvg = document.createElementNS(svgNS, 'svg');
-        fnSvg.setAttribute('xmlns', svgNS);
-        fnSvg.setAttribute('width', '16');
-        fnSvg.setAttribute('height', '16');
-        fnSvg.setAttribute('viewBox', '0 0 24 24');
-        fnSvg.setAttribute('fill', 'none');
-        fnSvg.setAttribute('aria-hidden', 'true');
-        const crownPath = document.createElementNS(svgNS, 'path');
-        crownPath.setAttribute('d', FOREST_PINE_CROWN_PATH);
-        crownPath.setAttribute('stroke', 'currentColor');
-        crownPath.setAttribute('stroke-width', '1.85');
-        crownPath.setAttribute('stroke-linecap', 'round');
-        crownPath.setAttribute('stroke-linejoin', 'round');
-        const trunkPath = document.createElementNS(svgNS, 'path');
-        trunkPath.setAttribute('d', FOREST_PINE_TRUNK_PATH);
-        trunkPath.setAttribute('stroke', 'currentColor');
-        trunkPath.setAttribute('stroke-width', '1.85');
-        trunkPath.setAttribute('stroke-linecap', 'round');
-        fnSvg.appendChild(crownPath);
-        fnSvg.appendChild(trunkPath);
-        fnSpan.appendChild(fnSvg);
-        forestNightBtn.appendChild(fnSpan);
-
-        forestNightBtn.addEventListener('mouseenter', () => {
-          scheduleThemeBtnTooltip(forestNightBtn, getSelfUiStrings().themeTooltips.forestNight, false);
-        });
-        forestNightBtn.addEventListener('mouseleave', hideThemeBtnTooltip);
-        forestNightBtn.addEventListener('focus', () => {
-          scheduleThemeBtnTooltip(forestNightBtn, getSelfUiStrings().themeTooltips.forestNight, false);
-        });
-        forestNightBtn.addEventListener('blur', hideThemeBtnTooltip);
-        forestNightBtn.addEventListener('click', (ev) => {
-          window.__ag_handle_custom_theme_btn_click?.(ev, group, DARK_PRESETS.FOREST_NIGHT);
-        });
-
-        group.appendChild(forestNightBtn);
-      }
-
-      // 第 6 格：书卷「暖纸深色」按钮
+      // 第 4 格：书卷「暖纸深灯 (claude-warm)」按钮
       let bookBtn = group.querySelector('button[data-ag-warm-night-btn="1"]');
       if (!bookBtn) {
         bookBtn = document.createElement('button');
@@ -6648,9 +6448,31 @@
       }
       if (typeof replacement === 'string') {
         if (RE_HAS_CJK.test(replacement) && RE_PURE_ALPHA.test(raw)) {
+          if (
+            raw.charCodeAt(0) === 32 &&
+            raw.charCodeAt(raw.length - 1) !== 32 &&
+            contextEl &&
+            typeof contextEl.closest === 'function' &&
+            contextEl.closest('[data-testid="model-selector-trigger"]')
+          ) {
+            return ' ' + replacement;
+          }
           return replacement;
         }
         return raw.replace(trimmed, () => replacement);
+      }
+
+      if (
+        trimmed.indexOf('·') !== -1 &&
+        contextEl &&
+        typeof contextEl.closest === 'function' &&
+        contextEl.closest('[data-testid="model-selector-trigger"]')
+      ) {
+        const mEffCtx = trimmed.match(/^(Extra\s+High|Minimal|Low|Medium|High|Extra|XHigh|Max)(\s*·\s*.+)$/i);
+        if (mEffCtx) {
+          const effZh = EFFORT_MAP[mEffCtx[1].replace(/\s+/g, ' ').toLowerCase()];
+          if (effZh) return raw.replace(trimmed, () => effZh + mEffCtx[2]);
+        }
       }
 
       // 2. 快速短路：不含任何英文字母直接跳过动态正则
