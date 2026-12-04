@@ -4320,8 +4320,8 @@
   // 3.5 模型名称同行实时指标胶囊 (Scheme C: TPS · TTFT · Ctx/256k · Out + Hover 详情卡)
   // 支持多窗格/多分屏与 /btw 独立挂载、动态宽度折行及标题外挂告警一键复制桥接。
   // ============================================================================
-  const MIDDLE_ENTER_BOTTOM_PX = 108;
-  const MIDDLE_EXIT_BOTTOM_PX = 124;
+  const MIDDLE_ENTER_BOTTOM_PX = 165;
+  const MIDDLE_EXIT_BOTTOM_PX = 180;
   // Click pill -> bridge to Antigravity's native context/quota popover (set false to fall back to pinning our tooltip).
   const BRIDGE_OFFICIAL_QUOTA_ON_CLICK = true;
   const CASCADE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -5171,7 +5171,7 @@
     }
 
     const rowState = syncMetricsResizeObserver(box, bottomRow, leftGroup, rightGroup);
-    const targetInlineGroup = rightGroup || leftGroup;
+    const targetInlineGroup = leftGroup;
 
     const isMountedHere =
       pill.parentElement === targetInlineGroup ||
@@ -5211,8 +5211,8 @@
       rowState.lastSig = curLayoutSig;
       rowState.lastRowW = rowW;
     }
-    const availMiddleW = rowW - leftW - rightW - 14;
-    const enterBottomPx = Math.max(MIDDLE_ENTER_BOTTOM_PX, neededPillW + 6);
+    const availMiddleW = rowW - leftW - rightW - 8;
+    const enterBottomPx = Math.max(MIDDLE_ENTER_BOTTOM_PX, neededPillW);
     const exitBottomPx = Math.max(MIDDLE_EXIT_BOTTOM_PX, enterBottomPx + 16);
 
     const prevMode = resetHysteresis ? 'middle' : pill.getAttribute('data-ag-row-mode') || 'middle';

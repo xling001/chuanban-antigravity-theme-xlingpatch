@@ -5939,12 +5939,11 @@ function parseConversationMetrics(cascadeId, endpointOrDir, precomputedState = n
       const subInlineHtml =
         childCount > 0 ? `<span class="ag-sep">·</span><span class="ag-sub-badge">+${childCount} sub</span>` : '';
       inlineHtml = [
-        ringSvg,
-        `<span class="ag-ring-after ${ctxClass}">${clampedPct}%</span>`,
-        `<span class="ag-sep">·</span>`,
-        `<span class="ag-pill-cache-seg">${isEnMetrics ? 'Cache' : '缓'} ${cachePctInt}%</span>`,
-        `<span class="ag-sep">·</span>`,
         `<span>${Math.round(displayTps)} tok/s</span>`,
+        `<span class="ag-sep">·</span>`,
+        `<span>${useStream ? 'TTFT' : 'Hold'} ${last.ttft.toFixed(1)}s</span>`,
+        `<span class="ag-sep">·</span>`,
+        `<span>Ctx ${fmtTok(last.ctx)}/${limitStr} <span class="${ctxClass}">(${ctxPct}%)</span></span>`,
         `<span class="ag-sep">·</span>`,
         `<span>Out ${fmtTok(last.outTok)}</span>`,
         compactPillTag,
@@ -6025,9 +6024,9 @@ function parseConversationMetrics(cascadeId, endpointOrDir, precomputedState = n
     } else {
       inlineHtml = [
         ringSvg,
-        `<span class="ag-ring-after ${ctxClass}">${clampedPct}%</span>`,
+        `<span class="ag-ring-after">${Math.round(displayTps)} tok/s</span>`,
         `<span class="ag-sep">·</span>`,
-        `<span class="ag-pill-cache-seg">${isEnMetrics ? 'Cache' : '缓'} ${cachePctInt}%</span>`,
+        `<span>${useStream ? 'TTFT' : 'Hold'} ${last.ttft.toFixed(1)}s</span>`,
         compactPillTag,
         zhWarnInlineHtml
       ].join('');
