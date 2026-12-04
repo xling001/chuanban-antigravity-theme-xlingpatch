@@ -5029,9 +5029,17 @@
     window.__ag_active_tooltip_pill = pill;
     const r = pill.getBoundingClientRect();
     const ttWidth = Math.min(480, Math.max(350, tt.offsetWidth || 400));
-    const preferRightAlign = r.right > window.innerWidth * 0.45;
-    const rawLeft = preferRightAlign ? r.right - ttWidth : r.left;
-    const left = Math.max(12, Math.min(rawLeft, window.innerWidth - ttWidth - 16));
+    const rawLeft = Math.round(r.left + r.width / 2 - ttWidth * 0.4);
+    const rawId = String(SELECTORS.inputBoxId || '').trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const ownerBox = (rawId && pill.closest('[id="' + rawId + '"]')) || pill.closest('.surface-composer');
+    const boxRect = ownerBox && ownerBox.getBoundingClientRect ? ownerBox.getBoundingClientRect() : null;
+    let minLeft = 12;
+    let maxLeft = window.innerWidth - ttWidth - 16;
+    if (boxRect && boxRect.width >= ttWidth + 16) {
+      minLeft = Math.max(12, Math.round(boxRect.left + 8));
+      maxLeft = Math.min(maxLeft, Math.round(boxRect.right - ttWidth - 8));
+    }
+    const left = Math.max(minLeft, Math.min(rawLeft, Math.max(minLeft, maxLeft)));
     const bottomPx = Math.min(window.innerHeight - r.top + 8, window.innerHeight - (tt.offsetHeight || 240) - 12);
     tt.style.left = left + 'px';
     tt.style.bottom = Math.max(8, bottomPx) + 'px';
