@@ -299,7 +299,7 @@
   "Manage project folders, agent settings, and permissions.": "管理项目目录、Agent 设置及权限。",
   "Manage your plan, credentials, and general preferences.": "管理您的订阅方案、凭证及常规偏好。",
   "Enable telemetry": "启用遥测数据上报",
-  "When toggled on, Antigravity collects usage data to help Google enhance performance and features.": "开启后，Antigravity 将收集匿名使用数据以帮助 Google 改进性能与功能。",
+  "When toggled on, Antigravity collects usage data to help Google enhance performance and features.": "开启后，Antigravity 将收集使用数据，帮助 Google 改进性能和功能。",
   "Marketing emails": "产品推广邮件",
   "Receive product updates, tips, and promotions from Google Antigravity via email.": "通过电子邮件接收 Google Antigravity 的产品更新、使用技巧和优惠信息。",
   "Your Plan:": "当前套餐：",
@@ -688,7 +688,7 @@
   "Needs Attention": "需要处理",
   "In Progress": "进行中",
   "Blocked": "已阻塞",
-  "Blocked, needs input": "已阻塞，等待输入",
+  "Blocked, needs input": "已阻止，需要输入",
   "Idle": "空闲",
   "Web Preview": "网页预览",
   "Code Preview": "代码预览",
@@ -2422,5 +2422,13 @@
   "SSH Host": "SSH 主机",
   "Search Hosts...": "搜索主机...",
   "Search Hosts…": "搜索主机…",
-  "SSH Config": "SSH 配置"
+  "SSH Config": "SSH 配置",
+  "Side Question Conversation Log": "支线提问对话日志",
+  "Collapse Plugins": "收起扩展插件",
+  "Expand Plugins": "展开扩展插件",
+  "Copy message link": "复制消息链接",
+  "Browse MCP resources": "浏览 MCP 资源",
+  "Add automation": "添加自动化任务",
+  "Allow access to this resource?": "允许访问此资源？",
+  "Waiting for computer app access approval": "等待计算机应用访问审批"
 }

@@ -122,6 +122,7 @@
       googleFonts: true,
       composerWaxSeal: true,
       chatPet: true,
+      cjkTildeFix: true,
       perfShield: true,
       perfShieldContain: false,
       contextMenu: true,
@@ -129,7 +130,7 @@
       coldBootHealer: true,
       zoomShortcuts: true,
       cdpAutoRelaunch: true,
-      updateCheck: true,
+      updateCheck: false,
       customCss: true,
       customJs: true
     },
@@ -322,16 +323,31 @@
     return !HAS_LOCALE_PACK || window.__ag_runtime_ui_lang === 'en';
   }
 
+  function isOfficialZhLocaleActive() {
+    try {
+      const htmlLang = String(document.documentElement?.lang || '').trim().toLowerCase();
+      if (/^zh(?:-|$)/.test(htmlLang)) return true;
+      const chromeLang = String(window.chrome?.i18n?.getUILanguage?.() || '').trim().toLowerCase();
+      if (/^zh(?:-|$)/.test(chromeLang)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function shouldRunCustomI18n() {
+    return !isUiEnglish() && !isOfficialZhLocaleActive();
+  }
+
   function getSelfUiStrings() {
     return isUiEnglish() ? EN_UI_STRINGS : LOCALE_META[INSTALLED_LOCALE] || LOCALE_META['zh-CN'];
   }
 
   if (ENABLED && document.documentElement) {
     document.documentElement.setAttribute('data-ag-lang', isUiEnglish() ? 'en' : INSTALLED_LOCALE);
+    document.documentElement.toggleAttribute('data-ag-official-i18n', isOfficialZhLocaleActive());
   }
 
   const DEFAULT_EXCLUDE_I18N =
-    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .pdf-sdk-root, .view-lines, .xterm, .code-line .line-content, .code-line .token, [class*="onyx-key"], .prose, .markdown, .group\\/file-title, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid^="conversation-group-"], [data-testid^="conversation-project-"], [data-testid^="sidebar-agent-row-"] span.truncate, [data-testid="sidebar-agent-hover-card-title"], [data-testid="coordinator-hover-card-title"], [data-testid="coordinator-card-title"], [data-testid="coordinator-card-latest-line"], [data-testid="context-provider-hover-card-title"], [data-testid="ask-question-header-text"], [data-testid="ask-question-option-text"], [data-testid="doc-row-title"], [data-testid="conversation-navigator-turn"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="automation-command-text"], [data-testid="dynamic-oauth-callback-uri"], [data-testid="live-browser-tab-address"], [data-testid="workspace-trust-folder"], [data-testid="computer-confirmation-agent"], [data-testid="computer-confirmation-message"], [data-testid="computer-app-policy-message"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title, #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop';
+    'code, pre, kbd, samp, textarea, input, style, script, noscript, [contenteditable="true"], [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .pdf-sdk-root, .pdf-viewer, .pdfViewer, .pdf-viewport, .page-container, .textLayer, .annotationLayer, .canvasWrapper, [data-page-number], canvas, .view-lines, .xterm, .code-line .line-content, .code-line .token, [class*="onyx-key"], .prose, .markdown, .group\\/file-title, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="conversation-row-sidebar"] a[href^="/c/"], [data-testid="conversation-row-sidebar"] span.truncate, [data-testid="conversation-row-history"] a[href^="/c/"], [data-testid="conversation-row-history"] span.truncate, [data-testid^="conversation-group-"], [data-testid^="conversation-project-"], [data-testid^="sidebar-agent-row-"] span.truncate, [data-testid="sidebar-agent-hover-card-title"], [data-testid="coordinator-hover-card-title"], [data-testid="coordinator-card-title"], [data-testid="coordinator-card-latest-line"], [data-testid="context-provider-hover-card-title"], [data-testid="ask-question-header-text"], [data-testid="ask-question-option-text"], [data-testid="doc-row-title"], [data-testid="conversation-navigator-turn"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="automation-command-text"], [data-testid="dynamic-oauth-callback-uri"], [data-testid="live-browser-tab-address"], [data-testid="workspace-trust-folder"], [data-testid="computer-confirmation-agent"], [data-testid="computer-confirmation-message"], [data-testid="computer-app-policy-message"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], [data-testid="sidebar-agent-row-summary"], [data-testid="sidebar-agent-row-provisioning-status"], [data-testid="conversation-hover-card-machine-name"], [data-testid="mobile-deployment-name"], [data-testid="breadcrumb-collapsible-label"], .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title, #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop';
 
   function cleanupTokenAnalyticsDom() {
     try {
@@ -892,12 +908,8 @@
       window.__ag_cached_update_status = null;
       try {
         delete window.__ag_navigate_to_conversation;
-        delete window.__ag_amark_create_conversation;
-        delete window.__ag_ensure_amark_aux_pane;
       } catch (e) {
         window.__ag_navigate_to_conversation = undefined;
-        window.__ag_amark_create_conversation = undefined;
-        window.__ag_ensure_amark_aux_pane = undefined;
       }
       if (window.__ag_cm_translate_listener) {
         try {
@@ -909,7 +921,15 @@
       window.__ag_lookup_user_override = null;
       if (document.documentElement) {
         document.documentElement.removeAttribute('data-ag-lang');
+        document.documentElement.removeAttribute('data-ag-official-i18n');
       }
+      document.querySelectorAll('[data-ag-slash-wrap-row]').forEach((el) => el.removeAttribute('data-ag-slash-wrap-row'));
+      document.querySelectorAll('[data-ag-closed-shelf-wrap]').forEach((el) => el.removeAttribute('data-ag-closed-shelf-wrap'));
+      document.querySelectorAll('[data-ag-composer-tray]').forEach((el) => el.removeAttribute('data-ag-composer-tray'));
+      document.querySelectorAll('[data-ag-fade-active]').forEach((el) => el.removeAttribute('data-ag-fade-active'));
+      document.querySelectorAll('[data-ag-lexical-wrap]').forEach((el) => el.removeAttribute('data-ag-lexical-wrap'));
+      document.querySelectorAll('[data-ag-has-pet]').forEach((el) => el.removeAttribute('data-ag-has-pet'));
+      window.__ag_is_pdf_subtree = null;
       document.querySelectorAll('button[data-ag-warm-night-btn], button[data-ag-morandi-btn], button[data-ag-meadow-btn], button[data-ag-forest-night-btn], button[data-ag-iris-btn]').forEach((el) => el.remove());
       document.querySelectorAll('svg[data-ag-agy-logo="1"], svg[data-ag-claude-spark="1"]').forEach((el) => el.remove());
       document.querySelectorAll('button[data-ag-native-theme-slot="system"]').forEach((btn) => {
@@ -1308,6 +1328,190 @@
     mountOrUpdateStyleTag('ag-font-faces', FONT_FACES_ONLY_CSS, false);
   }
 
+  // ============================================================================
+  // 0.9 统一 O(1) 缓存 PDF 预览子树识别（Issue #84 & #86 / PR #87）
+  // ============================================================================
+  const PDF_SUBTREE_SELECTOR =
+    '.pdf-sdk-root, .pdf-viewer, .pdfViewer, .pdf-viewport, .page-container, .textLayer, .annotationLayer, .canvasWrapper, [data-page-number], canvas';
+  const PDF_CONTAINER_BOUNDARY_SEL =
+    '[data-side-panel-body], [data-main-content-body], [data-pane-id], [data-tiling-pane], [data-split-root], .agy-inset-shell, .agy-sheet, [role="dialog"], .settings-modal-container, header, nav, aside, main';
+  const PDF_NON_PREVIEW_GUARD_SEL =
+    '[id="antigravity.agentSidePanelInputBox"], [data-testid="agent-input-box"], [data-testid="conversation-view"], [data-testid="conversation-list-sidebar"], [data-testid="settings-button"], [data-side-panel-strip], [role="dialog"], .settings-modal-container, [data-testid="side-question-tab-conversation"], [data-testid="subagent-tab-conversation"], [data-testid="home-greeting"], .agy-home';
+  const PDF_IGNORE_CANVAS_ANCESTOR_SEL =
+    '[data-testid="conversation-view"], [data-testid="conversation-list-sidebar"], [role="dialog"], .settings-modal-container, .xterm, .monaco-editor, .monaco-diff-editor, #ag-token-analytics-panel';
+
+  let pdfNodeCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  let dynamicPdfRootSet = new Set();
+  let lastPdfCanvasScanTs = 0;
+  let lastPdfCanvasCount = 0;
+  let lastPdfCanvasFirstRef = null;
+  let lastPdfCanvasLastRef = null;
+  const PDF_CANVAS_SCAN_THROTTLE_MS = 300;
+  const PDF_CANVAS_MAX_INSPECT = 64;
+
+  function containsAnyGuard(el, guards) {
+    for (let i = 0; i < guards.length; i++) {
+      if (guards[i] !== el && el.contains(guards[i])) return true;
+    }
+    return false;
+  }
+
+  function pdfRootSetsEqual(a, b) {
+    if (a.size !== b.size) return false;
+    for (const item of a) {
+      if (!b.has(item)) return false;
+    }
+    return true;
+  }
+
+  function refreshDynamicPdfRoots() {
+    if (typeof document === 'undefined' || typeof document.getElementsByTagName !== 'function') return;
+    const canvases = document.getElementsByTagName('canvas');
+    const count = canvases ? canvases.length : 0;
+    if (count === 0) {
+      if (dynamicPdfRootSet.size > 0) {
+        dynamicPdfRootSet.clear();
+        if (typeof WeakMap === 'function') pdfNodeCache = new WeakMap();
+      }
+      lastPdfCanvasCount = 0;
+      lastPdfCanvasFirstRef = null;
+      lastPdfCanvasLastRef = null;
+      return;
+    }
+    const now =
+      typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now();
+    const firstCv = canvases[0] || null;
+    const lastCv = canvases[count - 1] || null;
+    const prevFirst =
+      lastPdfCanvasFirstRef && typeof lastPdfCanvasFirstRef.deref === 'function'
+        ? lastPdfCanvasFirstRef.deref()
+        : lastPdfCanvasFirstRef;
+    const prevLast =
+      lastPdfCanvasLastRef && typeof lastPdfCanvasLastRef.deref === 'function'
+        ? lastPdfCanvasLastRef.deref()
+        : lastPdfCanvasLastRef;
+    const sameCollectionEnds = count === lastPdfCanvasCount && firstCv === prevFirst && lastCv === prevLast;
+    const throttleMs = dynamicPdfRootSet.size > 0 ? PDF_CANVAS_SCAN_THROTTLE_MS : 80;
+    if (sameCollectionEnds && now - lastPdfCanvasScanTs < throttleMs) {
+      return;
+    }
+    lastPdfCanvasScanTs = now;
+    lastPdfCanvasCount = count;
+    lastPdfCanvasFirstRef = firstCv && typeof WeakRef === 'function' ? new WeakRef(firstCv) : firstCv;
+    lastPdfCanvasLastRef = lastCv && typeof WeakRef === 'function' ? new WeakRef(lastCv) : lastCv;
+
+    const nextRoots = new Set();
+    let guardEls = null;
+    const limit = Math.min(count, PDF_CANVAS_MAX_INSPECT);
+    for (let i = 0; i < limit; i++) {
+      const cv = canvases[i];
+      if (!cv || !cv.isConnected) continue;
+      const w = Number(cv.width) || 0;
+      const h = Number(cv.height) || 0;
+      if (w < 120 || h < 120) continue;
+      const hasExplicitLargeAttr =
+        typeof cv.hasAttribute === 'function' &&
+        cv.hasAttribute('width') &&
+        cv.hasAttribute('height') &&
+        w >= 200 &&
+        h >= 200;
+      if (!hasExplicitLargeAttr) {
+        const cw = Number(cv.clientWidth) || 0;
+        const ch = Number(cv.clientHeight) || 0;
+        if (cw < 120 || ch < 120) continue;
+      }
+      if (cv.closest && cv.closest(PDF_IGNORE_CANVAS_ANCESTOR_SEL)) continue;
+
+      let best = null;
+      let cur = cv.parentElement;
+      for (let depth = 0; depth < 8 && cur && cur !== document.body && cur !== document.documentElement; depth++) {
+        if (cur.matches && (cur.matches(PDF_CONTAINER_BOUNDARY_SEL) || cur.matches(PDF_NON_PREVIEW_GUARD_SEL))) {
+          break;
+        }
+        if (guardEls === null) guardEls = document.querySelectorAll(PDF_NON_PREVIEW_GUARD_SEL);
+        if (containsAnyGuard(cur, guardEls)) {
+          break;
+        }
+        best = cur;
+        if (cur.matches && cur.matches('.pdf-sdk-root, .pdf-viewer, .pdfViewer')) {
+          break;
+        }
+        cur = cur.parentElement;
+      }
+      if (best) nextRoots.add(best);
+    }
+
+    if (!pdfRootSetsEqual(nextRoots, dynamicPdfRootSet)) {
+      dynamicPdfRootSet = nextRoots;
+      if (typeof WeakMap === 'function') pdfNodeCache = new WeakMap();
+    }
+  }
+
+  function isPdfSubtree(node) {
+    if (!node) return false;
+    const el = node.nodeType === 3 ? node.parentElement : node;
+    if (!el || el.nodeType !== 1) return false;
+    if (el.tagName === 'CANVAS') return true;
+
+    refreshDynamicPdfRoots();
+
+    if (pdfNodeCache) {
+      const cached = pdfNodeCache.get(el);
+      if (cached !== undefined) return cached;
+    }
+
+    let matched = false;
+    const walked = [];
+    try {
+      if (typeof el.closest === 'function' && el.closest(PDF_SUBTREE_SELECTOR)) {
+        matched = true;
+      } else if (dynamicPdfRootSet.size > 0) {
+        for (
+          let p = el;
+          p && p.nodeType === 1 && p !== document.body && p !== document.documentElement;
+          p = p.parentElement
+        ) {
+          if (dynamicPdfRootSet.has(p)) {
+            matched = true;
+            break;
+          }
+          if (pdfNodeCache) {
+            const pc = pdfNodeCache.get(p);
+            if (pc !== undefined) {
+              matched = pc;
+              break;
+            }
+          }
+          walked.push(p);
+        }
+      }
+    } catch (e) {
+      matched = false;
+    }
+
+    if (pdfNodeCache && (matched || el.isConnected)) {
+      pdfNodeCache.set(el, matched);
+      for (let i = 0; i < walked.length; i++) {
+        const wEl = walked[i];
+        if (matched || (wEl.isConnected && !(wEl.matches && wEl.matches(PDF_CONTAINER_BOUNDARY_SEL)))) {
+          pdfNodeCache.set(wEl, matched);
+        }
+      }
+    }
+    return matched;
+  }
+
+  window.__ag_is_pdf_subtree = isPdfSubtree;
+  window.__ag_cleanup_fns.push(() => {
+    dynamicPdfRootSet.clear();
+    if (typeof WeakMap === 'function') pdfNodeCache = new WeakMap();
+    lastPdfCanvasScanTs = 0;
+    lastPdfCanvasCount = 0;
+    lastPdfCanvasFirstRef = null;
+    lastPdfCanvasLastRef = null;
+    window.__ag_is_pdf_subtree = null;
+  });
+
   const SETTINGS_OPEN_MODAL_SEL =
     '.settings-modal-container:not([data-closed]):not([data-ending-style]):not([inert]):not([aria-hidden="true"]):not([hidden])';
   const SETTINGS_SURFACE_SEL =
@@ -1509,15 +1713,81 @@
     });
   }
 
-  // Slash commands and @ mentions share the same menu markup and can open together (PR #74 hardened).
+  // Slash commands wrap helper + zero-:has() composer tray & Onyx scroll-fade attr syncers.
   if (!IS_SWARM_PLUGIN_FRAME) {
     const menuSelector = '[data-mention-menu][role="listbox"]';
     const wrapAttr = 'data-ag-slash-wrap';
+    const wrapRowAttr = 'data-ag-slash-wrap-row';
     let activeComposer = null;
     let menuFrame = 0;
+    let traySyncRaf = 0;
+    let fadeStyleObs = null;
+
+    const syncComposerUiAttrs = () => {
+      traySyncRaf = 0;
+      try {
+        const boxes = document.querySelectorAll('#antigravity\\.agentSidePanelInputBox, .surface-composer');
+        for (let b = 0; b < boxes.length; b++) {
+          const box = boxes[b];
+          const lexical = box.querySelector('[data-lexical-editor="true"]');
+          if (lexical && lexical.parentElement) {
+            lexical.parentElement.setAttribute('data-ag-lexical-wrap', '1');
+          }
+          let foundTray = false;
+          for (let ch = box.firstElementChild; ch; ch = ch.nextElementSibling) {
+            if (ch.tagName !== 'DIV') continue;
+            const closedShelf = Boolean(ch.querySelector(':scope > .agy-floating-composer-shelf-wrap:not([data-open="true"])'));
+            ch.toggleAttribute('data-ag-closed-shelf-wrap', closedShelf);
+            const isExcluded =
+              closedShelf ||
+              ch.classList.contains('surface-composer-card') ||
+              ch.classList.contains('voice-glow-ring') ||
+              ch.getAttribute('aria-hidden') === 'true' ||
+              ch.hasAttribute('hidden') ||
+              (ch.getAttribute('data-testid') || '').startsWith('holiday-') ||
+              (ch.classList.contains('pointer-events-none') && ch.classList.contains('absolute') && ch.classList.contains('inset-0')) ||
+              (ch.classList.contains('agy-floating-composer-shelf-wrap') && ch.getAttribute('data-open') !== 'true') ||
+              ch.childNodes.length === 0;
+            if (isExcluded) {
+              ch.removeAttribute('data-ag-composer-tray');
+            } else if (!foundTray) {
+              ch.setAttribute('data-ag-composer-tray', '1');
+              foundTray = true;
+            } else {
+              ch.setAttribute('data-ag-composer-tray', 'extra');
+            }
+          }
+        }
+        const hosts = document.querySelectorAll('[data-autoscroll-overlay-host="true"]');
+        for (let i = 0; i < hosts.length; i++) {
+          const host = hosts[i];
+          const sib = host.nextElementSibling;
+          const isFadeOverlay = Boolean(
+            sib && sib.tagName === 'DIV' && sib.classList.contains('absolute') && sib.classList.contains('bottom-0') && sib.classList.contains('pointer-events-none')
+          );
+          const fadeActive = isFadeOverlay && sib.style.opacity !== '0';
+          host.toggleAttribute('data-ag-fade-active', fadeActive);
+          if (isFadeOverlay && fadeStyleObs && !sib.__ag_fade_observed) {
+            sib.__ag_fade_observed = true;
+            fadeStyleObs.observe(sib, { attributes: true, attributeFilter: ['style'] });
+          }
+        }
+      } catch (e) {}
+    };
+
+    const scheduleComposerUiAttrSync = () => {
+      if (!traySyncRaf && typeof requestAnimationFrame === 'function') {
+        traySyncRaf = requestAnimationFrame(syncComposerUiAttrs);
+      }
+    };
+
+    if (typeof MutationObserver === 'function') {
+      fadeStyleObs = new MutationObserver(scheduleComposerUiAttrSync);
+    }
 
     const syncSlashMenus = () => {
       menuFrame = 0;
+      syncComposerUiAttrs();
       if (!activeComposer || !activeComposer.isConnected) return;
       try {
         const menus = activeComposer.querySelectorAll(menuSelector);
@@ -1536,6 +1806,17 @@
           if (menu.hasAttribute(wrapAttr) !== isSlashMenu) {
             menu.toggleAttribute(wrapAttr, isSlashMenu);
           }
+          const rows = menu.querySelectorAll('[role="option"] > div');
+          for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            if (!isSlashMenu) {
+              row.removeAttribute(wrapRowAttr);
+              continue;
+            }
+            const hasDesc = Boolean(row.querySelector(':scope > [data-testid="menu-option-description"]'));
+            const hasTrailing = Boolean(row.querySelector(':scope > [data-testid="menu-option-trailing-label"]'));
+            row.toggleAttribute(wrapRowAttr, hasDesc && !hasTrailing);
+          }
         }
       } catch (e) {}
     };
@@ -1545,6 +1826,7 @@
       if (activeComposer.querySelector(menuSelector)) return true;
       for (let i = 0; i < mutations.length; i++) {
         const m = mutations[i];
+        if (m.target === activeComposer) return true;
         if (m.addedNodes) {
           for (let j = 0; j < m.addedNodes.length; j++) {
             const n = m.addedNodes[j];
@@ -1556,6 +1838,7 @@
     };
 
     const menuObserver = new MutationObserver((mutations) => {
+      scheduleComposerUiAttrSync();
       if (menuFrame || !hasRelevantMenuMutation(mutations)) return;
       menuFrame = requestAnimationFrame(syncSlashMenus);
     });
@@ -1564,9 +1847,12 @@
       if (menuFrame) cancelAnimationFrame(menuFrame);
       menuFrame = 0;
       activeComposer?.querySelectorAll(`[${wrapAttr}]`).forEach((menu) => menu.removeAttribute(wrapAttr));
+      activeComposer?.querySelectorAll(`[${wrapRowAttr}]`).forEach((row) => row.removeAttribute(wrapRowAttr));
       activeComposer = null;
     };
-    const watchFocusedComposer = () => {
+    const watchFocusedComposer = (ev) => {
+      if (ev && ev.target && isPdfSubtree(ev.target)) return;
+      scheduleComposerUiAttrSync();
       const ae = document.activeElement;
       if (ae && typeof ae.closest === 'function' && ae.closest(menuSelector)) return;
       const composer = ae && typeof ae.closest === 'function' ? ae.closest('[data-testid="agent-input-box"]') : null;
@@ -1578,12 +1864,31 @@
       syncSlashMenus();
     };
 
+    const uiLayoutAttrObs =
+      typeof MutationObserver === 'function' && document.body
+        ? new MutationObserver((mutations) => {
+            for (let i = 0; i < mutations.length; i++) {
+              const t = mutations[i].target;
+              if (t && isPdfSubtree(t)) continue;
+              scheduleComposerUiAttrSync();
+              break;
+            }
+          })
+        : null;
+    if (uiLayoutAttrObs && document.body) {
+      uiLayoutAttrObs.observe(document.body, { childList: true, subtree: true });
+    }
+
     document.addEventListener('focusin', watchFocusedComposer, true);
     window.__ag_cleanup_fns.push(() => {
       document.removeEventListener('focusin', watchFocusedComposer, true);
+      if (uiLayoutAttrObs) uiLayoutAttrObs.disconnect();
+      if (fadeStyleObs) fadeStyleObs.disconnect();
+      if (traySyncRaf) cancelAnimationFrame(traySyncRaf);
       stopWatchingComposer();
     });
     watchFocusedComposer();
+    syncComposerUiAttrs();
   }
 
   let userStyle = document.getElementById('antigravity-user-custom-style');
@@ -4353,12 +4658,12 @@
           const m = mutations[i];
           if (m.type !== 'childList') continue;
           const targetEl = m.target && m.target.nodeType === 1 ? m.target : null;
-          if (targetEl && targetEl.closest && targetEl.closest(APPEARANCE_SKIP_SELECTOR)) continue;
+          if (targetEl && (isPdfSubtree(targetEl) || (targetEl.closest && targetEl.closest(APPEARANCE_SKIP_SELECTOR)))) continue;
           if (!shouldScan && m.addedNodes.length > 0) {
             for (let j = 0; j < m.addedNodes.length; j++) {
               const n = m.addedNodes[j];
               if (!n || n.nodeType !== 1) continue;
-              if (n.matches && n.matches(APPEARANCE_SKIP_SELECTOR)) continue;
+              if (isPdfSubtree(n) || (n.matches && n.matches(APPEARANCE_SKIP_SELECTOR))) continue;
               shouldScan = true;
               break;
             }
@@ -5102,6 +5407,7 @@
     if (!tt) return;
     if (tt.innerHTML !== ttHtml) {
       tt.innerHTML = ttHtml;
+      tt.toggleAttribute('data-has-copy-btn', Boolean(tt.querySelector('.ag-tt-copy-btn')));
     }
     window.__ag_active_tooltip_pill = pill;
     const r = pill.getBoundingClientRect();
@@ -5478,6 +5784,7 @@
       const tt = document.getElementById('ag-live-metrics-tooltip');
       if (tt && tt.getAttribute('data-visible') === '1' && tt.innerHTML !== nextTooltip) {
         tt.innerHTML = nextTooltip;
+        tt.toggleAttribute('data-has-copy-btn', Boolean(tt.querySelector('.ag-tt-copy-btn')));
         if (tt.__ag_copy_feedback_until > Date.now() && tt.__ag_copy_feedback_cmd) {
           const newBtn = tt.querySelector && tt.querySelector('.ag-tt-copy-btn');
           if (
@@ -5784,7 +6091,7 @@
   window.__ag_trigger_route_check_fn = scheduleRouteCheck;
   window.__ag_metrics_focusin_fn = (e) => {
     const t = e && e.target;
-    if (!t || !t.closest) return;
+    if (!t || !t.closest || isPdfSubtree(t)) return;
     const rawId = String(SELECTORS.inputBoxId || '').trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     const baseSel =
       '[data-pane-id], [data-testid="conversation-view"], [data-testid="side-question-tab-content"], [data-media-drop-scope="subpane"], [data-side-panel-strip]';
@@ -5819,7 +6126,7 @@
   };
   window.__ag_metrics_click_fn = (e) => {
     const t = e && e.target;
-    if (!t || !t.closest) return;
+    if (!t || !t.closest || isPdfSubtree(t)) return;
     if (window.__ag_tooltip_pinned_pill) {
       const insidePill = t.closest('#ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill]');
       const insideTt = t.closest('#ag-live-metrics-tooltip');
@@ -5981,9 +6288,10 @@
         for (let i = 0; i < mutations.length; i++) {
           const m = mutations[i];
           const t = m.target;
-          if (t && t.nodeType === 1 && t.closest && t.closest(METRICS_DOM_SKIP_SEL)) continue;
+          if (t && t.nodeType === 1 && (isPdfSubtree(t) || (t.closest && t.closest(METRICS_DOM_SKIP_SEL)))) continue;
           const added = m.addedNodes;
           for (let j = 0; j < added.length; j++) {
+            if (isPdfSubtree(added[j])) continue;
             const hit = isMetricsRelevantNode(added[j], rawId, watchDescendantSel);
             if (hit > 0) {
               shouldSync = true;
@@ -6235,7 +6543,7 @@
     }
 
     const CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR =
-      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .pdf-sdk-root, .view-lines, .xterm, .code-line .line-content, .code-line .token, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="automation-command-text"], [data-testid="dynamic-oauth-callback-uri"], [data-testid="live-browser-tab-address"], [data-testid="workspace-trust-folder"], [data-testid="computer-confirmation-agent"], [data-testid="computer-confirmation-message"], [data-testid="computer-app-policy-message"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop, .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title';
+      'code, pre, kbd, samp, style, script, noscript, [data-markdown-root], [data-testid="user-message-content"], .agy-user-bubble, .monaco-editor, .monaco-diff-editor, .pdf-sdk-root, .pdf-viewer, .pdfViewer, .pdf-viewport, .page-container, .textLayer, .annotationLayer, .canvasWrapper, [data-page-number], canvas, .view-lines, .xterm, .code-line .line-content, .code-line .token, [data-uri^="file:"], [data-uri^="vscode-"], a.inline-pill[href^="file:"], a.inline-pill[href^="vscode-"], [data-testid="side-question-followup-user"], [data-testid="comment-card-text"], [data-testid="automation-name"], [data-testid="automation-instructions-text"], [data-testid="automation-command-text"], [data-testid="dynamic-oauth-callback-uri"], [data-testid="live-browser-tab-address"], [data-testid="workspace-trust-folder"], [data-testid="computer-confirmation-agent"], [data-testid="computer-confirmation-message"], [data-testid="computer-app-policy-message"], [data-testid="step-plan-item"], [data-testid="live-transcript"], [data-testid="voice-transcript-summary-lead"], [data-testid="voice-transcript-summary-point"], [data-testid="project-header"] span.truncate, [data-testid^="credential-row-"] [data-testid="credential-scope-display"], [data-testid="credential-host-chips"], [data-testid="chat-credential-card-hosts"], [data-testid="chat-mention-chip"], [data-testid^="chat-mention-option-"], [data-testid="session-speaker-label"], [data-testid="session-ref-title"], [data-testid="sidebar-agent-row-summary"], [data-testid="sidebar-agent-row-provisioning-status"], [data-testid="conversation-hover-card-machine-name"], [data-testid="mobile-deployment-name"], [data-testid="breadcrumb-collapsible-label"], #ag-live-metrics-pill, .ag-live-metrics-pill, [data-ag-metrics-pill], #ag-live-metrics-tooltip, [data-ag-chat-pet], .ag-chat-pet-stage, #ag-token-nav-section, #ag-token-analytics-panel, #ag-ta-tooltip, [data-ag-token-ui], [data-ag-lang-row="1"], [data-ag-sys-follow-row="1"], [data-ag-patch-update-row="1"], [data-ag-patch-update-drawer="1"], [data-ag-update-nav-dot="1"], [data-ag-no-i18n], [data-ag-plugin-ui], [data-ag-sb-ui], [data-ag-quota-ui], #ag-sb-recent-list-wrap, #ag-sb-kebab-menu, #ag-sb-kebab-submenu, #ag-sb-delete-backdrop, .msg-body, #raw, [data-testid="swarm-raw"], #swarm-title';
     const TEXT_IMMUTABLE_EXCLUDE_SELECTOR =
       'textarea, input, [contenteditable="true"], [data-testid="conversation-navigator-turn"], ' +
       CONTAINER_IMMUTABLE_EXCLUDE_SELECTOR;
@@ -6613,13 +6921,15 @@
       'STYLE',
       'SCRIPT',
       'NOSCRIPT',
-      'SVG'
+      'SVG',
+      'CANVAS'
     ]);
 
     function isExcludedElement(el, batchSafeSet) {
       if (!el || el.nodeType !== 1) return true;
       if (FAST_EXCL_TAGS.has(el.tagName)) return true;
       if (immutableTextExclCache.get(el) === true) return true;
+      if (isPdfSubtree(el)) return true;
       if (batchSafeSet && batchSafeSet.has(el)) return false;
       if (el.closest(TEXT_IMMUTABLE_EXCLUDE_SELECTOR)) {
         if (el.isConnected) immutableTextExclCache.set(el, true);
@@ -6648,6 +6958,7 @@
 
     function canTranslateElementAttrs(el, batchSafeSet) {
       if (!el || el.nodeType !== 1) return false;
+      if (isPdfSubtree(el)) return false;
       if (isMarkdownChromeAttrTarget(el)) return true;
       if (isFormAttrTarget(el)) {
         if (immutableContainerExclCache.get(el) === true) return false;
@@ -6756,6 +7067,70 @@
           const mBankExpOnly = trimmed.match(/^\u00b7\s*Expires\s+(.+?)\s*\((\d+)d\s+left\)$/i);
           if (mBankExpOnly) {
             return raw.replace(trimmed, () => '· ' + mBankExpOnly[1] + ' 到期（剩 ' + mBankExpOnly[2] + ' 天）');
+          }
+        }
+        // Issue #89: 授权弹框三段式拆分按钮 (#text + <strong>target</strong> + #text)，零 DOM 结构改动
+        const permScopeBtn = contextEl.closest('[data-testid^="inline-permission-scope-"]');
+        if (permScopeBtn) {
+          if (trimmed === 'Yes, allow downloads from') return '是，允许从 ';
+          if (trimmed === 'Yes, always allow downloads from') return '是，始终允许从以下来源下载：';
+          if (trimmed === "Yes, save rule for '") return "是，保存 '";
+          if (trimmed === "Yes, and always allow '") return "是，并始终允许 '";
+          if (trimmed === 'Yes, always allow' && raw.endsWith(' ')) return '是，始终允许 ';
+          if (trimmed === 'Yes, allow' && raw.endsWith(' ')) return '是，在当前对话中允许 ';
+          if (trimmed === 'for this run') return ' 下载（仅本次运行）';
+          if (trimmed === "' globally") return "' 的全局允许规则";
+          if (trimmed === 'in this conversation' || trimmed === "' in this conversation") {
+            let leadText = '';
+            for (let c = permScopeBtn.firstChild; c; c = c.nextSibling) {
+              if (c.nodeType === 3 && c !== textNode) {
+                const origLead = origTextMap.get(c)?.origRaw || c.nodeValue || '';
+                if (origLead.trim()) {
+                  leadText = origLead;
+                  break;
+                }
+              }
+            }
+            if (!leadText) leadText = permScopeBtn.textContent || '';
+            if (trimmed === 'in this conversation') {
+              return /downloads from|允许从/i.test(leadText) ? ' 下载（当前对话）' : '';
+            }
+            return /save rule for|保存 '/i.test(leadText) ? "' 的当前对话允许规则" : "'（当前对话）";
+          }
+        }
+        const permSurface =
+          permScopeBtn ||
+          contextEl.closest(
+            '[data-testid="inline-permission-card"], [data-testid="declared-permissions-modal"], [data-testid="workspace-trust-modal"], [data-testid="external-link-confirm-modal"], [data-testid="plugin-grant-card"], [data-testid="computer-permissions-card"], [data-testid="computer-confirmation-card"], [role="dialog"], [role="alertdialog"]'
+          );
+        if (permSurface && trimmed.length <= 240) {
+          const mTrustProj = trimmed.match(/^Trust folders in\s+(.+)\?$/i);
+          if (mTrustProj) return raw.replace(trimmed, () => '信任 ' + mTrustProj[1].trim() + ' 中的文件夹吗？');
+          const mAlwaysOpen = trimmed.match(/^Always open\s+(\S+)\s+links without asking$/i);
+          if (mAlwaysOpen) return raw.replace(trimmed, () => '始终直接打开 ' + mAlwaysOpen[1] + ' 链接（不再询问）');
+          const mSaveRuleDyn = trimmed.match(/^Save rule to always allow\s+(.+)\?$/i);
+          if (mSaveRuleDyn && !dictLookup(trimmed)) {
+            const actRaw = mSaveRuleDyn[1].trim();
+            const actCap = actRaw ? actRaw.charAt(0).toUpperCase() + actRaw.slice(1) : '';
+            const actZh = (
+              dictLookup(actRaw) ||
+              dictLookup(actRaw + '.') ||
+              (actCap && (dictLookup(actCap) || dictLookup(actCap + '.'))) ||
+              actRaw
+            ).replace(/[。.]+$/, '');
+            return raw.replace(trimmed, () => '保存规则以始终允许“' + actZh + '”吗？');
+          }
+          const mAllowDyn = trimmed.match(/^Allow\s+(?!the\s+.+\s+to\s+|this\s+plugin\s+to\s+)(.+)\?$/i);
+          if (mAllowDyn && !dictLookup(trimmed)) {
+            const actRaw = mAllowDyn[1].trim();
+            const actCap = actRaw ? actRaw.charAt(0).toUpperCase() + actRaw.slice(1) : '';
+            const actZh = (
+              dictLookup(actRaw) ||
+              dictLookup(actRaw + '.') ||
+              (actCap && (dictLookup(actCap) || dictLookup(actCap + '.'))) ||
+              actRaw
+            ).replace(/[。.]+$/, '');
+            return raw.replace(trimmed, () => '允许“' + actZh + '”吗？');
           }
         }
       }
@@ -7004,7 +7379,52 @@
         if (RE_PERM_DELETE.test(trimmed)) {
           return raw.replace(RE_PERM_DELETE, (_, target, cnt) => '永久删除 ' + target + ' 及 ' + cnt + ' 个进行中的对话。');
         }
+        const mPermAction = trimmed.match(/^Permission:\s*([a-z0-9_.-]+)$/i);
+        if (mPermAction) {
+          const actMap = {
+            read_file: '读取文件',
+            write_file: '写入文件',
+            command: '运行命令',
+            unsandboxed: '沙盒外运行命令',
+            mcp: '调用 MCP 工具',
+            read_url: '读取网页',
+            execute_url: '操作网页',
+            download_url: '下载文件',
+            escalate_admin: '管理员提权',
+            custom: '自定义操作'
+          };
+          const actKey = mPermAction[1].toLowerCase();
+          return raw.replace(trimmed, () => '权限请求：' + (actMap[actKey] || mPermAction[1]));
+        }
       } else if (firstUpper === 'W' || firstUpper === 'M') {
+        if (firstUpper === 'M') {
+          const mManagedBy = trimmed.match(/^Managed by the\s+(.+?)\s+(plugin|automation)\.?$/i);
+          if (mManagedBy) {
+            const kindZh = mManagedBy[2].toLowerCase() === 'plugin' ? '插件' : '自动化任务';
+            const dot = trimmed.endsWith('.') ? '。' : '';
+            return raw.replace(trimmed, () => '由 ' + mManagedBy[1].trim() + ' ' + kindZh + '托管' + dot);
+          }
+        }
+        if (firstUpper === 'W') {
+          const mWaitApprove = trimmed.match(
+            /^Waiting for approval to\s+(read|write|run \(unsandboxed\)|run|use|download from|grant administrator access for|access)(?::\s*(.+))?$/i
+          );
+          if (mWaitApprove) {
+            const verbMap = {
+              read: '读取',
+              write: '写入',
+              run: '运行',
+              'run (unsandboxed)': '在沙盒外运行',
+              use: '使用',
+              'download from': '从以下来源下载',
+              'grant administrator access for': '授予管理员权限',
+              access: '访问'
+            };
+            const vZh = verbMap[mWaitApprove[1].toLowerCase()] || mWaitApprove[1];
+            const tail = mWaitApprove[2] ? '：' + mWaitApprove[2].trim() : '';
+            return raw.replace(trimmed, () => '等待批准' + vZh + tail);
+          }
+        }
         const mNamed = trimmed.match(RE_NAMED_LIMIT_RESETS);
         if (mNamed) {
           const pZh = NAMED_PERIOD_MAP[mNamed[1].toLowerCase()] || mNamed[1];
@@ -7064,6 +7484,25 @@
           }
         }
         if (firstUpper === 'R') {
+          const mReqPerm = trimmed.match(
+            /^Requesting permission to\s+(read|write|run \(unsandboxed\)|run|use|download from|grant administrator access for|access)(?:\s+(.+))?$/i
+          );
+          if (mReqPerm) {
+            const reqVerbMap = {
+              read: '读取',
+              write: '写入',
+              run: '运行',
+              'run (unsandboxed)': '在沙盒外运行',
+              use: '使用',
+              'download from': '从以下位置下载：',
+              'grant administrator access for': '授予管理员权限：',
+              access: '访问'
+            };
+            const vZh = reqVerbMap[mReqPerm[1].toLowerCase()] || mReqPerm[1];
+            const tgt = mReqPerm[2] ? mReqPerm[2].trim() : '';
+            const joiner = vZh.endsWith('：') || !tgt ? '' : ' ';
+            return raw.replace(trimmed, () => '正在请求权限以' + vZh + joiner + tgt);
+          }
           if (RE_RESUME_COMMENT_DRAFTS.test(trimmed)) {
             return raw.replace(RE_RESUME_COMMENT_DRAFTS, '恢复 $1 条评论草稿');
           }
@@ -7307,13 +7746,16 @@
               dictLookup(permRaw) ||
               dictLookup(permRaw + '.') ||
               (permCap && (dictLookup(permCap) || dictLookup(permCap + '.')));
+            const subjZh =
+              subjRaw === 'this plugin'
+                ? '此插件'
+                : subjRaw.replace(/^the\s+/i, '').replace(/\s+plugin$/i, '').trim() + ' 插件';
             if (permZh) {
-              const subjZh =
-                subjRaw === 'this plugin'
-                  ? '此插件'
-                  : subjRaw.replace(/^the\s+/i, '').replace(/\s+plugin$/i, '').trim() + ' 插件';
               const cleanPermZh = permZh.replace(/[。.]+$/, '');
               return raw.replace(trimmed, () => '允许' + (subjZh === '此插件' ? '' : ' ') + subjZh + ' 获取“' + cleanPermZh + '”权限吗？');
+            }
+            if (permRaw) {
+              return raw.replace(trimmed, () => '允许' + (subjZh === '此插件' ? '' : ' ') + subjZh + ' 执行“' + permRaw.replace(/[。.]+$/, '') + '”吗？');
             }
           }
         }
@@ -7520,6 +7962,20 @@
     function resolveAttrTranslation(atrim, el) {
       const directHit = isMenuScopedShortWordAllowed(atrim, el) ? dictLookup(atrim) : undefined;
       if (typeof directHit === 'string') return directHit;
+      if (atrim.length < 160 && /^More options for\s+/i.test(atrim)) {
+        const mMoreFor = atrim.match(/^More options for\s+(.+)$/i);
+        if (mMoreFor) {
+          const itemRaw = mMoreFor[1].trim();
+          const itemZh = dictLookup(itemRaw) || itemRaw;
+          return itemZh + ' 的更多选项';
+        }
+      }
+      if (atrim.length < 160 && /^Open Subagent:\s*/i.test(atrim)) {
+        const mOpenSubAttr = atrim.match(/^Open Subagent:\s*(.+)$/i);
+        if (mOpenSubAttr) {
+          return '打开子 Agent：' + translateSubagentLabel(mOpenSubAttr[1].trim());
+        }
+      }
       if (atrim.length < 160 && /\u2014\s*restore split view$/i.test(atrim)) {
         const mRestoreSplit = atrim.match(/^(.+?)\s*\u2014\s*restore split view$/i);
         if (mRestoreSplit) {
@@ -7865,21 +8321,27 @@
         clearTimeout(fallbackTimer);
         fallbackTimer = null;
       }
-      if (isUiEnglish()) {
+      if (!shouldRunCustomI18n()) {
         dirtyRoots.clear();
         return;
       }
       if (dirtyRoots.size === 0) return;
 
-      if (dirtyRoots.size > 1500) {
-        dirtyRoots.clear();
+      const filteredRoots = [];
+      for (const r of dirtyRoots) {
+        if (r && r.isConnected && !isPdfSubtree(r)) filteredRoots.push(r);
+      }
+      dirtyRoots.clear();
+      if (filteredRoots.length === 0) return;
+
+      if (filteredRoots.length > 1500) {
         try {
           scanAndTranslate(document.body);
         } catch (e) {}
         return;
       }
 
-      const roots = Array.from(dirtyRoots);
+      const roots = filteredRoots;
       const rootSet = new Set(roots);
       dirtyRoots.clear();
 
@@ -7916,7 +8378,7 @@
     let swarmMicrotaskBurst = 0;
     let swarmMicrotaskResetQueued = false;
     function scheduleFlush() {
-      if (pending || isUiEnglish()) return;
+      if (pending || !shouldRunCustomI18n()) return;
       pending = true;
       if (IS_SWARM_PLUGIN_FRAME && typeof queueMicrotask === 'function' && swarmMicrotaskBurst < 4) {
         swarmMicrotaskBurst += 1;
@@ -8268,7 +8730,7 @@
     }
 
     window.__ag_i18n_observer = new MutationObserver((mutations) => {
-      if (isUiEnglish()) return;
+      if (!shouldRunCustomI18n()) return;
       const batchSafeSet = new Set();
       for (let i = 0; i < mutations.length; i++) {
         const m = mutations[i];
@@ -8286,6 +8748,7 @@
           const el = m.target;
           const attr = m.attributeName;
           if (!el || el.nodeType !== 1 || !attr) continue;
+          if (isPdfSubtree(el)) continue;
           if (attr !== 'title' && attr !== 'placeholder' && attr !== 'aria-label') continue;
           const origDataAttr = 'data-ag-orig-' + attr;
           if (
@@ -8300,6 +8763,7 @@
             } catch (e) {}
           }
         } else if (m.type === 'childList' && m.addedNodes.length > 0) {
+          if (m.target && isPdfSubtree(m.target)) continue;
           if (m.target && m.target.nodeType === 1 && isExcludedElement(m.target, batchSafeSet)) {
             if (
               m.target.closest &&
@@ -8310,6 +8774,7 @@
                 const n = m.addedNodes[j];
                 if (
                   n.nodeType === 1 &&
+                  !isPdfSubtree(n) &&
                   ((n.matches && n.matches(MARKDOWN_UI_ATTR_SELECTOR)) ||
                     (n.firstElementChild && n.querySelector && n.querySelector(MARKDOWN_UI_ATTR_SELECTOR)))
                 ) {
@@ -8321,7 +8786,7 @@
           }
           for (let j = 0; j < m.addedNodes.length; j++) {
             const n = m.addedNodes[j];
-            if (n.nodeType === 1 || n.nodeType === 3) {
+            if ((n.nodeType === 1 || n.nodeType === 3) && !isPdfSubtree(n)) {
               dirtyRoots.add(n);
             }
           }
@@ -8566,7 +9031,11 @@
 
     function applyI18nDomState() {
       if (!document.body) return;
-      if (isUiEnglish()) {
+      const officialZh = isOfficialZhLocaleActive();
+      if (document.documentElement) {
+        document.documentElement.toggleAttribute('data-ag-official-i18n', officialZh);
+      }
+      if (!shouldRunCustomI18n()) {
         dirtyRoots.clear();
         pending = false;
         if (flushRafId) {
@@ -8596,7 +9065,10 @@
             } catch (e) {}
           }
         }
-        restoreAllTranslations(document.body);
+        // Only restore our custom text replacements when user explicitly selects English, NOT when official Chinese is active
+        if (!officialZh) {
+          restoreAllTranslations(document.body);
+        }
       } else {
         if (IS_SWARM_PLUGIN_FRAME && swarmShieldCleanups.length === 0) {
           installSwarmDomShields();
@@ -8622,6 +9094,19 @@
       }
     }
     window.__ag_apply_i18n_dom_state = applyI18nDomState;
+
+    if (typeof MutationObserver === 'function' && document.documentElement) {
+      let lastOfficialZh = isOfficialZhLocaleActive();
+      const htmlLangObs = new MutationObserver(() => {
+        const nextOfficialZh = isOfficialZhLocaleActive();
+        if (nextOfficialZh !== lastOfficialZh) {
+          lastOfficialZh = nextOfficialZh;
+          applyI18nDomState();
+        }
+      });
+      htmlLangObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      window.__ag_cleanup_fns.push(() => htmlLangObs.disconnect());
+    }
 
     if (document.body) {
       if (!isUiEnglish()) {
@@ -11849,9 +12334,7 @@
         image:
           '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
         download:
-          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
-        amark:
-          '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
+          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'
       };
 
       function createIconSvg(name) {
@@ -11932,7 +12415,6 @@
           : tr('Show in File Manager', '在文件管理器中显示');
 
         return {
-          openInAmark: tr('Open in Amark', '用 Amark 打开'),
           openInEditor: tr('Open in Editor', '在编辑器中打开'),
           openPreview: tr('Open Preview', '在预览面板中打开'),
           openIn: tr('Open In', '打开方式'),
@@ -12761,47 +13243,6 @@
           { type: 'separator' }
         ];
 
-        const isAmarkDoc = Boolean(
-          boot.amarkInstalled &&
-            !isSsh &&
-            /\.(?:md|markdown|mdown|mkd|mdx|txt)$/i.test(file.fileName)
-        );
-        const isNativeMdClaimed = /\.(?:md|markdown|mdown|mkd|mdx)$/i.test(file.fileName);
-
-        if (isAmarkDoc) {
-          items.push({
-            label: t.openInAmark,
-            icon: 'amark',
-            onSelect: () => {
-              const urlCidMatch = String((window.location && window.location.pathname) || '').match(
-                /^\/c\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i
-              );
-              const curCid =
-                (urlCidMatch ? urlCidMatch[1] : '') ||
-                window.__ag_watched_cascade_id ||
-                (typeof extractFocusedOrPrimaryCascadeId === 'function'
-                  ? extractFocusedOrPrimaryCascadeId()
-                  : '') ||
-                '';
-              if (typeof window.__agOpenInAmark === 'function') {
-                window.__agOpenInAmark(
-                  JSON.stringify({
-                    fileUrl: file.cleanFileUrl,
-                    conversationId: curCid
-                  })
-                );
-              }
-              if (typeof window.__ag_ensure_amark_aux_pane === 'function') {
-                setTimeout(() => {
-                  window.__ag_ensure_amark_aux_pane?.({ waitForConversationRoute: false });
-                }, 25);
-              } else if (isNativeMdClaimed && file.clickableEl && typeof file.clickableEl.click === 'function') {
-                file.clickableEl.click();
-              }
-            }
-          });
-        }
-
         if (file.clickableEl && typeof file.clickableEl.click === 'function') {
           items.push({
             label: isHtml ? t.openPreview : t.openInEditor,
@@ -12874,7 +13315,6 @@
       }
 
       function onContextMenu(e) {
-        if (e.shiftKey) return;
         const target =
           e.target instanceof Element
             ? e.target
@@ -12888,7 +13328,17 @@
           return;
         }
 
-        if (target.closest(PASS_THROUGH_SEL)) return;
+        // Antigravity 2.40.0+ Electron desktop main window: yield Shift+Right-Click & pass-through zones
+        // cleanly without stopImmediatePropagation so native host / Monaco / xterm menus still open.
+        if (e.shiftKey) {
+          if (menuEl) closeMenu();
+          return;
+        }
+
+        if (target.closest(PASS_THROUGH_SEL)) {
+          if (menuEl) closeMenu();
+          return;
+        }
 
         const t = contextStrings();
         const insidePureEditor = Boolean(target.closest('[data-lexical-editor="true"], textarea, input'));
@@ -13147,673 +13597,154 @@
   /* __AG_CONTEXT_MENU_JS_END__ */
 
   // ============================================================================
-  // 4.9 Amark 反向激活对话零点击路由跳转桥（未装 Amark 时零全局属性、零 message 监听）
+  // 4.9 中文/数字区间单波浪号 ~ 误渲染删除线 (<del>) 兜底修复 (Issue #90 · modules.cjkTildeFix)
   // ============================================================================
-  if (!IS_SWARM_PLUGIN_FRAME && boot.amarkInstalled) {
-    let amarkAuxOpenTimer = 0;
-    let amarkCarryoverTimer = 0;
-    const clearAmarkAuxTimers = () => {
-      if (amarkAuxOpenTimer) {
-        clearTimeout(amarkAuxOpenTimer);
-        amarkAuxOpenTimer = 0;
-      }
-      if (amarkCarryoverTimer) {
-        clearInterval(amarkCarryoverTimer);
-        amarkCarryoverTimer = 0;
-      }
-    };
+  if (!IS_SWARM_PLUGIN_FRAME && ENABLED && MODULES.cjkTildeFix !== false) {
+    (function installCjkSingleTildeGuard() {
+      const MD_ROOT_SEL = '[data-markdown-root], .prose, .markdown';
+      const DEL_SKIP_ANCESTOR_SEL = 'code, pre, kbd, samp, textarea, input, .monaco-editor, .monaco-diff-editor';
+      const BLOCK_STOP_TAGS = new Set(['P', 'LI', 'DIV', 'BLOCKQUOTE', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'ARTICLE']);
 
-    const isVisibleAmarkUiEl = (el) => {
-      if (!el || !el.isConnected) return false;
-      const rect = el.getBoundingClientRect?.();
-      if (!rect || rect.width < 4 || rect.height < 4) return false;
-      const style = window.getComputedStyle?.(el);
-      return !style || (style.display !== 'none' && style.visibility !== 'hidden');
-    };
+      function getAdjacentChar(el, dir) {
+        if (!el || !el.parentNode) return '';
+        const blockRoot = el.closest ? el.closest('p, li, div, blockquote, td, th, h1, h2, h3, h4, h5, h6') : null;
+        let cur = el;
+        while (cur) {
+          let sib = dir === 'prev' ? cur.previousSibling : cur.nextSibling;
+          while (sib) {
+            if (sib.nodeType === 3) {
+              const v = sib.nodeValue || '';
+              if (v.length > 0) {
+                return dir === 'prev' ? v[v.length - 1] : v[0];
+              }
+            } else if (sib.nodeType === 1) {
+              if (sib.tagName === 'BR' || BLOCK_STOP_TAGS.has(sib.tagName)) return '';
+              const t = sib.textContent || '';
+              if (t.length > 0) {
+                return dir === 'prev' ? t[t.length - 1] : t[0];
+              }
+            }
+            sib = dir === 'prev' ? sib.previousSibling : sib.nextSibling;
+          }
+          const parent = cur.parentElement;
+          if (!parent || parent === blockRoot || BLOCK_STOP_TAGS.has(parent.tagName)) break;
+          cur = parent;
+        }
+        return '';
+      }
 
-    const findMainComposerEditorEl = () => {
-      const candidates = [
-        '.agy-home [data-lexical-editor="true"]',
-        '.agy-home [contenteditable="true"]',
-        '.agy-home textarea',
-        '#antigravity\\.agentSidePanelInputBox [data-lexical-editor="true"]',
-        '[id="antigravity.agentSidePanelInputBox"] [data-lexical-editor="true"]',
-        '.surface-composer [data-lexical-editor="true"]',
-        '.surface-composer [contenteditable="true"]',
-        '[data-lexical-editor="true"]',
-      ];
-      for (const sel of candidates) {
-        const list = document.querySelectorAll(sel);
+      function shouldRestoreSingleTilde(del) {
+        if (!del || !del.parentNode || !del.isConnected) return false;
+        if (isPdfSubtree(del)) return false;
+        if (del.closest && del.closest(DEL_SKIP_ANCESTOR_SEL)) return false;
+        const text = del.textContent || '';
+        if (!text) return false;
+
+        const firstChar = text[0];
+        const lastChar = text[text.length - 1];
+        const prevChar = getAdjacentChar(del, 'prev');
+        const nextChar = getAdjacentChar(del, 'next');
+
+        if ((/^\d$/.test(prevChar) && /^\d$/.test(firstChar)) || (/^\d$/.test(lastChar) && /^\d$/.test(nextChar))) {
+          return true;
+        }
+        if ((/^[\u4e00-\u9fff]$/.test(prevChar) && /^\d$/.test(firstChar)) || (/^\d$/.test(lastChar) && /^[\u4e00-\u9fff]$/.test(nextChar))) {
+          return true;
+        }
+        if (text.length >= 24 && /[；。！？]/.test(text)) return true;
+        if (text.length >= 40 && /[，、；。！？]/.test(text)) return true;
+        return false;
+      }
+
+      function restoreDelElement(del) {
+        const parent = del.parentNode;
+        if (!parent) return false;
+        const frag = document.createDocumentFragment();
+        frag.appendChild(document.createTextNode('~'));
+        while (del.firstChild) {
+          frag.appendChild(del.firstChild);
+        }
+        frag.appendChild(document.createTextNode('~'));
+        parent.replaceChild(frag, del);
+        return true;
+      }
+
+      function scanMarkdownDels(root) {
+        if (!root || root.nodeType !== 1 || isPdfSubtree(root)) return;
+        const dels = root.tagName === 'DEL'
+          ? (root.closest && root.closest(MD_ROOT_SEL) ? [root] : [])
+          : root.querySelectorAll('[data-markdown-root] del, .prose del, .markdown del');
+        for (let i = 0; i < dels.length; i++) {
+          const del = dels[i];
+          if (shouldRestoreSingleTilde(del)) {
+            restoreDelElement(del);
+          }
+        }
+      }
+
+      const pendingNodes = new Set();
+      let scanTimer = 0;
+      const flushDelQueue = () => {
+        scanTimer = 0;
+        if (pendingNodes.size === 0) return;
+        const list = Array.from(pendingNodes);
+        pendingNodes.clear();
         for (let i = 0; i < list.length; i++) {
-          const el = list[i];
-          if (!isVisibleAmarkUiEl(el)) continue;
-          if (
-            el.closest(
-              '[data-testid="side-question-tab-composer"], [data-side-panel-composer], [data-testid="subagent-tab-conversation"], [data-testid="aux-pane-floating-composer"]'
-            )
-          ) {
-            continue;
-          }
-          return el;
-        }
-      }
-      return null;
-    };
-
-    const ensureAmarkOpenInAuxPane = (auxOpts) => {
-      const waitConvoRoute = Boolean(auxOpts && auxOpts.waitForConversationRoute);
-      const excludeOldConvoPath = String((auxOpts && auxOpts.excludeConvoPath) || '');
-      const restoreComposerFocus = Boolean(auxOpts && auxOpts.restoreComposerFocus);
-      const armHomeToConvoCarryover = Boolean(auxOpts && auxOpts.armHomeToConvoCarryover);
-      if (amarkAuxOpenTimer) {
-        clearTimeout(amarkAuxOpenTimer);
-        amarkAuxOpenTimer = 0;
-      }
-
-      const startedAt = Date.now();
-      let ticks = 0;
-      let toggledSidebarAt = 0;
-      let clickedNewTabAt = 0;
-      let typedSearchAt = 0;
-      let clickedExtMenuAt = 0;
-
-      const finishAuxOpen = () => {
-        if (restoreComposerFocus) {
-          setTimeout(() => {
-            try {
-              findMainComposerEditorEl()?.focus();
-            } catch (e) {}
-          }, 70);
-        }
-        if (armHomeToConvoCarryover) {
-          if (amarkCarryoverTimer) clearInterval(amarkCarryoverTimer);
-          const carryStart = Date.now();
-          amarkCarryoverTimer = setInterval(() => {
-            const p = String((window.location && window.location.pathname) || '');
-            if (/^\/c\//.test(p) && p !== excludeOldConvoPath) {
-              clearInterval(amarkCarryoverTimer);
-              amarkCarryoverTimer = 0;
-              ensureAmarkOpenInAuxPane({
-                waitForConversationRoute: false,
-                restoreComposerFocus: false,
-                armHomeToConvoCarryover: false,
-              });
-              return;
-            }
-            if (Date.now() - carryStart > 90000) {
-              clearInterval(amarkCarryoverTimer);
-              amarkCarryoverTimer = 0;
-            }
-          }, 220);
-        }
-      };
-
-      const stepAuxOpen = () => {
-        amarkAuxOpenTimer = 0;
-        ticks += 1;
-        const now = Date.now();
-        const pathname = String((window.location && window.location.pathname) || '');
-
-        // Never try to toggle aux_pane while still inside the full-page `/views/` route
-        if (/^\/views(?:\/|$)/.test(pathname)) {
-          if (ticks < 45) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 95);
-          }
-          return;
-        }
-
-        // When prompt auto-submit is in flight, wait until `/c/<newCid>` mounts so Amark opens
-        // directly in the new conversation's cascade panelScope (fallback after 2.1s if still on home)
-        if (waitConvoRoute && now - startedAt < 2100) {
-          const onNewConvo = /^\/c\//.test(pathname) && pathname !== excludeOldConvoPath;
-          if (!onNewConvo) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 90);
-            return;
-          }
-        }
-
-        const toggleBtn =
-          document.querySelector('button[data-testid="toggle-aux-sidebar"]') ||
-          document.querySelector('button[data-testid="mobile-toggle-aux-sidebar"]');
-        const strip = document.querySelector('[data-side-panel-strip]');
-        const searchInput = document.querySelector('input[data-testid="new-tab-search-input"]');
-        const panelOpen = Boolean(
-          (toggleBtn && toggleBtn.getAttribute('aria-expanded') === 'true') ||
-            isVisibleAmarkUiEl(strip) ||
-            isVisibleAmarkUiEl(searchInput)
-        );
-
-        if (panelOpen && strip && isVisibleAmarkUiEl(strip)) {
-          const activeTabId = String(strip.getAttribute('data-active-tab-id') || '').toLowerCase();
-          if (activeTabId.includes('amark')) {
-            finishAuxOpen();
-            return;
-          }
-          const tabNodes = strip.querySelectorAll('[data-tab-id]');
-          for (let i = 0; i < tabNodes.length; i++) {
-            const tabEl = tabNodes[i];
-            if (!isVisibleAmarkUiEl(tabEl)) continue;
-            const tid = String(tabEl.getAttribute('data-tab-id') || '').toLowerCase();
-            const label = String(tabEl.textContent || '').trim().toLowerCase();
-            if (tid.includes('amark') || label === 'amark') {
-              const clickTarget = tabEl.closest('button, [role="tab"]') || tabEl;
-              clickTarget.click();
-              finishAuxOpen();
-              return;
-            }
-          }
-        }
-
-        if (!panelOpen) {
-          if (toggleBtn && isVisibleAmarkUiEl(toggleBtn) && now - toggledSidebarAt > 650) {
-            toggledSidebarAt = now;
-            toggleBtn.click();
-          }
-          if (ticks < 45) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 95);
-          }
-          return;
-        }
-
-        // 2.36.0+ New Tab search launcher (`newTab__empty`)
-        if (searchInput && isVisibleAmarkUiEl(searchInput)) {
-          const resultBtns = document.querySelectorAll(
-            'button[data-testid^="new-tab-result-"], [role="listbox"] button[role="option"]'
-          );
-          for (let i = 0; i < resultBtns.length; i++) {
-            const opt = resultBtns[i];
-            if (!isVisibleAmarkUiEl(opt)) continue;
-            const dtid = String(opt.getAttribute('data-testid') || '').toLowerCase();
-            const txt = String(opt.textContent || '').trim().toLowerCase();
-            if (dtid.includes('amark') || txt === 'amark' || txt.startsWith('amark')) {
-              opt.click();
-              finishAuxOpen();
-              return;
-            }
-          }
-
-          if (now - typedSearchAt > 550) {
-            typedSearchAt = now;
-            try {
-              const prevVal = searchInput.value;
-              const setter = Object.getOwnPropertyDescriptor(
-                window.HTMLInputElement.prototype,
-                'value'
-              )?.set;
-              if (setter) setter.call(searchInput, 'amark');
-              else searchInput.value = 'amark';
-              if (searchInput._valueTracker && typeof searchInput._valueTracker.setValue === 'function') {
-                searchInput._valueTracker.setValue(prevVal);
-              }
-              searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-            } catch (e) {}
-          }
-          if (ticks < 45) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 75);
-          }
-          return;
-        }
-
-        // Classic submenu item if already open
-        const mcpMenuItems = document.querySelectorAll('[data-testid="plugins-submenu-mcp-app-item"]');
-        for (let i = 0; i < mcpMenuItems.length; i++) {
-          const item = mcpMenuItems[i];
-          if (!isVisibleAmarkUiEl(item)) continue;
-          if (String(item.textContent || '').trim().toLowerCase().includes('amark')) {
-            item.click();
-            finishAuxOpen();
-            return;
-          }
-        }
-
-        // Open New Tab view inside an already-open side panel
-        const newTabBtn = document.querySelector('button[data-testid="side-panel-new-tab-button"]');
-        if (newTabBtn && isVisibleAmarkUiEl(newTabBtn) && now - clickedNewTabAt > 650) {
-          clickedNewTabAt = now;
-          newTabBtn.click();
-          if (ticks < 45) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 85);
-          }
-          return;
-        }
-
-        // Classic plus dropdown fallback
-        const extSubTrigger =
-          document.querySelector('[data-testid="plugins-submenu-trigger"]') ||
-          document.querySelector('button[data-testid="new-tab-card-extensions"]');
-        if (extSubTrigger && isVisibleAmarkUiEl(extSubTrigger) && now - clickedExtMenuAt > 550) {
-          clickedExtMenuAt = now;
-          extSubTrigger.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
-          extSubTrigger.click();
-          if (ticks < 45) {
-            amarkAuxOpenTimer = setTimeout(stepAuxOpen, 85);
-          }
-          return;
-        }
-
-        const plusDropdown = document.querySelector('[data-testid="aux-panel-plus-dropdown-trigger"]');
-        if (plusDropdown && isVisibleAmarkUiEl(plusDropdown) && now - clickedNewTabAt > 650) {
-          clickedNewTabAt = now;
-          plusDropdown.click();
-        }
-
-        if (ticks < 45) {
-          amarkAuxOpenTimer = setTimeout(stepAuxOpen, 95);
-        }
-      };
-
-      amarkAuxOpenTimer = setTimeout(stepAuxOpen, 95);
-    };
-
-    let lastAmarkNavCid = '';
-    let lastAmarkNavAt = 0;
-    const navigateToConversation = (rawCid, opts) => {
-      const cid = String(rawCid || '').trim();
-      if (!/^[A-Za-z0-9._-]{6,128}$/.test(cid)) return false;
-      if (opts && opts.multiWindow && !opts.fromFrame) {
-        const hasFocus = typeof document.hasFocus === 'function' && document.hasFocus();
-        const wsName = opts.workspaceName ? String(opts.workspaceName).toLowerCase() : '';
-        const titleMatches =
-          wsName.length > 0 &&
-          typeof document.title === 'string' &&
-          document.title.toLowerCase().includes(wsName);
-        if (!hasFocus && !titleMatches) return false;
-      }
-      const now = Date.now();
-      if (cid === lastAmarkNavCid && now - lastAmarkNavAt < 2500) return true;
-      lastAmarkNavCid = cid;
-      lastAmarkNavAt = now;
-      const shouldOpenAux = Boolean(opts && opts.openAuxPane);
-      const targetPath = `/c/${cid}`;
-      if (window.location && window.location.pathname === targetPath) {
-        if (shouldOpenAux) {
-          ensureAmarkOpenInAuxPane({ waitForConversationRoute: false });
-        }
-        return true;
-      }
-
-      const clickSidebarRowIfPresent = () => {
-        try {
-          const escPath =
-            typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
-              ? CSS.escape(targetPath)
-              : targetPath.replace(/"/g, '\\"');
-          const link = document.querySelector(
-            `a[href="${escPath}"], [data-testid="conversation-row-sidebar"] a[href^="${escPath}"]`
-          );
-          if (link && typeof link.click === 'function') {
-            link.click();
-            return true;
-          }
-        } catch (e) {}
-        return false;
-      };
-
-      if (clickSidebarRowIfPresent()) {
-        if (shouldOpenAux) {
-          ensureAmarkOpenInAuxPane({ waitForConversationRoute: true });
-        }
-        return true;
-      }
-
-      try {
-        window.history.pushState({}, '', targetPath);
-        window.dispatchEvent(new PopStateEvent('popstate'));
-      } catch (e) {}
-
-      for (const delay of [140, 380, 750]) {
-        setTimeout(() => {
-          if (window.location && window.location.pathname !== targetPath) {
-            clickSidebarRowIfPresent();
-          } else if (!document.querySelector('[data-testid="conversation-view"]')) {
-            clickSidebarRowIfPresent();
-          }
-        }, delay);
-      }
-      if (shouldOpenAux) {
-        ensureAmarkOpenInAuxPane({ waitForConversationRoute: true });
-      }
-      return true;
-    };
-
-    window.__ag_navigate_to_conversation = navigateToConversation;
-
-    let lastAmarkCreateReqKey = '';
-    let lastAmarkCreateReqAt = 0;
-    const createConversationFromAmark = (payload, opts) => {
-      if (!payload || typeof payload !== 'object') return false;
-      const wsName = String(
-        (opts && opts.workspaceName) || payload.workspaceName || ''
-      ).trim();
-      if (opts && opts.multiWindow && !opts.fromFrame) {
-        const hasFocus = typeof document.hasFocus === 'function' && document.hasFocus();
-        const wsLower = wsName.toLowerCase();
-        const titleMatches =
-          wsLower.length > 0 &&
-          typeof document.title === 'string' &&
-          document.title.toLowerCase().includes(wsLower);
-        if (!hasFocus && !titleMatches) return false;
-      }
-      const prompt = typeof payload.prompt === 'string' ? payload.prompt.trim() : '';
-      const autoSubmit = payload.autoSubmit !== false;
-      const shouldOpenAux = payload.openAuxPane !== false;
-      const reqKey =
-        String(payload.requestId || '').trim() || `${wsName}|${prompt.slice(0, 120)}`;
-      const now = Date.now();
-      if (reqKey === lastAmarkCreateReqKey && now - lastAmarkCreateReqAt < 3000) return true;
-      lastAmarkCreateReqKey = reqKey;
-      lastAmarkCreateReqAt = now;
-
-      const initialPathname = String((window.location && window.location.pathname) || '');
-      const initialConvoPath = /^\/c\//.test(initialPathname) ? initialPathname : '';
-      const isVisibleEl = isVisibleAmarkUiEl;
-
-      const isNewChatLabel = (str) => {
-        const s = String(str || '').trim().toLowerCase();
-        if (!s) return false;
-        return (
-          s === 'new conversation' ||
-          s === 'new chat' ||
-          s === '新建对话' ||
-          s === '新对话' ||
-          s.includes('new conversation') ||
-          s.includes('新建对话') ||
-          s.includes('opens the new conversation') ||
-          s.includes('打开此项目的新建对话')
-        );
-      };
-
-      const triggerNewConversationView = () => {
-        if (wsName) {
-          const wsLower = wsName.toLowerCase();
-          const headers = document.querySelectorAll('[data-testid="project-header"]');
-          for (let i = 0; i < headers.length; i++) {
-            const hdr = headers[i];
-            const hdrText = String(hdr.textContent || '').trim().toLowerCase();
-            if (!hdrText.includes(wsLower)) continue;
-            const row = hdr.parentElement || hdr;
-            const btns = row.querySelectorAll('button, a');
-            for (let j = 0; j < btns.length; j++) {
-              const btn = btns[j];
-              if (btn === hdr || !isVisibleEl(btn)) continue;
-              const meta = [
-                btn.getAttribute('aria-label'),
-                btn.getAttribute('title'),
-                btn.getAttribute('data-testid'),
-                btn.textContent,
-              ].join(' ');
-              if (isNewChatLabel(meta) || btn.querySelector('svg')) {
-                btn.click();
-                return true;
+          const node = list[i];
+          if (!node || !node.isConnected || isPdfSubtree(node)) continue;
+          if (node.tagName === 'DEL') {
+            if (shouldRestoreSingleTilde(node)) restoreDelElement(node);
+          } else {
+            const dels = node.querySelectorAll('del');
+            for (let j = 0; j < dels.length; j++) {
+              if (dels[j].closest && dels[j].closest(MD_ROOT_SEL) && shouldRestoreSingleTilde(dels[j])) {
+                restoreDelElement(dels[j]);
               }
             }
           }
         }
-
-        const directSelectors = [
-          'button[data-testid="app-icon-new-conversation-button"]',
-          'a[href="/"]',
-          'a[href="/new"]',
-          'button[data-testid*="new-conversation"]',
-          'button[data-testid*="new-chat"]',
-          'a[data-testid*="new-conversation"]',
-        ];
-        for (const sel of directSelectors) {
-          const el = document.querySelector(sel);
-          if (el && isVisibleEl(el) && typeof el.click === 'function') {
-            el.click();
-            return true;
-          }
-        }
-
-        const allClickable = document.querySelectorAll('button, a');
-        for (let i = 0; i < allClickable.length; i++) {
-          const el = allClickable[i];
-          if (!isVisibleEl(el)) continue;
-          const label =
-            el.getAttribute('aria-label') ||
-            el.getAttribute('title') ||
-            (el.textContent || '').trim();
-          if (isNewChatLabel(label)) {
-            el.click();
-            return true;
-          }
-        }
-
-        try {
-          if (window.location && window.location.pathname !== '/') {
-            window.history.pushState({}, '', '/');
-            window.dispatchEvent(new PopStateEvent('popstate'));
-            return true;
-          }
-        } catch (e) {}
-        return false;
       };
 
-      const findMainNewChatEditor = findMainComposerEditorEl;
-
-      const injectTextIntoEditable = (editable, text) => {
-        try {
-          editable.focus();
-        } catch (e) {}
-
-        if (editable.tagName === 'TEXTAREA' || editable.tagName === 'INPUT') {
-          try {
-            const prev = editable.value;
-            const proto =
-              editable.tagName === 'TEXTAREA'
-                ? window.HTMLTextAreaElement.prototype
-                : window.HTMLInputElement.prototype;
-            const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
-            if (setter) setter.call(editable, text);
-            else editable.value = text;
-            if (editable._valueTracker && typeof editable._valueTracker.setValue === 'function') {
-              editable._valueTracker.setValue(prev);
-            }
-            editable.dispatchEvent(new Event('input', { bubbles: true }));
-            return true;
-          } catch (e) {
-            return false;
-          }
-        }
-
-        // Select any existing draft content first so insertion replaces cleanly rather than appending
-        try {
-          if (!document.execCommand || !document.execCommand('selectAll')) {
-            const sel = window.getSelection?.();
-            const range = document.createRange();
-            range.selectNodeContents(editable);
-            sel?.removeAllRanges();
-            sel?.addRange(range);
-          }
-        } catch (e) {}
-
-        // 1) Primary path for Lexical (`[data-lexical-editor="true"]`): synchronous `ClipboardEvent('paste')`
-        //    Lexical calls `ev.preventDefault()` synchronously while queuing its async editor commit, so
-        //    checking `ev.defaultPrevented` avoids ANY race against async `editable.textContent` updates
-        //    and eliminates duplicate `execCommand` + `beforeinput` injection!
-        let handled = false;
-        try {
-          const dt = new DataTransfer();
-          dt.setData('text/plain', text);
-          const pasteEv = new ClipboardEvent('paste', {
-            clipboardData: dt,
-            bubbles: true,
-            cancelable: true,
-          });
-          handled = !editable.dispatchEvent(pasteEv) || pasteEv.defaultPrevented;
-        } catch (e) {}
-
-        // 2) Fallback for rich editors that intercept `beforeinput` without `paste`
-        if (!handled) {
-          try {
-            const biEv = new InputEvent('beforeinput', {
-              inputType: 'insertText',
-              data: text,
-              bubbles: true,
-              cancelable: true,
-            });
-            handled = !editable.dispatchEvent(biEv) || biEv.defaultPrevented;
-          } catch (e) {}
-        }
-
-        // 3) Final fallback for plain non-intercepted contenteditable
-        if (!handled) {
-          try {
-            document.execCommand?.('insertText', false, text);
-          } catch (e) {}
-        }
-        return true;
-      };
-
-      const clickSendOrPressEnter = (editable, onSent) => {
-        let attempts = 0;
-        const trySend = () => {
-          attempts += 1;
-          const scope =
-            editable.closest(
-              '.agy-home, .surface-composer, [id="antigravity.agentSidePanelInputBox"]'
-            ) || document;
-          const sendBtn =
-            scope.querySelector('button[data-testid="send-button"]') ||
-            document.querySelector('button[data-testid="send-button"]');
-          if (
-            sendBtn &&
-            isVisibleEl(sendBtn) &&
-            !sendBtn.disabled &&
-            sendBtn.getAttribute('aria-disabled') !== 'true'
-          ) {
-            sendBtn.click();
-            if (typeof onSent === 'function') onSent();
-            return;
-          }
-          if (attempts < 12) {
-            setTimeout(trySend, 85);
-            return;
-          }
-          try {
-            editable.focus();
-            editable.dispatchEvent(
-              new KeyboardEvent('keydown', {
-                key: 'Enter',
-                code: 'Enter',
-                keyCode: 13,
-                which: 13,
-                bubbles: true,
-                cancelable: true,
-              })
-            );
-          } catch (e) {}
-          if (typeof onSent === 'function') onSent();
-        };
-        setTimeout(trySend, 110);
-      };
-
-      triggerNewConversationView();
-
-      let pollCount = 0;
-      const pollForFreshComposer = () => {
-        pollCount += 1;
-        const pathname = String((window.location && window.location.pathname) || '');
-        const onOldConversation =
-          Boolean(initialConvoPath && pathname === initialConvoPath) &&
-          !document.querySelector('.agy-home');
-        const editable = onOldConversation ? null : findMainNewChatEditor();
-        if (editable) {
-          try {
-            editable.focus();
-          } catch (e) {}
-          if (prompt) {
-            injectTextIntoEditable(editable, prompt);
-            if (autoSubmit) {
-              clickSendOrPressEnter(editable, () => {
-                if (shouldOpenAux) {
-                  ensureAmarkOpenInAuxPane({
-                    waitForConversationRoute: true,
-                    excludeConvoPath: initialConvoPath,
-                    restoreComposerFocus: false,
-                    armHomeToConvoCarryover: false,
-                  });
+      const delObserver =
+        typeof MutationObserver === 'function'
+          ? new MutationObserver((mutations) => {
+              for (let i = 0; i < mutations.length; i++) {
+                const m = mutations[i];
+                if (m.type !== 'childList' || !m.addedNodes.length) continue;
+                const tgt = m.target && m.target.nodeType === 1 ? m.target : null;
+                if (tgt && isPdfSubtree(tgt)) continue;
+                for (let j = 0; j < m.addedNodes.length; j++) {
+                  const n = m.addedNodes[j];
+                  if (!n || n.nodeType !== 1 || isPdfSubtree(n)) continue;
+                  if (n.tagName === 'DEL') {
+                    if (n.closest && n.closest(MD_ROOT_SEL)) pendingNodes.add(n);
+                  } else if (n.firstElementChild && ((n.closest && n.closest(MD_ROOT_SEL)) || (n.matches && n.matches(MD_ROOT_SEL)) || n.querySelector(MD_ROOT_SEL))) {
+                    if (n.querySelector('del')) pendingNodes.add(n);
+                  }
                 }
-              });
-            } else if (shouldOpenAux) {
-              ensureAmarkOpenInAuxPane({
-                waitForConversationRoute: false,
-                excludeConvoPath: initialConvoPath,
-                restoreComposerFocus: true,
-                armHomeToConvoCarryover: true,
-              });
-            }
-          } else if (shouldOpenAux) {
-            ensureAmarkOpenInAuxPane({
-              waitForConversationRoute: false,
-              excludeConvoPath: initialConvoPath,
-              restoreComposerFocus: true,
-              armHomeToConvoCarryover: true,
-            });
-          }
-          return;
-        }
-        if (pollCount < 32) {
-          setTimeout(pollForFreshComposer, 80);
-        }
-      };
-
-      setTimeout(pollForFreshComposer, 90);
-      return true;
-    };
-
-    window.__ag_amark_create_conversation = createConversationFromAmark;
-    window.__ag_ensure_amark_aux_pane = ensureAmarkOpenInAuxPane;
-
-    const isChildIframeSource = (src) => {
-      if (!src) return false;
-      if (src === window) return true;
-      try {
-        const frames = document.querySelectorAll('iframe');
-        for (let i = 0; i < frames.length; i++) {
-          if (frames[i].contentWindow === src) return true;
-          try {
-            const inner = frames[i].contentDocument?.querySelectorAll('iframe');
-            if (inner) {
-              for (let j = 0; j < inner.length; j++) {
-                if (inner[j].contentWindow === src) return true;
               }
-            }
-          } catch (e) {}
-        }
-      } catch (e) {}
-      return false;
-    };
+              if (pendingNodes.size > 0 && !scanTimer) {
+                scanTimer = setTimeout(flushDelQueue, 80);
+              }
+            })
+          : null;
 
-    const onAmarkPostMessage = (e) => {
-      const d = e && e.data;
-      if (!d || typeof d !== 'object') return;
-      if (d.type === 'amark:activated-conversation') {
-        if (!isChildIframeSource(e.source)) return;
-        navigateToConversation(d.conversationId, {
-          fromFrame: true,
-          openAuxPane: d.openAuxPane !== false,
-        });
-      } else if (d.type === 'amark:create-conversation') {
-        if (!isChildIframeSource(e.source)) return;
-        createConversationFromAmark(d, { fromFrame: true });
+      if (document.body) {
+        scanMarkdownDels(document.body);
+        if (delObserver) delObserver.observe(document.body, { childList: true, subtree: true });
       }
-    };
-    window.addEventListener('message', onAmarkPostMessage);
-    window.__ag_cleanup_fns.push(() => {
-      clearAmarkAuxTimers();
-      window.removeEventListener('message', onAmarkPostMessage);
-      try {
-        delete window.__ag_navigate_to_conversation;
-        delete window.__ag_amark_create_conversation;
-        delete window.__ag_ensure_amark_aux_pane;
-      } catch (e) {
-        window.__ag_navigate_to_conversation = undefined;
-        window.__ag_amark_create_conversation = undefined;
-        window.__ag_ensure_amark_aux_pane = undefined;
-      }
-    });
+
+      window.__ag_cjk_tilde_test = { shouldRestoreSingleTilde, restoreDelElement, scanMarkdownDels };
+      window.__ag_cleanup_fns.push(() => {
+        if (scanTimer) {
+          clearTimeout(scanTimer);
+          scanTimer = 0;
+        }
+        pendingNodes.clear();
+        if (delObserver) delObserver.disconnect();
+        try { delete window.__ag_cjk_tilde_test; } catch (e) { window.__ag_cjk_tilde_test = null; }
+      });
+    })();
   }
 
   // ============================================================================
@@ -14053,7 +13984,9 @@
 
     let emoteIdx = 0;
     let wasThinking = false;
+    let wasVoiceActive = false;
     let wasCancelled = false;
+    let mountedHost = null;
     let thinkStartAt = 0;
     let petX = -1;
     let petCombo = 0;
@@ -14362,7 +14295,7 @@
         if (!b.isConnected || b.offsetParent === null || b.disabled) continue;
         if (b.closest('[data-testid="agent-input-box"], .settings-modal-container, nav, header')) continue;
         const txt = (b.textContent || '').trim();
-        if (txt && txt.length <= 24 && /^(Allow|Approve|Proceed|Accept All|Accept|Run command|允许|批准|继续|确认执行|全部接受)$/i.test(txt)) {
+        if (txt && txt.length <= 24 && /^(Allow|Approve|Proceed|Accept All|Accept|Run command|Always allow|Allow once|允许|始终允许|允许一次|仅本次允许|批准|同意|继续|确认|确认执行|全部接受)$/i.test(txt)) {
           return 'approval';
         }
       }
@@ -14579,6 +14512,13 @@
       if (disposed) return;
       const host = getPetHost();
       if (!host) return;
+      if (mountedHost && mountedHost !== host) {
+        try {
+          mountedHost.removeAttribute('data-ag-has-pet');
+        } catch (e) {}
+      }
+      mountedHost = host;
+      host.setAttribute('data-ag-has-pet', '1');
       if (stage.parentElement !== host) {
         host.insertBefore(stage, host.firstChild);
       }
@@ -14667,6 +14607,27 @@
           }
         }
         refreshTexts();
+      }
+
+      // 2.41.1+ Voice Live 通话态轻盈竖耳聆听 ♪ 反应
+      const voiceEls = document.querySelectorAll('[data-testid="voice-dock"], [data-testid="voice-speaking-glow"], [data-testid="voice-end-button"]');
+      let isVoiceNow = false;
+      for (let i = 0; i < voiceEls.length; i++) {
+        if (voiceEls[i].isConnected && voiceEls[i].offsetParent !== null) {
+          isVoiceNow = true;
+          break;
+        }
+      }
+      if (isVoiceNow !== wasVoiceActive) {
+        wasVoiceActive = isVoiceNow;
+        if (isVoiceNow) {
+          stage.setAttribute('data-pet-voice', '1');
+          if (!wasThinking && !isTucked && !dragState.active) {
+            spawnBurst('♪', -50);
+          }
+        } else {
+          stage.removeAttribute('data-pet-voice');
+        }
       }
 
       // 切到新对话时主动打招呼，并检查对话区新增报错提示安抚
@@ -15115,6 +15076,12 @@
       document.removeEventListener('keydown', onComposerInput, true);
       document.removeEventListener('click', onCancelBtnClick, true);
       window.removeEventListener('resize', onResize);
+      if (mountedHost) {
+        try {
+          mountedHost.removeAttribute('data-ag-has-pet');
+        } catch (e) {}
+        mountedHost = null;
+      }
       if (stage.parentNode) stage.parentNode.removeChild(stage);
     });
   }
