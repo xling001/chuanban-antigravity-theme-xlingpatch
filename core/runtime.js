@@ -929,6 +929,7 @@
       document.querySelectorAll('[data-ag-fade-active]').forEach((el) => el.removeAttribute('data-ag-fade-active'));
       document.querySelectorAll('[data-ag-lexical-wrap]').forEach((el) => el.removeAttribute('data-ag-lexical-wrap'));
       document.querySelectorAll('[data-ag-has-pet]').forEach((el) => el.removeAttribute('data-ag-has-pet'));
+      document.querySelectorAll('[data-ag-tilde-restored]').forEach((el) => el.removeAttribute('data-ag-tilde-restored'));
       window.__ag_is_pdf_subtree = null;
       document.querySelectorAll('button[data-ag-warm-night-btn], button[data-ag-morandi-btn], button[data-ag-meadow-btn], button[data-ag-forest-night-btn], button[data-ag-iris-btn]').forEach((el) => el.remove());
       document.querySelectorAll('svg[data-ag-agy-logo="1"], svg[data-ag-claude-spark="1"]').forEach((el) => el.remove());
@@ -1865,7 +1866,7 @@
     };
 
     const uiLayoutAttrObs =
-      typeof MutationObserver === 'function' && document.body
+      typeof MutationObserver === 'function'
         ? new MutationObserver((mutations) => {
             for (let i = 0; i < mutations.length; i++) {
               const t = mutations[i].target;
@@ -1875,20 +1876,37 @@
             }
           })
         : null;
-    if (uiLayoutAttrObs && document.body) {
-      uiLayoutAttrObs.observe(document.body, { childList: true, subtree: true });
+    const startUiLayoutObs = () => {
+      if (uiLayoutAttrObs && document.body) {
+        uiLayoutAttrObs.observe(document.body, { childList: true, subtree: true });
+        syncComposerUiAttrs();
+      }
+    };
+    let onUiLayoutDcl = null;
+    if (document.body) {
+      startUiLayoutObs();
+    } else if (typeof window.addEventListener === 'function') {
+      onUiLayoutDcl = () => {
+        onUiLayoutDcl = null;
+        startUiLayoutObs();
+      };
+      window.addEventListener('DOMContentLoaded', onUiLayoutDcl, { once: true });
     }
 
     document.addEventListener('focusin', watchFocusedComposer, true);
     window.__ag_cleanup_fns.push(() => {
       document.removeEventListener('focusin', watchFocusedComposer, true);
+      if (onUiLayoutDcl) {
+        window.removeEventListener('DOMContentLoaded', onUiLayoutDcl);
+        onUiLayoutDcl = null;
+      }
       if (uiLayoutAttrObs) uiLayoutAttrObs.disconnect();
       if (fadeStyleObs) fadeStyleObs.disconnect();
       if (traySyncRaf) cancelAnimationFrame(traySyncRaf);
       stopWatchingComposer();
     });
     watchFocusedComposer();
-    syncComposerUiAttrs();
+    if (document.body) syncComposerUiAttrs();
   }
 
   let userStyle = document.getElementById('antigravity-user-custom-style');
@@ -13635,6 +13653,7 @@
 
       function shouldRestoreSingleTilde(del) {
         if (!del || !del.parentNode || !del.isConnected) return false;
+        if (del.getAttribute('data-ag-tilde-restored') === '1') return false;
         if (isPdfSubtree(del)) return false;
         if (del.closest && del.closest(DEL_SKIP_ANCESTOR_SEL)) return false;
         const text = del.textContent || '';
@@ -13657,15 +13676,10 @@
       }
 
       function restoreDelElement(del) {
-        const parent = del.parentNode;
-        if (!parent) return false;
-        const frag = document.createDocumentFragment();
-        frag.appendChild(document.createTextNode('~'));
-        while (del.firstChild) {
-          frag.appendChild(del.firstChild);
+        if (!del || !del.parentNode) return false;
+        if (del.getAttribute('data-ag-tilde-restored') !== '1') {
+          del.setAttribute('data-ag-tilde-restored', '1');
         }
-        frag.appendChild(document.createTextNode('~'));
-        parent.replaceChild(frag, del);
         return true;
       }
 
@@ -13729,19 +13743,35 @@
             })
           : null;
 
-      if (document.body) {
+      const startDelObs = () => {
+        if (!document.body) return;
         scanMarkdownDels(document.body);
         if (delObserver) delObserver.observe(document.body, { childList: true, subtree: true });
+      };
+      let onDelDcl = null;
+      if (document.body) {
+        startDelObs();
+      } else if (typeof window.addEventListener === 'function') {
+        onDelDcl = () => {
+          onDelDcl = null;
+          startDelObs();
+        };
+        window.addEventListener('DOMContentLoaded', onDelDcl, { once: true });
       }
 
       window.__ag_cjk_tilde_test = { shouldRestoreSingleTilde, restoreDelElement, scanMarkdownDels };
       window.__ag_cleanup_fns.push(() => {
+        if (onDelDcl) {
+          window.removeEventListener('DOMContentLoaded', onDelDcl);
+          onDelDcl = null;
+        }
         if (scanTimer) {
           clearTimeout(scanTimer);
           scanTimer = 0;
         }
         pendingNodes.clear();
         if (delObserver) delObserver.disconnect();
+        document.querySelectorAll('[data-ag-tilde-restored]').forEach((el) => el.removeAttribute('data-ag-tilde-restored'));
         try { delete window.__ag_cjk_tilde_test; } catch (e) { window.__ag_cjk_tilde_test = null; }
       });
     })();

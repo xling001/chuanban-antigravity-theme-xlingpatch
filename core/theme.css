@@ -4147,6 +4147,16 @@ html:not([data-ag-preset="native"]) [data-testid="side-question-panel"] {
   border-color: var(--card-border, var(--border)) !important;
 }
 
+/* Zero-DOM-mutation CJK single-tilde restoration for falsely struck-through <del> */
+del[data-ag-tilde-restored="1"] {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+del[data-ag-tilde-restored="1"]::before,
+del[data-ag-tilde-restored="1"]::after {
+  content: "~";
+}
+
 /* __AG_TOKEN_ANALYTICS_CSS_START__ */
 /* ============================================================================
  * PART V. 系统设置弹窗「Token 统计」Tab（对齐 4 套 Soft Crayon 原创配色）
