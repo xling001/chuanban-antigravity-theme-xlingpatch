@@ -3442,6 +3442,22 @@ function rebuildBundleIfNeeded(opts = {}) {
     normalizedSelectors.excludeI18n +=
       ', [data-testid="sidebar-agent-row-summary"], [data-testid="sidebar-agent-row-provisioning-status"], [data-testid="conversation-hover-card-machine-name"], [data-testid="mobile-deployment-name"], [data-testid="breadcrumb-collapsible-label"]';
   }
+  if (
+    typeof normalizedSelectors.excludeI18n === 'string' &&
+    normalizedSelectors.excludeI18n.trim() &&
+    !normalizedSelectors.excludeI18n.includes('side-question-tab-header-name')
+  ) {
+    normalizedSelectors.excludeI18n +=
+      ', [data-testid="side-question-tab-header-name"], [data-testid="subagent-tab-header-title"], [data-testid="branch-pill-label"], [data-testid="branch-repo-label"], [data-testid="file-title-name"], [data-testid="builtin-browser-download-dir-value"], [data-testid="webview-download-filename"], [data-testid="background-task-command"], [data-testid="ssh-host-label"], [data-testid="ssh-config-file-name"], [data-testid="custom-view-pane-title"], [data-testid="plugin-view-title-bar-title"], [data-testid="voice-picker-name"], [data-testid="voice-settings-name"], [data-testid="bottom-terminal-panel-title"], [data-testid="url-security-host"]';
+  }
+  if (
+    typeof normalizedSelectors.excludeI18n === 'string' &&
+    normalizedSelectors.excludeI18n.trim() &&
+    !normalizedSelectors.excludeI18n.includes('custom-mcp-server-name')
+  ) {
+    normalizedSelectors.excludeI18n +=
+      ', [data-testid="sidebar-agent-row-trailing"], [data-testid="sidebar-wsl-label"], [data-testid="computer-app-policy-path"], [data-testid="computer-app-policy-signer"], [data-testid="configure-branches-folder-label"], [data-testid="custom-mcp-server-name"], [data-testid="custom-mcp-server-url"], [data-testid="custom-mcp-server-url-readonly"], [data-testid="custom-mcp-server-client-id"], [data-testid="custom-mcp-server-client-secret"], [data-testid="permission-upload-file-label"], [data-testid="permission-upload-file-path"], [data-testid="permission-upload-file-stem"], [data-testid="permission-upload-file-tail"], [data-testid="rc-pairing-code"], [data-testid^="rc-device-row-"], [data-testid="chat-composer-context-folder"], [data-testid="chat-composer-zipping-folder"], [data-testid="declared-permissions-arg-folder"], [data-testid="external-link-confirm-uri"], [data-testid="coordinator-settings-name"], [data-testid="mobile-plugin-view-title"], [data-testid="new-sidecar-name"], [data-testid="new-sidecar-project"]';
+  }
 
   const DEFAULT_ALLOWED_ORIGINS = [
     'http://127.0.0.1',
@@ -5825,7 +5841,20 @@ const TA_SLUG_LABELS = {
   'gemini-4-neon-low': 'Gemini 4 Neon (Low)',
   'gemini-4-neon-medium': 'Gemini 4 Neon (Medium)',
   'gemini-4-neon-high': 'Gemini 4 Neon (High)',
+  'gemini-4-neon-control': 'Gemini 4 Neon (High)',
   'gemini-4-neon-xhigh': 'Gemini 4 Neon (XHigh)',
+  'gemini-4-helium': 'Gemini Helium',
+  'gemini-4-helium-low': 'Gemini Helium (Low)',
+  'gemini-4-helium-medium': 'Gemini Helium (Medium)',
+  'gemini-4-helium-high': 'Gemini Helium (High)',
+  'gemini-4-helium-xhigh': 'Gemini Helium (Extra High)',
+  'gemini-helium': 'Gemini Helium',
+  'gemini-helium-low': 'Gemini Helium (Low)',
+  'gemini-helium-medium': 'Gemini Helium (Medium)',
+  'gemini-helium-high': 'Gemini Helium (High)',
+  'gemini-helium-xhigh': 'Gemini Helium (Extra High)',
+  'gemini-helium-tiered-high': 'Gemini Helium (High)',
+  'gemini-helium-tiered-xhigh': 'Gemini Helium (Extra High)',
   'gemini-3.8-flash': 'Gemini 3.8 Flash',
   'gemini-3.8-flash-n': 'Gemini 3.8 Flash',
   'gemini-3.8-flash-low': 'Gemini 3.8 Flash (Low)',
@@ -8396,7 +8425,9 @@ function launchSafeFileInDetectedEditor(rawPayload, endpoint = null) {
   if (process.platform === 'darwin' && editor.isMacApp) {
     execFile('/usr/bin/open', ['-a', editor.execPath, '--args', ...editorArgs], { env: cleanEnv }, () => {});
   } else {
-    execFile(editor.execPath, editorArgs, { windowsHide: true, env: cleanEnv }, () => {});
+    // Issue #106 / PR #107: only hide console windows for .cmd/.bat launchers on win32 so GUI editors (VS Code, etc.) stay visible
+    const isWinCmd = process.platform === 'win32' && /\.(cmd|bat)$/i.test(editor.execPath);
+    execFile(editor.execPath, editorArgs, { windowsHide: isWinCmd, env: cleanEnv }, () => {});
   }
   return { ok: true, editorId, realPath, line };
 }

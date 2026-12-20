@@ -487,20 +487,16 @@ html[data-ag-os="darwin"]:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.
   --sash-line: var(--card-border, rgba(0, 0, 0, 0.35)) !important;
 }
 
-/* Let slash command descriptions move below the label when space runs out (PR #74, attr-based). */
+/* Issue #108 (Antigravity 2.42.0): keep slash command rows single-line with ellipsis so long-description Skills click cleanly on first click */
 [data-ag-slash-wrap] [role="option"] > div[data-ag-slash-wrap-row="1"] {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   row-gap: 0;
 }
 
 [data-ag-slash-wrap] [role="option"] > div[data-ag-slash-wrap-row="1"] > [data-testid="menu-option-description"] {
-  display: -webkit-box;
-  flex: 1 1 max-content;
-  overflow-wrap: anywhere;
-  text-overflow: clip;
-  white-space: normal;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .agy-sheet[data-sheet-inset] [data-main-content-body]:not([data-has-browser-hole="true"])::after,
@@ -2516,6 +2512,7 @@ html[data-ag-metrics-active="1"] :is(#antigravity\.agentSidePanelInputBox, [id="
 :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"]) div[data-ag-row-mode] > div:last-child {
   position: relative !important;
   flex-shrink: 0 !important;
+  justify-content: flex-end !important;
   margin-left: auto !important;
 }
 
@@ -4145,6 +4142,20 @@ html:not([data-ag-preset="native"]) [data-testid="voice-transcript-card"]:hover 
 html:not([data-ag-preset="native"]) [data-testid="side-question-panel"] {
   background-color: var(--card, var(--background)) !important;
   border-color: var(--card-border, var(--border)) !important;
+}
+
+/* Antigravity 2.42.0+ .agy-sidebar-raised semantic highlight harmony (reuses Soft Crayon tokens) */
+html:not([data-ag-preset="native"]):not([data-ag-theme-mode="dark"]) body[data-agy-theme] .agy-sidebar-raised {
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight, transparent),
+    inset 0 0 0 1px var(--card-border, rgba(54, 49, 43, 0.14)),
+    0 1px 2px rgba(36, 34, 31, 0.06) !important;
+}
+html:not([data-ag-preset="native"])[data-ag-theme-mode="dark"] body[data-agy-theme] .agy-sidebar-raised {
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.06)),
+    inset 0 0 0 1px var(--card-border, rgba(255, 255, 255, 0.08)),
+    0 1px 2px rgba(0, 0, 0, 0.24) !important;
 }
 
 /* Zero-DOM-mutation CJK single-tilde restoration for falsely struck-through <del> */
