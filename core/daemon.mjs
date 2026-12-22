@@ -8423,11 +8423,35 @@ function launchSafeFileInDetectedEditor(rawPayload, endpoint = null) {
   delete cleanEnv.ELECTRON_RUN_AS_NODE;
 
   if (process.platform === 'darwin' && editor.isMacApp) {
-    execFile('/usr/bin/open', ['-a', editor.execPath, '--args', ...editorArgs], { env: cleanEnv }, () => {});
+    const child = spawn('/usr/bin/open', ['-a', editor.execPath, '--args', ...editorArgs], {
+      env: cleanEnv,
+      detached: true,
+      stdio: 'ignore'
+    });
+    child.once('error', (err) => {
+      try {
+        console.warn('[Daemon] External editor launch failed:', err?.message || err);
+      } catch {}
+    });
+    child.unref();
   } else {
-    // Issue #106 / PR #107: only hide console windows for .cmd/.bat launchers on win32 so GUI editors (VS Code, etc.) stay visible
-    const isWinCmd = process.platform === 'win32' && /\.(cmd|bat)$/i.test(editor.execPath);
-    execFile(editor.execPath, editorArgs, { windowsHide: isWinCmd, env: cleanEnv }, () => {});
+    // v6.3.20 (#106 / PR #107 hardened): detached spawn prevents SW_HIDE & 1MB maxBuffer kill;
+    // reject non-.exe on win32 to avoid Node 22+ CVE-2024-27980 synchronous spawn EINVAL.
+    if (process.platform === 'win32' && !/\.exe$/i.test(editor.execPath)) {
+      return { ok: false, reason: 'invalid_win32_editor_exe' };
+    }
+    const child = spawn(editor.execPath, editorArgs, {
+      env: cleanEnv,
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: false
+    });
+    child.once('error', (err) => {
+      try {
+        console.warn('[Daemon] External editor launch failed:', err?.message || err);
+      } catch {}
+    });
+    child.unref();
   }
   return { ok: true, editorId, realPath, line };
 }

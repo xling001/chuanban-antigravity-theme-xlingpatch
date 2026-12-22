@@ -96,6 +96,8 @@ body[data-agy-font] :where(.font-sans),
   --vscode-font-family: var(--font-sans) !important;
   --editor-font-family: 'Anthropic Mono', 'Anthropic Mono Web', 'anthropic-mono', 'Sarasa Mono Slab SC', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace !important;
   --font-mono: var(--editor-font-family) !important;
+  --vscode-editor-font-family: var(--font-mono) !important;
+  --terminal-font-family: var(--font-mono) !important;
   --default-font-family: var(--font-sans) !important;
   --default-mono-font-family: var(--font-mono) !important;
   --font-family: var(--font-sans) !important;
@@ -179,6 +181,8 @@ html[data-ag-os="win32"] .pdf-sdk-root {
   --vscode-font-family: var(--font-sans) !important;
   --editor-font-family: 'Anthropic Mono', 'Anthropic Mono Web', 'anthropic-mono', 'Sarasa Mono Slab SC', 'Cascadia Mono', Consolas, 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace !important;
   --font-mono: var(--editor-font-family) !important;
+  --vscode-editor-font-family: var(--font-mono) !important;
+  --terminal-font-family: var(--font-mono) !important;
   --default-font-family: var(--font-sans) !important;
   --default-mono-font-family: var(--font-mono) !important;
   --font-family: var(--font-sans) !important;
@@ -487,16 +491,24 @@ html[data-ag-os="darwin"]:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.
   --sash-line: var(--card-border, rgba(0, 0, 0, 0.35)) !important;
 }
 
-/* Issue #108 (Antigravity 2.42.0): keep slash command rows single-line with ellipsis so long-description Skills click cleanly on first click */
-[data-ag-slash-wrap] [role="option"] > div[data-ag-slash-wrap-row="1"] {
-  flex-wrap: nowrap;
-  row-gap: 0;
+/* Issue #108 (Antigravity 2.42.0): keep native single-line slash menu rows (overflow descriptions use delegated title tooltips in runtime.js). */
+
+/* Issue #104: zero-cost mount sentinel to sync xterm.js options.fontFamily without MutationObserver. */
+@keyframes ag-xterm-probe {
+  from {
+    opacity: 0.9999;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-[data-ag-slash-wrap] [role="option"] > div[data-ag-slash-wrap-row="1"] > [data-testid="menu-option-description"] {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.xterm {
+  animation: ag-xterm-probe 1ms linear 1;
+}
+
+.xterm[data-ag-xterm-font="1"] .xterm-rows {
+  font-family: var(--font-mono) !important;
 }
 
 .agy-sheet[data-sheet-inset] [data-main-content-body]:not([data-has-browser-hole="true"])::after,
