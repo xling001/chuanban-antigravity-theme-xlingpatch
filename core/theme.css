@@ -4170,6 +4170,15 @@ html:not([data-ag-preset="native"])[data-ag-theme-mode="dark"] body[data-agy-the
     0 1px 2px rgba(0, 0, 0, 0.24) !important;
 }
 
+/* Antigravity 2.43.0+ wallpaper isolation & title menu bar border token alignment */
+html:not([data-ag-preset="native"]) [data-plugin-theme-wallpaper]:not([data-chuanban-bridge-wallpaper]) {
+  display: none !important;
+}
+html:not([data-ag-preset="native"]),
+html:not([data-ag-preset="native"]) body {
+  --menu-border: var(--border) !important;
+}
+
 /* Zero-DOM-mutation CJK single-tilde restoration for falsely struck-through <del> */
 del[data-ag-tilde-restored="1"] {
   text-decoration: none !important;
