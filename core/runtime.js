@@ -13991,7 +13991,9 @@
       G: '#7CA88A',
       Y: '#EAD08B',
       O: '#C99A49',
-      S: '#F6E19C'
+      S: '#F6E19C',
+      M: '#9BC1A3',
+      C: '#8A5D44'
     };
 
     // 胖腮帮猫鼠主体（第 0..11 行完全保持原版像素画）
@@ -14157,8 +14159,13 @@
       // 🍓 软彩小草莓
       ['..KGG..', '.KRRRK.', 'KRRRWRK', '.KRRRK.', '..KKK..'],
       // 🧀 香甜小芝士
-      ['...KK..', '..KYYK.', '.KYOYK.', 'KYYOYYK', 'KKKKKKK']
+      ['...KK..', '..KYYK.', '.KYOYK.', 'KYYOYYK', 'KKKKKKK'],
+      // 🍡 三色小团子
+      ['.KK.KK.', 'KBBKWWK', 'KBBKWWK', '.KMMMK.', '..KKK..'],
+      // 🍪 焦糖小曲奇
+      ['..KKK..', '.KOCYK.', 'KYCYOYK', '.KOYCK.', '..KKK..']
     ];
+    const SNACK_EMOTES = ['nom~ ♡', 'yum! ♪', 'munch~', '好香 ♡'];
     // 昼夜场景极简小装饰（同一只小猫，仅微调白天小花饰 / 夜晚星芒）
     const SIT_DECOR_DAY = [
       '..B...............',
@@ -14223,6 +14230,10 @@
     let comfortActive = false;
     let comfortSymbol = '?';
     let attentionKind = '';
+    let mouseLookDir = '';
+    let lastEyeTrackAt = 0;
+    let eyeResetTimer = null;
+    let reboundTimer = null;
     let lastErrorCount = 0;
     let rubLastX = 0;
     let rubLastDir = 0;
@@ -14472,8 +14483,14 @@
     }
 
     function syncLookAttr() {
-      if (scrollingBack && petState === 'idle') {
-        stage.setAttribute('data-pet-look', 'up');
+      if (petState === 'idle') {
+        if (scrollingBack) {
+          stage.setAttribute('data-pet-look', 'up');
+        } else if (mouseLookDir) {
+          stage.setAttribute('data-pet-look', mouseLookDir);
+        } else {
+          stage.removeAttribute('data-pet-look');
+        }
       } else {
         stage.removeAttribute('data-pet-look');
       }
@@ -15044,7 +15061,9 @@
           stage.removeAttribute('data-pet-dropping');
           if (reboundX !== dropX) {
             setWalkerTransform(reboundX, 0, 170, 'cubic-bezier(0.22, 1, 0.36, 1)');
-            setTimeout(() => {
+            if (reboundTimer) clearTimeout(reboundTimer);
+            reboundTimer = setTimeout(() => {
+              reboundTimer = null;
               if (!disposed && !dragState.active) setWalkerTransform(petX, 0, 0);
             }, 175);
           } else {
@@ -15131,7 +15150,7 @@
         if (snackCount >= 3) {
           snackCount = 0;
           spawnBurst('♡', -95);
-          spawnBurst('♪', 5);
+          spawnBurst('zZz', 10);
           setPetState('happy');
           stateRevertTimer = setTimeout(() => {
             stateRevertTimer = null;
@@ -15140,7 +15159,7 @@
             }
           }, 1600);
         } else {
-          spawnBurst('nom~ ♡', -50);
+          spawnBurst(SNACK_EMOTES[Math.floor(Math.random() * SNACK_EMOTES.length)], -50);
           setPetState('happy', 1800);
         }
       });
@@ -15249,6 +15268,44 @@
       rubLastDir = 0;
     };
 
+    const onMouseEyeTrack = (ev) => {
+      if (disposed || dragState.active || isBurrowing || isTucked || wasThinking || petState !== 'idle' || scrollingBack) return;
+      const now = Date.now();
+      if (now - lastEyeTrackAt < 120) return;
+      lastEyeTrackAt = now;
+      const rect = btn.getBoundingClientRect();
+      if (!rect || rect.width === 0) return;
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const dx = ev.clientX - cx;
+      const dy = ev.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      let nextDir = '';
+      if (dist > 28 && dist < 340) {
+        if (dy < -42 && Math.abs(dy) > Math.abs(dx) * 0.75) {
+          nextDir = 'up';
+        } else if (dx < -22) {
+          nextDir = 'left';
+        } else if (dx > 22) {
+          nextDir = 'right';
+        }
+      }
+      if (nextDir !== mouseLookDir) {
+        mouseLookDir = nextDir;
+        syncLookAttr();
+      }
+      if (eyeResetTimer) clearTimeout(eyeResetTimer);
+      if (mouseLookDir) {
+        eyeResetTimer = setTimeout(() => {
+          eyeResetTimer = null;
+          if (!disposed && mouseLookDir) {
+            mouseLookDir = '';
+            syncLookAttr();
+          }
+        }, 2500);
+      }
+    };
+
     const onResize = () => {
       if (petState !== 'walk' && !dragState.active && !dropTimer && !isBurrowing) {
         const maxX = getMaxX();
@@ -15267,6 +15324,7 @@
     document.addEventListener('input', onComposerInput, true);
     document.addEventListener('keydown', onComposerInput, true);
     document.addEventListener('click', onCancelBtnClick, true);
+    document.addEventListener('pointermove', onMouseEyeTrack, { passive: true });
     window.addEventListener('resize', onResize);
 
     ensureMounted();
@@ -15287,6 +15345,8 @@
       if (burrowTimer2) clearTimeout(burrowTimer2);
       if (comfortTimer) clearTimeout(comfortTimer);
       if (stateRevertTimer) clearTimeout(stateRevertTimer);
+      if (eyeResetTimer) clearTimeout(eyeResetTimer);
+      if (reboundTimer) clearTimeout(reboundTimer);
       btn.removeEventListener('pointerdown', onPointerDown);
       btn.removeEventListener('pointermove', onPointerMove);
       btn.removeEventListener('pointermove', onBtnHoverRub);
@@ -15298,6 +15358,7 @@
       document.removeEventListener('input', onComposerInput, true);
       document.removeEventListener('keydown', onComposerInput, true);
       document.removeEventListener('click', onCancelBtnClick, true);
+      document.removeEventListener('pointermove', onMouseEyeTrack);
       window.removeEventListener('resize', onResize);
       if (mountedHost) {
         try {

@@ -3816,14 +3816,36 @@ html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-chat-
   animation: agPetPxB 0.38s steps(1, end) infinite;
 }
 
-/* 向上翻旧记录时抬头仰望 */
-.ag-chat-pet-stage[data-pet-state="idle"][data-pet-look="up"] .ag-pet-eyes-open {
+/* 向上翻旧记录或空闲视线跟随鼠标 */
+.ag-chat-pet-stage[data-pet-state="idle"][data-pet-look] .ag-pet-eyes-open {
   opacity: 0;
   animation: none;
 }
 
 .ag-chat-pet-stage[data-pet-state="idle"][data-pet-look="up"] .ag-pet-eyes-look-u {
   opacity: 1;
+}
+
+.ag-chat-pet-stage[data-pet-state="idle"][data-pet-look="left"] .ag-pet-eyes-look-l {
+  opacity: 1;
+}
+
+.ag-chat-pet-stage[data-pet-state="idle"][data-pet-look="right"] .ag-pet-eyes-look-r {
+  opacity: 1;
+}
+
+/* 待机柔和呼吸 & 睡眠极轻起伏 */
+.ag-chat-pet-stage[data-pet-state="idle"]:not([data-pet-land="1"]):not([data-pet-comfort="1"]):not([data-pet-attention="1"]):not([data-pet-aura="1"]) .ag-chat-pet-svg {
+  animation: agPetBreath 3.6s ease-in-out infinite;
+}
+
+.ag-chat-pet-stage:is([data-pet-state="sleep"], [data-pet-tucked="1"]):not([data-pet-attention="1"]):not([data-pet-aura="1"]) .ag-chat-pet-svg {
+  animation: agPetSleepBreath 4.2s ease-in-out infinite;
+}
+
+/* 打字陪伴：轻快点头伴打 */
+.ag-chat-pet-stage[data-pet-state="typing"]:not([data-pet-attention="1"]):not([data-pet-comfort="1"]):not([data-pet-aura="1"]) .ag-chat-pet-svg {
+  animation: agPetTypingBob 0.56s ease-in-out infinite;
 }
 
 /* 统一胖团子迈步：交替小脚爪 + 轻快小摇摆 + 眼睛看向行走/食物方向 */
@@ -3932,6 +3954,17 @@ html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-pet-e
 
 .ag-chat-pet-stage:is([data-pet-state="sleep"], [data-pet-tucked="1"]) .ag-pet-emote {
   top: 5px;
+}
+
+/* 睡眠小泡泡装饰（纯 CSS 伪元素，零额外 DOM） */
+.ag-chat-pet-stage:is([data-pet-state="sleep"], [data-pet-tucked="1"]):not([data-pet-attention="1"]) .ag-pet-emote::before {
+  content: '∘';
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  font-size: 9.5px;
+  opacity: 0.72;
+  animation: agPetSleepBubble 3.2s ease-in-out infinite;
 }
 
 .ag-chat-pet-stage[data-pet-attention="1"] .ag-pet-emote {
@@ -4102,6 +4135,26 @@ html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-pet-e
   92% { transform: translateY(0px); }
 }
 
+@keyframes agPetBreath {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.032) scaleX(0.99); }
+}
+
+@keyframes agPetSleepBreath {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.045) scaleX(0.985); }
+}
+
+@keyframes agPetTypingBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.5px) scaleY(1.02); }
+}
+
+@keyframes agPetSleepBubble {
+  0%, 100% { transform: scale(0.75) translateY(0px); opacity: 0.35; }
+  50% { transform: scale(1.25) translateY(-2px); opacity: 0.9; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ag-chat-pet-walker {
     transition: none !important;
@@ -4115,6 +4168,7 @@ html:not([data-ag-theme-mode="dark"]) body:not(.dark):not(.theme-dark) .ag-pet-e
   .ag-chat-pet-stage .ag-chat-pet-svg,
   .ag-chat-pet-stage .ag-chat-pet-body-wrap,
   .ag-chat-pet-stage .ag-pet-emote,
+  .ag-chat-pet-stage .ag-pet-emote::before,
   .ag-pet-burst,
   .ag-pet-poof,
   .ag-pet-snack-svg {
