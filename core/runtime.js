@@ -9317,7 +9317,7 @@
     }
 
     if (document.body) {
-      if (!isUiEnglish()) {
+      if (shouldRunCustomI18n()) {
         try {
           const restoredRootSelector = '.code-line .line-content, .code-line .token, .view-lines';
           const excludedCodeNodes = document.body.querySelectorAll(restoredRootSelector);
@@ -14518,7 +14518,7 @@
         if (!b.isConnected || b.offsetParent === null || b.disabled) continue;
         if (b.closest('[data-testid="agent-input-box"], .settings-modal-container, nav, header')) continue;
         const txt = (b.textContent || '').trim();
-        if (txt && txt.length <= 24 && /^(Allow|Approve|Proceed|Accept All|Accept|Run command|Always allow|Allow once|允许|始终允许|允许一次|仅本次允许|批准|同意|继续|确认|确认执行|全部接受)$/i.test(txt)) {
+        if (txt && txt.length <= 24 && /^(Allow|Approve|Proceed|Accept All|Accept|Run command|Always allow|Allow once|允许|始终允许|允许一次|仅本次允许|批准|同意|接受|运行|继续|确认|确认执行|全部接受)$/i.test(txt)) {
           return 'approval';
         }
       }

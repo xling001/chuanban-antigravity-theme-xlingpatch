@@ -4179,6 +4179,11 @@ html:not([data-ag-preset="native"]) body {
   --menu-border: var(--border) !important;
 }
 
+/* Official zh-CN auto-yield: hide duplicate patch language toggle row in Settings > Appearance */
+html[data-ag-official-i18n] [data-ag-lang-row="1"] {
+  display: none !important;
+}
+
 /* Zero-DOM-mutation CJK single-tilde restoration for falsely struck-through <del> */
 del[data-ag-tilde-restored="1"] {
   text-decoration: none !important;
